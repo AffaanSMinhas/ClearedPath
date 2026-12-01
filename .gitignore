@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+.claude/
+supabase/.temp/
+.vercel/
+.vscode/
+.DS_Store
