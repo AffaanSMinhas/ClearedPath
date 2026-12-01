@@ -1,0 +1,2431 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV Match - ClearedPath</title>
+<meta name="description" content="AI-powered CV match scoring and Fix This pipeline for registered ClearedPath users.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e2d52">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://ivcnlmrnkvphcdwnplyx.supabase.co" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css?v=2">
+
+<script src="env.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+
+<style>
+body { background: var(--bg); }
+
+@keyframes spin    { to { transform: rotate(360deg); } }
+@keyframes fadeUp  { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes popIn   { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: scale(1); } }
+@keyframes shine   { 0% { left: -100%; } 60%, 100% { left: 160%; } }
+@keyframes barPulse { 0%,100%{height:5px;opacity:.35} 50%{height:22px;opacity:1} }
+@keyframes pulse   { 0%{box-shadow:0 0 0 0 rgba(244,135,75,.5)} 70%{box-shadow:0 0 0 12px rgba(244,135,75,0)} 100%{box-shadow:0 0 0 0 rgba(244,135,75,0)} }
+
+/* ── Results entrance ─────────────────────────────────────────────────────── */
+/* Applied by JS when results are shown — fades+rises the whole block in      */
+#appResultsSection.results-visible {
+  animation: resultsEnter var(--dur-slower) var(--ease-out-expo) both;
+}
+@keyframes resultsEnter {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #appResultsSection.results-visible { animation: none; opacity: 1; transform: none; }
+}
+
+/* ── Score ring easing via token ─────────────────────────────────────────── */
+.ring-val {
+  transition: stroke-dashoffset var(--dur-slower) var(--ease-out-expo) !important;
+}
+
+/* ── Score & sub-score number tabular figures ────────────────────────────── */
+.score-big { font-variant-numeric: tabular-nums; }
+.ss-val    { font-variant-numeric: tabular-nums; }
+
+/* ── Sub-score stagger-in ─────────────────────────────────────────────────── */
+.sub-score {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-slow) var(--ease-out-quint),
+              transform var(--dur-slow) var(--ease-out-quint);
+}
+.sub-score.ss-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sub-score { opacity: 1; transform: none; transition: none; }
+}
+
+/* ── Keyword pill stagger-in ─────────────────────────────────────────────── */
+.kw-pill {
+  opacity: 0;
+  transform: scale(.88);
+  transition: opacity var(--dur-base) var(--ease-spring),
+              transform var(--dur-base) var(--ease-spring);
+}
+.kw-pill.kw-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kw-pill { opacity: 1; transform: none; transition: none; }
+}
+
+/* ── Insight item (strengths / gaps) stagger-in ──────────────────────────── */
+.insight-item-animated {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-slow) var(--ease-out-quint),
+              transform var(--dur-slow) var(--ease-out-quint);
+}
+.insight-item-animated.ii-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .insight-item-animated { opacity: 1; transform: none; transition: none; }
+}
+
+/* ── Score ring glow pulse on reveal ─────────────────────────────────────── */
+.ring-val.ring-glow {
+  filter: drop-shadow(0 0 6px currentColor);
+  animation: ringGlowFade 1.8s var(--ease-smooth) forwards;
+}
+@keyframes ringGlowFade {
+  0%   { filter: drop-shadow(0 0 8px currentColor); }
+  70%  { filter: drop-shadow(0 0 6px currentColor); }
+  100% { filter: drop-shadow(0 0 2px currentColor); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring-val.ring-glow { animation: none; filter: none; }
+}
+
+/* ── Upload zone enhanced drag-over ─────────────────────────────────────── */
+/* (used for future upload zones; .dragover class already wired to the zone) */
+.upload-zone {
+  transition: border-color var(--dur-base) var(--ease-smooth),
+              background   var(--dur-base) var(--ease-smooth),
+              transform    var(--dur-base) var(--ease-spring);
+}
+.upload-zone.dragover {
+  transform: scale(1.025);
+  border-color: var(--blue);
+  background: rgba(74,144,217,.06);
+}
+
+/* ── App card hover lift (cards always visible, safe to add .card) ────────── */
+/* app-card already handles layout; .card adds the lift + shadow layer only  */
+.app-card.card {
+  transition: transform var(--dur-base) var(--ease-spring),
+              box-shadow var(--dur-base) var(--ease-smooth),
+              border-color var(--dur-base) var(--ease-smooth);
+}
+
+/* ── tip-banner entrance ──────────────────────────────────────────────────── */
+.tip-banner {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--dur-slow) var(--ease-out-quint),
+              transform var(--dur-slow) var(--ease-out-quint);
+}
+.tip-banner.tip-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tip-banner, .tip-banner.tip-visible { opacity: 1; transform: none; transition: none; }
+}
+
+/* ── Kw card hover lift ──────────────────────────────────────────────────── */
+.kw-card {
+  transition: transform var(--dur-base) var(--ease-spring),
+              box-shadow var(--dur-base) var(--ease-smooth);
+}
+
+/* ── Reset row fade-in ───────────────────────────────────────────────────── */
+.reset-row {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-slow) var(--ease-out-quint),
+              transform var(--dur-slow) var(--ease-out-quint);
+}
+.reset-row.rr-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reset-row, .reset-row.rr-visible { opacity: 1; transform: none; transition: none; }
+}
+
+.spinner    { width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,.3); border-top-color: white; border-radius: 50%; animation: spin .7s linear infinite; display: inline-block; }
+.btn-spinner{ width: 15px; height: 15px; border: 2.5px solid rgba(255,255,255,.3); border-top-color: white; border-radius: 50%; animation: spin .7s linear infinite; display: inline-block; }
+
+.score-banner {
+  border-radius: 20px; padding: 2rem 2.5rem; margin-bottom: 1.5rem;
+  display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center;
+  position: relative; overflow: hidden;
+}
+.score-banner::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.04) 1.5px, transparent 1.5px); background-size: 22px 22px; }
+.score-banner.high { background: linear-gradient(135deg, #0a3a0a, #1a5c1a); }
+.score-banner.mid  { background: linear-gradient(135deg, var(--dark), #1a3f72); }
+.score-banner.low  { background: linear-gradient(135deg, #5c2a0a, #8a3a12); }
+
+.score-circle { position: relative; z-index: 1; width: 130px; height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.score-circle svg { position: absolute; top: 0; left: 0; transform: rotate(-90deg); }
+.ring-bg  { fill: none; stroke: rgba(255,255,255,.1); stroke-width: 9; }
+.ring-val { fill: none; stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1); }
+.score-big { font-family: 'DM Serif Display', serif; font-size: 2.8rem; color: white; line-height: 1; position: relative; z-index: 1; }
+.score-sub-lbl { font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); position: relative; z-index: 1; margin-top: .15rem; }
+.score-right { position: relative; z-index: 1; }
+.score-right h2 { font-family: 'DM Serif Display', serif; font-size: 1.45rem; color: white; margin-bottom: .4rem; }
+.score-summary { color: rgba(255,255,255,.62); font-size: .9rem; line-height: 1.72; margin-bottom: .5rem; }
+.score-context { font-size: .78rem; color: rgba(255,255,255,.42); margin-bottom: 1.25rem; line-height: 1.6; }
+.sub-scores { display: flex; gap: .65rem; flex-wrap: wrap; }
+.sub-score { background: rgba(255,255,255,.1); border-radius: 9px; padding: .5rem .9rem; }
+.ss-lbl { font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.45); margin-bottom: .2rem; font-family: 'Sora', sans-serif; }
+.ss-val { font-family: 'Sora', sans-serif; font-size: .98rem; font-weight: 800; color: white; }
+
+.tip-banner { background: rgba(249,208,86,.1); border: 1.5px solid rgba(249,208,86,.35); border-radius: 14px; padding: 1.1rem 1.4rem; margin-bottom: 1.5rem; display: flex; align-items: flex-start; gap: .85rem; /* opacity/transform driven by .tip-visible — starts hidden via shared motion CSS */ }
+.tip-icon { font-size: 1.25rem; flex-shrink: 0; margin-top: .05rem; }
+.tip-content strong { display: block; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #7a5c00; margin-bottom: .3rem; font-family: 'Sora', sans-serif; }
+.tip-content p { font-size: .88rem; color: #7a5c00; line-height: 1.7; }
+
+.kw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.5rem; }
+.kw-card { background: white; border-radius: 14px; border: 1.5px solid var(--border); overflow: hidden; }
+.kw-card-head { padding: .85rem 1.25rem; border-bottom: 1px solid var(--border); background: var(--bg); }
+.kw-card-head h3 { font-family: 'Sora', sans-serif; font-size: .82rem; font-weight: 700; color: var(--dark); }
+.kw-pills { display: flex; flex-wrap: wrap; gap: .4rem; padding: 1rem 1.25rem; }
+.kw-pill { font-size: .76rem; font-weight: 700; padding: .26rem .72rem; border-radius: 20px; }
+.kw-pill.found   { background: rgba(93,187,99,.12); color: #2a6e2e; }
+.kw-pill.missing { background: rgba(224,90,90,.1);  color: #a03030; }
+
+.app-sidebar .pro-pill { background: linear-gradient(135deg, var(--blue), var(--sky)); }
+.app-sidebar .pro-pill:hover { box-shadow: 0 6px 18px rgba(74,144,217,.4); }
+
+.app-card { background: white; border-radius: 16px; border: 1px solid var(--border); overflow: hidden; margin-bottom: 1.5rem; }
+.app-card-head { padding: 1.1rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.app-card-head-left { display: flex; align-items: center; gap: .75rem; }
+.app-card-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(74,144,217,.1); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+.app-card-head h2 { font-size: .92rem; font-family: 'Sora', sans-serif; font-weight: 700; color: var(--dark); }
+.app-card-head p { font-size: .74rem; color: var(--soft); margin-top: .1rem; }
+.app-card-body { padding: 1.5rem; }
+
+.profile-box { background: var(--bg); border-radius: 10px; padding: 1rem 1.25rem; font-size: .85rem; color: var(--mid); line-height: 1.65; }
+.profile-box h4 { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); margin-bottom: .4rem; font-family: 'Sora', sans-serif; }
+.skill-chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .4rem; }
+.skill-chip { font-size: .72rem; font-weight: 700; padding: .2rem .6rem; border-radius: 20px; background: rgba(74,144,217,.1); color: var(--dark); }
+.no-profile-warn { background: rgba(244,135,75,.08); border: 1px solid rgba(244,135,75,.3); border-radius: 10px; padding: 1rem 1.25rem; font-size: .85rem; color: #8a4a20; display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.no-profile-warn a { color: var(--orange); font-weight: 700; text-decoration: none; }
+
+label.app-label { display: block; font-size: .73rem; font-weight: 700; color: var(--mid); margin-bottom: .4rem; letter-spacing: .05em; text-transform: uppercase; font-family: 'Sora', sans-serif; }
+.app-textarea { width: 100%; padding: .75rem 1rem; border-radius: 9px; border: 1.5px solid var(--border); background: var(--bg); font-family: 'DM Sans', sans-serif; font-size: .92rem; color: var(--dark); outline: none; transition: border-color .2s, box-shadow .2s; resize: vertical; line-height: 1.68; box-sizing: border-box; -webkit-appearance: none; appearance: none; }
+.app-textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(74,144,217,.1); background: white; }
+.char-count { font-size: .72rem; color: var(--soft); text-align: right; margin-top: .35rem; }
+
+.btn-analyse {
+  width: 100%; padding: 1rem; border-radius: 12px; border: none; cursor: pointer;
+  font-family: 'Sora', sans-serif; font-size: .98rem; font-weight: 800; color: white;
+  position: relative; overflow: hidden;
+  background: linear-gradient(90deg, var(--orange) 0%, var(--orlt) 50%, var(--orange) 100%);
+  background-size: 200% auto;
+  transition: transform .2s, box-shadow .2s;
+  display: flex; align-items: center; justify-content: center; gap: .6rem;
+  margin-top: 1.5rem; touch-action: manipulation;
+}
+.btn-analyse::after { content: ''; position: absolute; top: -50%; left: -160%; width: 38%; height: 200%; background: rgba(255,255,255,.22); transform: skewX(-20deg); transition: left var(--dur-slow) var(--ease-out-quint); pointer-events: none; }
+.btn-analyse:hover::after { left: 160%; }
+.btn-analyse:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(244,135,75,.45); }
+.btn-analyse:disabled { opacity: .6; cursor: not-allowed; transform: none; box-shadow: none; }
+
+#appResultsSection { display: none; }
+
+.insight-block { margin-bottom: 1.5rem; }
+.insight-list { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+.insight-item { display: flex; align-items: flex-start; gap: .75rem; padding: .8rem 1rem; border-radius: 10px; font-size: .87rem; line-height: 1.65; }
+.insight-item.strength { background: rgba(93,187,99,.07); border: 1px solid rgba(93,187,99,.2); color: #256b29; }
+.insight-item.gap      { background: rgba(224,90,90,.07); border: 1px solid rgba(224,90,90,.2); color: #a03030; }
+.insight-icon { font-size: .88rem; flex-shrink: 0; margin-top: .15rem; }
+
+.fix-this-gap-btn { padding: .3rem .78rem; border-radius: 20px; border: 1.5px solid var(--blue); background: rgba(74,144,217,.08); color: var(--blue); font-size: .74rem; font-weight: 800; font-family: 'Sora', sans-serif; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: all .18s; }
+.fix-this-gap-btn:hover { background: var(--blue); color: white; }
+.fix-this-gap-btn:disabled { opacity: .4; cursor: not-allowed; }
+.gap-done-badge { font-size: .72rem; font-weight: 800; color: #2a6e2e; background: rgba(93,187,99,.15); border-radius: 20px; padding: .22rem .65rem; white-space: nowrap; flex-shrink: 0; }
+.gap-done-bullet-row { padding: .5rem 1rem .9rem; font-size: .82rem; color: var(--mid); line-height: 1.6; border-top: 1px solid rgba(93,187,99,.2); display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+.gap-done-bullet-text { flex: 1; font-style: italic; }
+.btn-copy-bullet { flex-shrink: 0; padding: .25rem .65rem; border-radius: 8px; border: 1.5px solid var(--border); background: white; font-size: .72rem; font-weight: 700; font-family: 'Sora', sans-serif; cursor: pointer; color: var(--mid); transition: all .18s; white-space: nowrap; }
+.btn-copy-bullet:hover { border-color: var(--blue); color: var(--blue); }
+.insight-item.gap.gap-done { background: rgba(93,187,99,.06); border-color: rgba(93,187,99,.3); }
+
+.fix-panel { display: none; margin-top: .5rem; border-radius: 14px; border: 1.5px solid rgba(74,144,217,.22); background: white; overflow: hidden; box-shadow: 0 4px 20px rgba(27,79,138,.07); }
+.fix-panel.open { display: block; animation: fadeUp .2s ease; }
+.fix-panel-inner { padding: 1.15rem 1.25rem 1.3rem; }
+
+.fix-bars { display: flex; gap: 3px; align-items: flex-end; height: 22px; }
+.fix-bar { width: 4px; border-radius: 2px; background: var(--blue); animation: barPulse .9s ease-in-out infinite; }
+.fix-bar:nth-child(2){animation-delay:.15s} .fix-bar:nth-child(3){animation-delay:.3s} .fix-bar:nth-child(4){animation-delay:.45s} .fix-bar:nth-child(5){animation-delay:.6s}
+.fix-loading { display: flex; flex-direction: column; align-items: center; gap: .85rem; padding: .5rem 0; text-align: center; }
+.fix-loading-text { font-size: .86rem; font-weight: 700; color: var(--mid); font-family: 'Sora', sans-serif; }
+
+.fix-suggestions { display: none; }
+.fix-suggestions.show { display: block; animation: fadeUp .2s ease; }
+.suggestions-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: .85rem; }
+.suggestions-header-title { font-size: .82rem; font-weight: 700; color: var(--dark); font-family: 'Sora', sans-serif; display: flex; align-items: center; gap: .4rem; }
+.suggestions-header-title span { color: var(--blue); }
+.suggestions-count { font-size: .72rem; color: var(--soft); font-family: 'Sora', sans-serif; }
+.suggestion-card { background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px; padding: 1.35rem 1.4rem; font-size: .94rem; color: var(--dark); line-height: 1.75; margin-bottom: 1rem; text-align: center; min-height: 90px; display: flex; align-items: center; justify-content: center; }
+.suggestion-actions { display: flex; align-items: center; justify-content: center; gap: .85rem; margin-bottom: .85rem; }
+.btn-use-suggestion { padding: .72rem 1.75rem; border-radius: 10px; border: none; background: #1a1a2e; color: white; font-size: .9rem; font-weight: 700; font-family: 'Sora', sans-serif; cursor: pointer; transition: all .2s; display: flex; align-items: center; gap: .4rem; }
+.btn-use-suggestion:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+.btn-use-suggestion:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-suggestion-next { width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--blue); color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 700; box-shadow: 0 2px 8px rgba(74,144,217,.4); transition: all .18s; flex-shrink: 0; }
+.btn-suggestion-next:hover:not(:disabled) { transform: scale(1.1); box-shadow: 0 4px 14px rgba(74,144,217,.5); }
+.btn-suggestion-next:disabled { opacity: .3; cursor: not-allowed; transform: none; box-shadow: none; }
+.suggestion-dots { display: flex; gap: .45rem; align-items: center; justify-content: center; }
+.suggestion-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); transition: all .2s; cursor: pointer; }
+.suggestion-dot.active { background: #1a1a2e; transform: scale(1.25); }
+
+.bullet-options { display: none; }
+.bullet-options.show { display: block; }
+.bullet-options-label { font-size: .78rem; font-weight: 700; color: var(--mid); margin-bottom: .85rem; font-family: 'Sora', sans-serif; }
+.original-bullet-box { background: rgba(224,90,90,.06); border: 1px solid rgba(224,90,90,.18); border-radius: 10px; padding: .75rem 1rem; margin-bottom: .85rem; }
+.original-bullet-label { font-size: .69rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #a03030; margin-bottom: .35rem; font-family: 'Sora', sans-serif; }
+.original-bullet-text { font-size: .88rem; color: #a03030; line-height: 1.65; font-style: italic; }
+.bullet-list { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1rem; }
+.bullet-option { padding: .88rem 1rem; border-radius: 10px; border: 1.5px solid var(--border); background: var(--bg); cursor: pointer; font-size: .9rem; color: var(--dark); line-height: 1.6; transition: all .18s; text-align: left; width: 100%; font-family: 'DM Sans', sans-serif; }
+.bullet-option:hover { border-color: rgba(74,144,217,.4); background: rgba(74,144,217,.03); }
+.bullet-option.selected { border-color: var(--blue); background: rgba(74,144,217,.06); box-shadow: 0 2px 12px rgba(74,144,217,.1); }
+.btn-confirm-bullet { width: 100%; padding: .75rem; border-radius: 10px; border: none; background: linear-gradient(90deg, #1a5c1a, #5dbb63); color: white; font-size: .9rem; font-weight: 700; font-family: 'Sora', sans-serif; cursor: pointer; transition: all .2s; display: flex; align-items: center; justify-content: center; gap: .5rem; }
+.btn-confirm-bullet:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(93,187,99,.3); }
+.btn-confirm-bullet:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+/* ── Impact areas (two-step flow) ───────────────────────────────────────── */
+.impact-areas { display: none; }
+.impact-areas.show { display: block; animation: fadeUp .2s ease; }
+.impact-areas-label { font-size: .78rem; font-weight: 700; color: var(--mid); margin-bottom: .85rem; font-family: 'Sora', sans-serif; }
+.impact-list { display: flex; flex-direction: column; gap: .55rem; margin-bottom: 1rem; }
+.impact-chip { border: 1.5px solid var(--border); border-radius: 10px; padding: .8rem .95rem; background: var(--bg); cursor: pointer; transition: all .18s; }
+.impact-chip:hover { border-color: rgba(74,144,217,.4); }
+.impact-chip.selected { border-color: var(--blue); background: rgba(74,144,217,.06); box-shadow: 0 2px 12px rgba(74,144,217,.1); }
+.impact-chip-head { display: flex; align-items: center; gap: .5rem; }
+.impact-check { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--soft); display: inline-flex; align-items: center; justify-content: center; font-size: .72rem; color: transparent; flex-shrink: 0; transition: all .15s; }
+.impact-chip.selected .impact-check { background: var(--blue); border-color: var(--blue); color: white; }
+.impact-label { flex: 1; font-size: .9rem; font-weight: 600; color: var(--dark); line-height: 1.5; font-family: 'Sora', sans-serif; }
+.impact-badge { font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; border-radius: 20px; padding: .2rem .6rem; white-space: nowrap; flex-shrink: 0; font-family: 'Sora', sans-serif; }
+.impact-badge-green { color: var(--def-green); background: rgba(46,125,50,.12); }
+.impact-badge-amber { color: var(--def-amber); background: rgba(230,81,0,.12); }
+.impact-green.selected { border-color: var(--def-green); box-shadow: 0 2px 12px rgba(46,125,50,.12); }
+.impact-amber.selected { border-color: var(--def-amber); box-shadow: 0 2px 12px rgba(230,81,0,.12); }
+.impact-green.selected .impact-check { background: var(--def-green); border-color: var(--def-green); }
+.impact-amber.selected .impact-check { background: var(--def-amber); border-color: var(--def-amber); }
+.impact-rationale { font-size: .8rem; color: var(--mid); line-height: 1.55; margin-top: .45rem; padding-left: 1.7rem; }
+.impact-number-wrap { margin-top: .6rem; padding-left: 1.7rem; }
+.impact-number-wrap label { font-size: .78rem; font-weight: 700; color: var(--mid); font-family: 'Sora', sans-serif; display: flex; align-items: center; gap: .5rem; }
+.impact-number-input { width: 110px; padding: .4rem .6rem; border-radius: 8px; border: 1.5px solid var(--border); font-size: .88rem; font-family: 'DM Sans', sans-serif; color: var(--dark); }
+.impact-number-input:focus { outline: none; border-color: var(--blue); }
+
+/* ── Risk badge + confirmation gate on suggestions ──────────────────────── */
+.suggestion-risk-row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: .7rem; }
+.risk-badge { font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; border-radius: 20px; padding: .2rem .6rem; font-family: 'Sora', sans-serif; }
+.risk-low    { color: var(--def-green); background: rgba(46,125,50,.12); }
+.risk-medium { color: var(--def-amber); background: rgba(230,81,0,.12); }
+.risk-high   { color: var(--def-red);   background: rgba(198,40,40,.12); }
+.suggestion-source { font-size: .7rem; color: var(--soft); font-family: 'Sora', sans-serif; }
+.suggestion-confirm { display: flex; align-items: flex-start; gap: .5rem; margin-top: .85rem; padding-top: .7rem; border-top: 1px solid var(--border); font-size: .82rem; color: var(--mid); line-height: 1.5; text-align: left; cursor: pointer; }
+.suggestion-confirm input { margin-top: .2rem; flex-shrink: 0; }
+
+/* ── Try Anyway (last resort) ───────────────────────────────────────────── */
+.try-anyway { display: none; }
+.try-anyway.show { display: block; animation: fadeUp .2s ease; }
+.try-anyway-head { font-size: .82rem; font-weight: 700; color: var(--mid); margin-bottom: .85rem; font-family: 'Sora', sans-serif; }
+.best-evidence { border: 1.5px solid var(--def-green); border-radius: 10px; padding: .9rem 1rem; background: rgba(46,125,50,.05); margin-bottom: 1rem; }
+.best-evidence-label { font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--def-green); margin-bottom: .4rem; font-family: 'Sora', sans-serif; }
+.best-evidence-text { font-size: .9rem; color: var(--dark); line-height: 1.65; margin-bottom: .8rem; }
+.btn-use-evidence { padding: .6rem 1.3rem; border-radius: 9px; border: none; background: var(--def-green); color: white; font-size: .85rem; font-weight: 700; font-family: 'Sora', sans-serif; cursor: pointer; transition: all .18s; }
+.btn-use-evidence:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(46,125,50,.3); }
+.try-note { font-size: .8rem; color: var(--mid); line-height: 1.55; margin-bottom: .9rem; }
+.try-prompts.collapsed .try-prompts-list { display: none; }
+.try-prompts-toggle { background: none; border: none; font-size: .8rem; font-weight: 700; color: var(--blue); cursor: pointer; font-family: 'Sora', sans-serif; padding: .3rem 0; }
+.try-prompts-list { margin-top: .6rem; display: flex; flex-direction: column; gap: .5rem; }
+.try-prompt { border: 1px solid var(--border); border-radius: 9px; padding: .7rem .85rem; background: var(--bg); }
+.try-prompt-text { font-size: .86rem; color: var(--dark); line-height: 1.55; }
+.try-prompt-adds { font-size: .73rem; color: var(--soft); margin-top: .3rem; font-family: 'Sora', sans-serif; }
+
+/* ── Gap category headings + bullet impact tag ──────────────────────────── */
+.gap-category-heading { list-style: none; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--mid); font-family: 'Sora', sans-serif; margin: 1rem 0 .15rem; padding: 0 .2rem; }
+.gap-category-heading:first-child { margin-top: 0; }
+.bullet-impact-tag { font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--blue); font-family: 'Sora', sans-serif; margin-bottom: .3rem; }
+
+.generate-sticky { position: sticky; bottom: 0; background: white; border-top: 1.5px solid rgba(74,144,217,.15); border-radius: 16px 16px 16px 16px; padding: 1.1rem 1.5rem; display: flex; align-items: center; gap: 1.25rem; z-index: 20; box-shadow: 0 -6px 28px rgba(27,79,138,.1); }
+.gen-info { flex: 1; }
+.gen-info strong { display: block; font-size: .95rem; font-weight: 700; color: var(--dark); }
+.gen-info span { font-size: .8rem; color: var(--soft); }
+.generate-btn { padding: .85rem 2rem; border-radius: 11px; border: none; background: linear-gradient(90deg, #1a5c1a, #5dbb63); color: white; font-size: .97rem; font-weight: 700; font-family: 'Sora', sans-serif; cursor: pointer; display: flex; align-items: center; gap: .5rem; box-shadow: 0 6px 20px rgba(93,187,99,.3); transition: all .2s; white-space: nowrap; touch-action: manipulation; }
+.generate-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(93,187,99,.4); }
+.generate-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; background: var(--border); color: var(--soft); }
+
+.tmpl-wrap { max-width: 1100px; margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1.5px solid var(--border); }
+.tmpl-wrap h2 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; color: var(--dark); margin-bottom: .4rem; }
+.tmpl-wrap > p { font-size: .92rem; color: var(--mid); margin-bottom: 1.75rem; line-height: 1.65; }
+.tmpl-grid { display: grid; grid-template-columns: 1fr 420px; gap: 2rem; align-items: start; }
+.template-cards { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; margin-bottom: 2rem; }
+.tmpl-card { border: 2px solid var(--border); border-radius: 14px; overflow: hidden; cursor: pointer; transition: all .18s; background: white; }
+.tmpl-card:hover { border-color: rgba(74,144,217,.3); }
+.tmpl-card.selected { border-color: var(--blue); box-shadow: 0 4px 20px rgba(74,144,217,.15); }
+.tmpl-thumb { padding: 10px 10px 0; background: #f8fafb; }
+.tmpl-preview { padding: 10px 12px; background: white; border-radius: 6px 6px 0 0; height: 100px; }
+.tmpl-preview-header { border-bottom: 2px solid currentColor; padding-bottom: 6px; margin-bottom: 7px; }
+.tmpl-preview-name { height: 8px; border-radius: 2px; background: currentColor; margin-bottom: 3px; width: 50%; opacity: .85; }
+.tmpl-preview-sub  { height: 4px; border-radius: 2px; background: currentColor; width: 36%; opacity: .35; }
+.tmpl-preview-line { height: 3px; border-radius: 2px; background: #e0e8f0; margin-bottom: 3px; }
+.tmpl-card-footer { padding: 8px 12px 10px; display: flex; align-items: center; justify-content: space-between; }
+.tmpl-card-name { font-size: .85rem; font-weight: 700; color: var(--dark); }
+.tmpl-card-tag  { font-size: .68rem; color: var(--soft); margin-top: 1px; }
+.tmpl-check { width: 18px; height: 18px; border-radius: 50%; background: var(--blue); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .18s; }
+.tmpl-card.selected .tmpl-check { opacity: 1; }
+.tmpl-check-inner { color: white; font-size: 9px; font-weight: 800; }
+
+.preview-panel { position: sticky; top: 2rem; background: white; border-radius: 18px; border: 1.5px solid var(--border); box-shadow: 0 8px 32px rgba(27,79,138,.08); overflow: hidden; }
+.preview-header { padding: 14px 18px; border-bottom: 1px solid #f0f4f8; display: flex; align-items: center; justify-content: space-between; }
+.preview-title    { font-size: .88rem; font-weight: 700; color: var(--dark); }
+.preview-subtitle { font-size: .75rem; color: var(--soft); margin-top: 2px; }
+.preview-dots { display: flex; gap: 5px; }
+.preview-dot { width: 10px; height: 10px; border-radius: 50%; }
+.preview-body { padding: 16px; background: #f8f9fa; max-height: 580px; overflow-y: auto; }
+.cv-paper { background: white; border-radius: 8px; padding: 22px 20px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.preview-footer { padding: 14px 16px; }
+.download-formats { display: flex; gap: .55rem; margin-bottom: .65rem; }
+.dl-btn { flex: 1; padding: .68rem .4rem; border-radius: 10px; border: 1.5px solid var(--border); background: white; font-size: .82rem; font-weight: 700; font-family: 'Sora', sans-serif; cursor: pointer; transition: all .18s; display: flex; align-items: center; justify-content: center; gap: .3rem; color: var(--dark); }
+.dl-btn:hover:not(:disabled) { border-color: var(--blue); background: rgba(74,144,217,.04); color: var(--blue); }
+.dl-btn:disabled { opacity: .5; cursor: not-allowed; }
+.dl-btn.primary { background: linear-gradient(90deg, #e07000, #f4874b); color: white; border-color: transparent; box-shadow: 0 4px 14px rgba(244,135,75,.28); }
+.dl-btn.primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(244,135,75,.4); }
+.done-btn { width: 100%; padding: .78rem; border-radius: 10px; border: none; background: linear-gradient(90deg, #1a5c1a, #5dbb63); color: white; font-size: .88rem; font-weight: 700; font-family: 'Sora', sans-serif; cursor: pointer; margin-top: .55rem; transition: all .2s; display: flex; align-items: center; justify-content: center; gap: .5rem; box-shadow: 0 4px 14px rgba(93,187,99,.22); }
+.done-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(93,187,99,.35); }
+.done-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+.download-note { font-size: .74rem; color: var(--soft); text-align: center; margin-top: 8px; line-height: 1.5; }
+
+.score-delta { background: linear-gradient(135deg, #1a5c1a, #5dbb63); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; color: white; display: flex; align-items: center; gap: 1.5rem; box-shadow: 0 6px 24px rgba(93,187,99,.3); }
+.score-delta-icon { width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+.score-delta-text strong { display: block; font-family: 'DM Serif Display', serif; font-size: 1.35rem; line-height: 1.2; margin-bottom: .25rem; }
+.score-delta-text span   { font-size: .88rem; color: rgba(255,255,255,.85); }
+
+.reset-row { display: flex; justify-content: center; margin-top: 1rem; margin-bottom: 2rem; }
+.btn-reset-app { font-family: 'DM Sans', sans-serif; font-size: .88rem; font-weight: 600; padding: .65rem 1.75rem; border-radius: 10px; cursor: pointer; background: white; color: var(--mid); border: 1.5px solid var(--border); display: inline-flex; align-items: center; gap: .5rem; transition: all .2s; }
+.btn-reset-app:hover { border-color: var(--blue); color: var(--dark); }
+
+@media (max-width: 900px) { .app-main { padding: 1.5rem; } }
+@media (max-width: 700px) {
+  .score-banner { grid-template-columns: 1fr; text-align: center; }
+  .sub-scores { justify-content: center; }
+  .kw-grid { grid-template-columns: 1fr; }
+  .tmpl-grid { grid-template-columns: 1fr; }
+  .template-cards { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .score-banner { padding: 1.5rem; gap: 1.25rem; }
+  .score-circle { width: 100px; height: 100px; }
+  .score-circle svg { width: 100px; height: 100px; }
+  .score-big { font-size: 2.2rem; }
+  .generate-sticky { flex-direction: column; padding: .85rem 1.25rem; gap: .75rem; }
+  .generate-btn { width: 100%; justify-content: center; }
+  .download-formats { flex-direction: column; }
+  .dl-btn { width: 100%; }
+  .app-card-head { flex-wrap: wrap; }
+  .tmpl-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <aside class="app-sidebar">
+    <div class="sidebar-logo">
+      <a href="dashboard.html">Cleared<span style="color:var(--orange)">Path</span></a>
+    </div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section">Main</div>
+      <a class="sidebar-item" href="dashboard.html"><span class="sidebar-icon">&#8862;</span> Dashboard</a>
+
+      <div class="sidebar-section">Tools</div>
+      <a class="sidebar-item active" href="ATS.html"><span class="sidebar-icon">&#9676;</span> CV Match</a>
+      <a class="sidebar-item" href="tailor.html"><span class="sidebar-icon">&#9993;</span> Cover Letter</a>
+      <a class="sidebar-item" href="cv-library.html"><span class="sidebar-icon">&#128193;</span> CV Library</a>
+
+      <div class="sidebar-section">Account</div>
+      <a class="sidebar-item" href="profile.html"><span class="sidebar-icon">&#8857;</span> Profile</a>
+      <a class="sidebar-item" href="account-settings.html"><span class="sidebar-icon">&#9881;</span> Account Settings</a>
+      <button class="sidebar-item" id="logoutBtn"><span class="sidebar-icon">&rarr;</span> Log out</button>
+    </div>
+    <div class="sidebar-bottom">
+      <a class="pro-pill" id="proPill" href="pricing.html">&#10022; Upgrade to Pro</a>
+      <div class="sidebar-user" role="button" tabindex="0" aria-label="Go to profile">
+        <div class="user-av" id="userAvatar">?</div>
+        <div>
+          <div class="user-name" id="userName">Loading...</div>
+          <div class="user-plan" id="userPlan">Free</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Open menu" style="margin-bottom:1rem">&#9776; Menu</button>
+
+    <div style="margin-bottom:2rem">
+      <h1 data-enter style="--enter-delay:0ms;font-size:1.65rem;font-family:'DM Serif Display',serif;color:var(--dark);margin-bottom:.35rem">CV Match Score</h1>
+      <p data-enter style="--enter-delay:110ms;font-size:.9rem;color:var(--mid)">Find out how well your profile matches any job, and exactly what to fix before you apply.</p>
+    </div>
+
+    <div class="app-card card" data-reveal="up">
+      <div class="app-card-head">
+        <div class="app-card-head-left">
+          <div class="app-card-icon">&#128100;</div>
+          <div><h2>Your Career Profile</h2><p>This is what's being matched against the job</p></div>
+        </div>
+        <a href="profile.html" style="font-size:.8rem;font-weight:700;color:var(--blue);text-decoration:none">Edit profile &rarr;</a>
+      </div>
+      <div class="app-card-body">
+        <div id="appProfileStatus"></div>
+      </div>
+    </div>
+
+    <div class="app-card card" data-reveal="up">
+      <div class="app-card-head">
+        <div class="app-card-head-left">
+          <div class="app-card-icon">&#128203;</div>
+          <div><h2>Job Description</h2><p>Paste the role you want to apply for</p></div>
+        </div>
+      </div>
+      <div class="app-card-body">
+        <label class="app-label" for="appJdText">Job Description *</label>
+        <textarea class="app-textarea" id="appJdText" rows="12"
+          placeholder="Paste the full job description here...&#10;&#10;The more detail, the more accurate your score."
+          aria-label="Job description"></textarea>
+        <div class="char-count"><span id="appCharCount">0</span> characters</div>
+        <button class="btn-analyse" id="analyseBtn" onclick="runAppAnalysis()">
+          <span id="analyseBtnText">Analyse My Match</span>
+          <span id="analyseArrow">&rarr;</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="appResultsSection">
+
+      <div class="score-banner mid" id="appScoreBanner">
+        <div class="score-circle">
+          <svg width="130" height="130" viewBox="0 0 130 130">
+            <circle class="ring-bg"  cx="65" cy="65" r="54"/>
+            <circle class="ring-val" cx="65" cy="65" r="54" id="appRingVal" stroke-dasharray="339.3" stroke-dashoffset="339.3"/>
+          </svg>
+          <span class="score-big" id="appScoreNum">0</span>
+          <span class="score-sub-lbl">Job Match</span>
+        </div>
+        <div class="score-right">
+          <h2 id="appScoreTitle"></h2>
+          <p class="score-summary" id="appScoreSummary"></p>
+          <p class="score-context" id="appScoreContext"></p>
+          <div class="sub-scores">
+            <div class="sub-score"><div class="ss-lbl">Keywords</div><div class="ss-val" id="appKwScore">...</div></div>
+            <div class="sub-score"><div class="ss-lbl">Experience</div><div class="ss-val" id="appExpScore">...</div></div>
+            <div class="sub-score"><div class="ss-lbl">Format</div><div class="ss-val" id="appFmtScore">...</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-banner">
+        <div class="tip-icon">&#128161;</div>
+        <div class="tip-content">
+          <strong>Top priority</strong>
+          <p id="appTopTip">Your top action will appear here after analysis.</p>
+        </div>
+      </div>
+
+      <div class="kw-grid">
+        <div class="kw-card">
+          <div class="kw-card-head"><h3>&#9989; What you've already got</h3></div>
+          <div class="kw-pills" id="appMatchedKw"></div>
+        </div>
+        <div class="kw-card">
+          <div class="kw-card-head"><h3>&#10060; Missing Keywords</h3></div>
+          <div class="kw-pills" id="appMissingKw"></div>
+        </div>
+      </div>
+
+      <div class="app-card insight-block">
+        <div class="app-card-head">
+          <div class="app-card-head-left">
+            <div class="app-card-icon">&#128170;</div>
+            <div><h2>Your Strengths</h2><p>What's working in your favour</p></div>
+          </div>
+        </div>
+        <div class="app-card-body">
+          <ul class="insight-list" id="appStrengthsList"></ul>
+        </div>
+      </div>
+
+      <div class="app-card insight-block">
+        <div class="app-card-head">
+          <div class="app-card-head-left">
+            <div class="app-card-icon">&#9888;&#65039;</div>
+            <div><h2>Gaps to Close</h2><p>Fix these before applying. Click Fix this to get AI-written bullets</p></div>
+          </div>
+        </div>
+        <div class="app-card-body">
+          <ul class="insight-list" id="appGapsList"></ul>
+        </div>
+      </div>
+
+      <div class="reset-row">
+        <button class="btn-reset-app" onclick="resetAppAnalysis()">&larr; Check another role</button>
+      </div>
+
+    </div><!-- /appResultsSection -->
+
+    <div class="generate-sticky" id="generateSticky" style="display:none">
+      <div class="gen-info">
+        <strong id="genCount">0 gaps fixed</strong>
+        <span id="genLabel">Click "Fix this" on a gap above to start</span>
+      </div>
+      <button class="generate-btn" id="generateBtn" onclick="generateUpgradedCV()" disabled>
+        <span id="generateBtnText">Generate Upgraded CV &rarr;</span>
+      </button>
+    </div>
+
+    <div id="upgradeSection" style="display:none">
+      <div class="tmpl-wrap">
+        <div class="score-delta" id="scoreDelta" style="display:none">
+          <div class="score-delta-icon">&#128200;</div>
+          <div class="score-delta-text">
+            <strong id="scoreDeltaText">Match score improved!</strong>
+            <span id="scoreDeltaSub">Your upgraded CV is ready to download.</span>
+          </div>
+        </div>
+        <h2>Choose your template</h2>
+        <p>All templates are ATS-compatible. Your upgraded content stays the same, only the styling changes.</p>
+        <div class="tmpl-grid">
+          <div>
+            <div class="template-cards" id="templateCards"></div>
+          </div>
+          <div>
+            <div class="preview-panel">
+              <div class="preview-header">
+                <div>
+                  <div class="preview-title">Live preview</div>
+                  <div class="preview-subtitle" id="previewTemplateName">Meridian template</div>
+                </div>
+                <div class="preview-dots">
+                  <div class="preview-dot" style="background:#e05a5a"></div>
+                  <div class="preview-dot" style="background:#f9d056"></div>
+                  <div class="preview-dot" style="background:#5dbb63"></div>
+                </div>
+              </div>
+              <div class="preview-body">
+                <div class="cv-paper" id="cvPaper">Generating your upgraded CV&hellip;</div>
+              </div>
+              <div class="preview-footer">
+                <div class="download-formats">
+                  <button class="dl-btn primary" id="dlDocx" onclick="handleExport('docx')">&#8681; Word</button>
+                  <button class="dl-btn" id="dlPdf"  onclick="handleExport('pdf')">&#8681; PDF</button>
+                  <button class="dl-btn" id="dlTxt"  onclick="handleExport('txt')">.txt</button>
+                </div>
+                <button class="done-btn" id="doneBtn" onclick="finishAndRedirect()">
+                  &#10003; Done &middot; Save &amp; go to dashboard
+                </button>
+                <div class="download-note">Word and PDF use your selected template &middot; Saved to tracker on completion</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/auth.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/shared.js?v=2"></script>
+<script>
+'use strict'
+
+// ════════════════════════════════════════════════════
+//  GLOBALS
+// ════════════════════════════════════════════════════
+let lastScore   = 0
+let overallScore = 0
+let careerProfile = null
+let userFullName  = ''
+let userEmail     = ''
+let extractedCompany  = ''
+let extractedJobTitle = ''
+let extractedLocation = ''
+let currentGaps         = []
+let fixedGaps           = {}
+let currentFixingId     = null
+let currentBullets        = []
+let currentOriginalBullet = ''
+let currentHardFacts      = []
+let currentSafeInferences = []
+let currentJobTitle       = ''
+let currentCompany        = ''
+let currentSuggestions    = []
+let currentSuggestionIdx  = 0
+let selectedBulletIdx     = -1
+let usedBullets           = new Set()
+// Two-step impact flow + Try Anyway state
+let currentSelectedSuggestion = null  // suggestion (or bestEvidence) carried into impact-areas/impact-bullets
+let currentImpactAreas        = []    // impactAreas[] from /ai/impact-areas
+let currentPickRange          = { min: 1, max: 2 }
+let selectedImpactIds         = []    // ids of chosen impacts, in click order
+let currentUsedImpacts        = []    // usedImpacts[] echoed by /ai/impact-bullets, for labelling
+let currentTryAnyway          = null  // last /ai/try-anyway payload
+let tailoredCV          = ''
+let selectedTmpl        = 'meridian'
+let originalCvText      = ''
+let cvUploadId          = null
+let parsedCvName        = ''
+let cvVersionId         = null
+
+// CHANGE: plain / Keep My Format removed from TEMPLATES
+const TEMPLATES = [
+  { id: 'meridian', name: 'Meridian', tag: 'Most Popular',   accent: '#1B4F8A', tagColor: '#1B4F8A', tagBg: 'rgba(27,79,138,.12)'  },
+  { id: 'cascade',  name: 'Cascade',  tag: 'ATS Friendly',   accent: '#2c6e60', tagColor: '#1a7a5e', tagBg: 'rgba(26,122,94,.1)'   },
+  { id: 'apex',     name: 'Apex',     tag: 'Modern',         accent: '#1a3a5c', tagColor: '#5b21b6', tagBg: 'rgba(91,33,182,.1)'   },
+  { id: 'shore',    name: 'Shore',    tag: 'Minimal',        accent: '#264a7a', tagColor: '#92400e', tagBg: 'rgba(146,64,14,.1)'   },
+  { id: 'ember',    name: 'Ember',    tag: 'Warm Classic',   accent: '#7B1C2E', tagColor: '#7B1C2E', tagBg: 'rgba(123,28,46,.1)'   },
+  { id: 'dusk',     name: 'Dusk',     tag: 'Contemporary',   accent: '#3730A3', tagColor: '#3730A3', tagBg: 'rgba(55,48,163,.1)'   },
+]
+
+function cleanMarkdown(text) {
+  if (!text) return ''
+  return text
+    .replace(/\*\*([^*\n]+)\*\*/g, '$1')
+    .replace(/\*([^*\n]+)\*/g, '$1')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/^[-_]{3,}\s*$/gm, '')
+    .replace(/`([^`]+)`/g, '$1')
+    .trim()
+}
+
+// ════════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════════
+;(async () => {
+  const ok = await AUTH.guard()
+  if (!ok) return
+  await initAppMode()
+})()
+
+async function initAppMode() {
+  const user = AUTH.getUser()
+  if (!user?.id) { window.location.href = 'login.html'; return }
+
+  const [profile, careerRes, expRes, eduRes, uploadRes, miscRes] = await Promise.all([
+    AUTH.loadProfile(),
+    window.SB.from('career_profiles').select('id, summary, skills').eq('user_id', user.id).maybeSingle(),
+    window.SB.from('work_experience').select('*').eq('user_id', user.id).order('start_date', { ascending: false }),
+    window.SB.from('education').select('*').eq('user_id', user.id).order('start_date', { ascending: false }),
+    window.SB.from('cv_uploads').select('id, raw_text, parsed_profile').eq('user_id', user.id).order('created_at', { ascending: false }).limit(1).maybeSingle(),
+    window.SB.from('miscellaneous_sections')
+      .select('section_name, raw_text, content')
+      .eq('user_id', user.id)
+  ])
+
+  originalCvText = uploadRes?.data?.raw_text || ''
+  cvUploadId     = uploadRes?.data?.id || null
+  parsedCvName   = uploadRes?.data?.parsed_profile?.full_name || ''
+
+  AUTH.initUI()
+
+  if (AUTH.isPro()) {
+    document.getElementById('sidebarUpgradeItem')?.remove()
+    document.getElementById('proPill')?.remove()
+  }
+
+  const career = careerRes?.data
+  const exp    = expRes?.data  || []
+  const edu    = eduRes?.data  || []
+  const misc   = miscRes?.data || []
+
+  if (miscRes?.error) {
+    console.error('[ATS] miscellaneous_sections:', miscRes.error.message)
+  }
+
+  const hasAnyProfileData =
+    career?.summary ||
+    (career?.skills || []).length ||
+    exp.length ||
+    edu.length ||
+    misc.length
+
+  if (hasAnyProfileData) {
+    const u = AUTH.getUser()
+    const personal = { name: u?.user_metadata?.full_name || '', email: u?.email || '' }
+    userFullName  = personal.name
+    userEmail     = personal.email
+    careerProfile = formatCareerProfile(career, exp, edu, personal, misc)
+    renderAppProfileStatus(career, exp, edu)
+  } else {
+    document.getElementById('appProfileStatus').innerHTML = `
+      <div class="no-profile-warn">
+        &#9888;&#65039; No career profile found. Your score will not be accurate without one.
+        <a href="profile.html">Set up your profile &rarr;</a>
+      </div>`
+  }
+
+  const publicJd = sessionStorage.getItem('cp_ats_jd')
+  if (publicJd) {
+    document.getElementById('appJdText').value = publicJd
+    document.getElementById('appCharCount').textContent = publicJd.length
+    sessionStorage.removeItem('cp_ats_jd')
+    window.showToast('Your job description has been carried over. Hit Analyse to see your full score.')
+  }
+
+  const prefill = sessionStorage.getItem('cp_prefill_jd')
+  if (prefill) {
+    document.getElementById('appJdText').value = prefill
+    document.getElementById('appCharCount').textContent = prefill.length
+    sessionStorage.removeItem('cp_prefill_jd')
+  }
+
+  const savedCV = sessionStorage.getItem('cp_tailored_cv')
+  if (savedCV) {
+    tailoredCV         = savedCV
+    selectedTmpl       = sessionStorage.getItem('cp_tmpl')          || 'meridian'
+    lastScore          = parseInt(sessionStorage.getItem('cp_last_score') || '0', 10)
+    extractedCompany   = sessionStorage.getItem('cp_ext_company')   || ''
+    extractedJobTitle  = sessionStorage.getItem('cp_ext_title')     || ''
+    extractedLocation  = sessionStorage.getItem('cp_ext_location')  || ''
+  }
+}
+
+function formatCareerProfile(career, exp, edu, personal = {}, misc = []) {
+  const { name = '', email = '' } = personal
+  const contactHeader = [name, email].filter(Boolean).join('\n')
+  const header = contactHeader ? contactHeader + '\n\n' : ''
+  const expText = exp.map(e =>
+    `${e.job_title} at ${e.company} (${fmtDate(e.start_date)} to ${e.is_current ? 'Present' : fmtDate(e.end_date)})\n${e.description || ''}\n${(e.bullet_points || []).join('\n')}`
+  ).join('\n\n')
+  const eduText = edu.map(e =>
+    `${e.degree || ''} ${e.field_of_study || ''} at ${e.institution} (${fmtDate(e.end_date)})`
+  ).join('\n')
+  const miscText = misc.flatMap(section => {
+    const items = []
+    const add = v => { if (typeof v === 'string' && v.trim()) items.push(v.trim()) }
+    const readItem = item => {
+      if (!item) return
+      if (typeof item === 'string') return add(item)
+      add(item.text); add(item.title); add(item.description)
+      if (Array.isArray(item.bullets)) item.bullets.forEach(add)
+    }
+    if (Array.isArray(section.content)) section.content.forEach(readItem)
+    else if (section.content && typeof section.content === 'object') readItem(section.content)
+    add(section.raw_text)
+    const unique = [...new Set(items)]
+    if (!unique.length) return []
+    return [`Title: ${section.section_name}\nEvidence: ${unique.join(' ')}`]
+  }).join('\n\n')
+  return `${header}PROFESSIONAL SUMMARY:\n${career.summary || ''}\n\nSKILLS:\n${(career.skills || []).join(', ')}\n\nWORK EXPERIENCE:\n${expText}\n\nEDUCATION:\n${eduText}${miscText ? `\n\nPROJECT / ACADEMIC EVIDENCE:\n${miscText}` : ''}`
+}
+
+function renderAppProfileStatus(career, exp, edu) {
+  const expCount   = exp.length
+  const skillCount = (career.skills || []).length
+  document.getElementById('appProfileStatus').innerHTML = `
+    <div class="profile-box">
+      <h4>Summary</h4>
+      <p>${xss((career.summary || '').slice(0, 120))}${(career.summary?.length || 0) > 120 ? '\u2026' : ''}</p>
+      ${skillCount ? `
+        <h4 style="margin-top:.75rem">Skills</h4>
+        <div class="skill-chips">
+          ${(career.skills || []).slice(0, 8).map(s => `<span class="skill-chip">${xss(s)}</span>`).join('')}
+          ${skillCount > 8 ? `<span class="skill-chip">+${skillCount - 8} more</span>` : ''}
+        </div>` : ''}
+      <h4 style="margin-top:.75rem">Experience</h4>
+      <p>${expCount} role${expCount !== 1 ? 's' : ''} \u00b7 ${edu.length} education entr${edu.length !== 1 ? 'ies' : 'y'}</p>
+    </div>`
+}
+
+// ════════════════════════════════════════════════════
+//  ANALYSE
+// ════════════════════════════════════════════════════
+document.getElementById('appJdText')?.addEventListener('input', function() {
+  document.getElementById('appCharCount').textContent = this.value.length
+})
+
+async function runAppAnalysis() {
+  const jd = document.getElementById('appJdText').value.trim()
+  if (!jd)            { window.showToast('Please paste a job description first.', 'error'); return }
+  if (!careerProfile) { window.showToast('Please set up your career profile first.', 'error'); return }
+
+  const btn = document.getElementById('analyseBtn')
+  btn.disabled = true
+  document.getElementById('analyseBtnText').textContent = 'Analysing\u2026'
+  document.getElementById('analyseArrow').innerHTML = '<span class="spinner"></span>'
+  document.getElementById('appResultsSection').style.display = 'none'
+
+  try {
+    const matchToken = await AUTH.getValidToken()
+    if (!matchToken) { window.showToast('Session expired. Please log in again.', 'error'); return }
+    const res = await fetch(`${window.EDGE_BASE}/ai/match`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${matchToken}` },
+      body: JSON.stringify({ jobDescription: jd, careerProfile })
+    })
+    const data = await res.json()
+
+    if (!res.ok) {
+      window.showToast(data.error || 'Analysis failed. Please try again.', 'error')
+      return
+    }
+
+    renderAppResults(data.match, jd)
+
+    window.SB.from('usage_events').insert({
+      event_type: 'cv_match',
+      metadata: {
+        score:   overallScore,
+        role:    extractedJobTitle || null,
+        company: extractedCompany  || null
+      }
+    }).then(() => {}).catch(() => {})
+
+    window.showToast('Analysis complete!')
+  } catch (err) {
+    console.error('[ATS/match]', err)
+    window.showToast('Could not reach server. Please try again.', 'error')
+  } finally {
+    btn.disabled = false
+    document.getElementById('analyseBtnText').textContent = 'Analyse My Match'
+    document.getElementById('analyseArrow').textContent = '\u2192'
+  }
+}
+
+function renderAppResults(m, jd) {
+  lastScore = m.overallScore || 0
+  overallScore = m.overallScore || 0
+
+  extractedCompany  = (m.extractedCompany  || '').replace(/^not specified$/i, '').trim()
+  extractedJobTitle = (m.extractedJobTitle || '').replace(/^not specified$/i, '').trim()
+  extractedLocation = (m.extractedLocation || '').replace(/^null$/i, '').trim()
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  const banner = document.getElementById('appScoreBanner')
+  banner.className = `score-banner ${lastScore >= 80 ? 'high' : lastScore >= 60 ? 'mid' : 'low'}`
+  const subLblReset = document.querySelector('#appScoreBanner .score-sub-lbl')
+  if (subLblReset) subLblReset.textContent = 'Job Match'
+
+  // Score ring \u2014 reset to 0 first (instant), then animate to target via CSS token transition
+  const ring = document.getElementById('appRingVal')
+  ring.style.stroke = scoreColour(lastScore)
+  ring.style.transition = 'none'
+  ring.style.strokeDashoffset = '339.3'
+  ring.classList.remove('ring-glow')
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      ring.style.transition = '' // restore CSS token transition
+      ring.style.strokeDashoffset = String(339.3 - (lastScore / 100) * 339.3)
+      if (!reduced) {
+        setTimeout(() => ring.classList.add('ring-glow'), 120)
+      }
+    })
+  })
+
+  // Count-up with reduced-motion guard
+  animateNum('appScoreNum', 0, lastScore, reduced ? 0 : 1300, '%')
+
+  document.getElementById('appScoreTitle').textContent   = scoreTitle(lastScore)
+  document.getElementById('appScoreSummary').textContent = m.hiringSummary || ''
+  document.getElementById('appScoreContext').textContent = scoreContext(lastScore)
+  document.getElementById('appKwScore').textContent      = (m.keywordScore    || 0) + '%'
+  document.getElementById('appExpScore').textContent     = (m.experienceScore || 0) + '%'
+  document.getElementById('appFmtScore').textContent     = (m.formatScore     || 0) + '%'
+  document.getElementById('appTopTip').textContent       = m.topTip || ''
+
+  // Sub-scores: stagger in after the ring animation starts settling
+  const subScoreEls = document.querySelectorAll('#appScoreBanner .sub-score')
+  subScoreEls.forEach((el, i) => {
+    el.classList.remove('ss-visible')
+    if (reduced) { el.classList.add('ss-visible'); return }
+    setTimeout(() => el.classList.add('ss-visible'), 520 + i * 90)
+  })
+
+  // Tip banner entrance \u2014 brief delay so banner settles first
+  const tipBanner = document.querySelector('#appResultsSection .tip-banner')
+  if (tipBanner) {
+    tipBanner.classList.remove('tip-visible')
+    if (reduced) { tipBanner.classList.add('tip-visible') }
+    else { setTimeout(() => tipBanner.classList.add('tip-visible'), 340) }
+  }
+
+  renderKwPills('appMatchedKw', m.matchedKeywords || [], 'found')
+  renderKwPills('appMissingKw', m.missingKeywords || [], 'missing')
+
+  // Strengths list \u2014 stagger-in each item
+  const strengthsHTML = (m.strengths || []).map((s, i) =>
+    `<li class="insight-item strength insight-item-animated" style="--ii-delay:${i}" data-ii="${i}"><span class="insight-icon">\u2713</span>${xss(s)}</li>`
+  ).join('')
+  document.getElementById('appStrengthsList').innerHTML = strengthsHTML
+  document.querySelectorAll('#appStrengthsList .insight-item-animated').forEach((el, i) => {
+    if (reduced) { el.classList.add('ii-visible'); return }
+    setTimeout(() => el.classList.add('ii-visible'), 480 + i * 80)
+  })
+
+  // Gaps list - render grouped by capability (gapCategories) when present,
+  // else fall back to the flat gaps list. currentGaps is kept as a flat array
+  // of requirement strings in render order so the fix-pipeline indices align.
+  fixedGaps       = {}
+  usedBullets     = new Set()
+  currentFixingId = null
+  currentGaps     = []
+
+  let gapsHTML = ''
+  const gapCats = Array.isArray(m.gapCategories) ? m.gapCategories.slice() : []
+  if (gapCats.length) {
+    // __other__ renders last, with normal styling
+    gapCats.sort((a, b) => (a.group === '__other__' ? 1 : 0) - (b.group === '__other__' ? 1 : 0))
+    gapCats.forEach((cat) => {
+      const catGaps = (cat.gaps || []).filter((g) => g && g.text)
+      if (!catGaps.length) return
+      gapsHTML += `<li class="gap-category-heading">${xss(cat.label || 'Other requirements')}</li>`
+      catGaps.forEach((g) => {
+        gapsHTML += buildGapItem(currentGaps.length, g.text, false)  // .text is bracket-free
+        currentGaps.push(g.text)
+      })
+    })
+  }
+  if (!currentGaps.length) {
+    // Fallback: flat list (older shape; may still carry [keyword] brackets)
+    currentGaps = m.gaps || []
+    gapsHTML = currentGaps.map((g, i) => buildGapItem(i, g, false)).join('')
+  }
+  document.getElementById('appGapsList').innerHTML = gapsHTML
+  document.querySelectorAll('#appGapsList .insight-item').forEach((el, i) => {
+    el.classList.add('insight-item-animated')
+    if (reduced) { el.classList.add('ii-visible'); return }
+    setTimeout(() => el.classList.add('ii-visible'), 560 + i * 80)
+  })
+
+  updateGenerateBtn()
+
+  // Show results with entrance animation
+  const resultsEl = document.getElementById('appResultsSection')
+  resultsEl.style.display = 'block'
+  resultsEl.classList.remove('results-visible')
+  void resultsEl.offsetWidth // reflow to re-trigger
+  resultsEl.classList.add('results-visible')
+
+  document.getElementById('generateSticky').style.display = 'flex'
+
+  // Reset-row fade-in \u2014 last to appear
+  const resetRow = resultsEl.querySelector('.reset-row')
+  if (resetRow) {
+    resetRow.classList.remove('rr-visible')
+    if (reduced) { resetRow.classList.add('rr-visible') }
+    else { setTimeout(() => resetRow.classList.add('rr-visible'), 640) }
+  }
+
+  const scrollBehavior = reduced ? 'auto' : 'smooth'
+  resultsEl.scrollIntoView({ behavior: scrollBehavior, block: 'start' })
+}
+
+function resetAppAnalysis() {
+  document.getElementById('appResultsSection').style.display = 'none'
+  document.getElementById('generateSticky').style.display    = 'none'
+  document.getElementById('upgradeSection').style.display    = 'none'
+  document.getElementById('appJdText').value = ''
+  document.getElementById('appCharCount').textContent = '0'
+  fixedGaps = {}; currentGaps = []; tailoredCV = ''
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+// ════════════════════════════════════════════════════
+//  FIX THIS PIPELINE
+// ════════════════════════════════════════════════════
+function buildGapItem(idx, gapText, isDone) {
+  const id = 'gap' + idx
+  if (isDone) {
+    // CHANGE: added copy button to confirmed bullet row
+    return `
+      <li class="insight-item gap gap-done" id="${id}-item">
+        <div style="display:flex;align-items:flex-start;gap:.75rem;flex:1">
+          <span class="insight-icon">\u2713</span><span>${xss(gapText)}</span>
+        </div>
+        <span class="gap-done-badge">\u2713 Fixed</span>
+      </li>
+      <div class="gap-done-bullet-row" id="${id}-bullet">
+        <span class="gap-done-bullet-text">${xss(fixedGaps[id]?.bullet || '')}</span>
+        <button class="btn-copy-bullet" onclick="copyBullet('${id}')">&#128203; Copy</button>
+      </div>`
+  }
+  return `
+    <li class="insight-item gap" id="${id}-item" style="flex-direction:column;align-items:stretch;gap:.6rem">
+      <div style="display:flex;align-items:flex-start;gap:.75rem">
+        <span class="insight-icon">\u26a0</span>
+        <span style="flex:1">${xss(gapText)}</span>
+        <button class="fix-this-gap-btn" id="${id}-btn" onclick="openFixPanel('${id}',${idx})">\u2736 Fix this</button>
+      </div>
+      <div class="fix-panel" id="${id}-panel">
+        <div class="fix-panel-inner">
+
+          <!-- Stage 1: identifying suggestions -->
+          <div class="fix-loading" id="${id}-loading">
+            <div class="fix-bars"><div class="fix-bar"></div><div class="fix-bar"></div><div class="fix-bar"></div><div class="fix-bar"></div><div class="fix-bar"></div></div>
+            <div class="fix-loading-text">Identifying suggestions\u2026</div>
+          </div>
+
+          <!-- Stage 2: suggestions carousel -->
+          <div class="fix-suggestions" id="${id}-suggestions">
+            <div class="suggestions-header">
+              <div class="suggestions-header-title">&#10022; <span>Cleared</span> Suggestions</div>
+              <span class="suggestions-count" id="${id}-scount">1 of 4</span>
+            </div>
+            <div class="suggestion-card" id="${id}-scard"></div>
+            <div class="suggestion-actions">
+              <button class="btn-suggestion-next" id="${id}-sprev" onclick="navSuggestion('${id}',-1)" title="Previous suggestion">&#8592;</button>
+              <button class="btn-use-suggestion" id="${id}-suse" onclick="useSuggestion('${id}',${idx})">&#10003; Use this</button>
+              <button class="btn-suggestion-next" id="${id}-snext" onclick="navSuggestion('${id}',1)" title="Next suggestion">&#8594;</button>
+            </div>
+            <div class="suggestion-dots" id="${id}-sdots"></div>
+          </div>
+
+          <!-- Stage 2b: Try Anyway (last resort, shown when no evidence matched) -->
+          <div class="try-anyway" id="${id}-tryanyway"></div>
+
+          <!-- Stage 3: identifying impact / writing bullets -->
+          <div class="fix-loading" id="${id}-loading2" style="display:none">
+            <div class="fix-bars"><div class="fix-bar"></div><div class="fix-bar"></div><div class="fix-bar"></div><div class="fix-bar"></div><div class="fix-bar"></div></div>
+            <div class="fix-loading-text">Identifying impact\u2026</div>
+          </div>
+
+          <!-- Stage 3b: impact areas (pick 1-2) -->
+          <div class="impact-areas" id="${id}-impacts">
+            <div class="impact-areas-label">Pick the impact this adds:</div>
+            <div class="impact-list" id="${id}-ialist"></div>
+            <button class="btn-confirm-bullet" id="${id}-icontinue" onclick="continueToImpactBullets('${id}',${idx})" disabled>Continue \u2192</button>
+          </div>
+
+          <!-- Stage 4: bullet options -->
+          <div class="bullet-options" id="${id}-bullets">
+            <div class="bullet-options-label">Which of these best describes your experience?</div>
+            <div class="bullet-list" id="${id}-blist"></div>
+            <button class="btn-confirm-bullet" id="${id}-confirm" onclick="confirmBullet('${id}',${idx})" disabled>Confirm selection \u2192</button>
+          </div>
+
+        </div>
+      </div>
+    </li>`
+}
+
+async function openFixPanel(id, idx) {
+  if (fixedGaps[id]) return
+
+  if (currentFixingId && currentFixingId !== id) {
+    getEl(currentFixingId + '-panel')?.classList.remove('open')
+    const prevBtn = getEl(currentFixingId + '-btn')
+    if (prevBtn) prevBtn.disabled = false
+  }
+
+  currentFixingId       = id
+  currentBullets        = []
+  currentOriginalBullet = ''
+  currentHardFacts      = []
+  currentSafeInferences = []
+  currentJobTitle       = ''
+  currentCompany        = ''
+  currentSuggestions    = []
+  currentSuggestionIdx  = 0
+  selectedBulletIdx     = -1
+  currentSelectedSuggestion = null
+  currentImpactAreas    = []
+  currentPickRange      = { min: 1, max: 2 }
+  selectedImpactIds     = []
+  currentUsedImpacts    = []
+  currentTryAnyway      = null
+
+  const panel = getEl(id + '-panel')
+  if (!panel) return
+  panel.classList.add('open')
+
+  // Show stage 1 loading, hide everything else
+  showEl(id + '-loading')
+  getEl(id + '-suggestions')?.classList.remove('show')
+  hideEl(id + '-loading2')
+  hideEl(id + '-bullets')
+  getEl(id + '-impacts')?.classList.remove('show'); hideEl(id + '-impacts')
+  getEl(id + '-tryanyway')?.classList.remove('show'); hideEl(id + '-tryanyway')
+
+  const btn = getEl(id + '-btn')
+  if (btn) btn.disabled = true
+
+  setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 150)
+
+  const jd = document.getElementById('appJdText').value.trim()
+
+  try {
+    // ── Stage 1: get suggestions carousel ──────────────────────────────────
+    const token = await AUTH.getValidToken()
+    if (!token) { window.showToast('Session expired. Please log in again.', 'error'); closeFixPanel(id); return }
+
+    const res = await fetch(`${window.EDGE_BASE}/ai/cleared-suggestions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ gapRequirement: currentGaps[idx], jobDescription: jd, careerProfile })
+    })
+    const data = await res.json()
+
+    if (!res.ok) {
+      window.showToast(data.error || 'Could not generate suggestions. Please try again.', 'error')
+      closeFixPanel(id); return
+    }
+
+    if (!data.suggestions?.length) {
+      // No ready-made evidence matched this gap - Try Anyway is the last resort.
+      runTryAnyway(id, idx)
+      return
+    }
+
+    currentSuggestions   = data.suggestions
+    console.log('[cleared-suggestions] currentSuggestions:', currentSuggestions)
+    currentSuggestionIdx = 0
+    hideEl(id + '-loading')
+    renderSuggestions(id)
+  } catch (err) {
+    console.error('[openFixPanel:suggestions]', err)
+    window.showToast('Could not reach server. Please try again.', 'error')
+    closeFixPanel(id)
+  }
+}
+
+async function submitFeedback(eventType, itemText, rating, gapLabel) {
+  try {
+    await window.SB.from('feedback').insert({
+      user_id:    AUTH.getUser()?.id || null,
+      event_type: eventType,
+      item_text:  itemText || null,
+      rating,
+      gap_label:  gapLabel || null,
+      context: {
+        role:    extractedJobTitle || null,
+        company: extractedCompany  || null,
+        score:   overallScore      || null
+      }
+    })
+  } catch (e) { console.error('[feedback]', e) }
+}
+
+function renderSuggestions(id) {
+  const suggestionsEl = getEl(id + '-suggestions')
+  const cardEl        = getEl(id + '-scard')
+  const dotsEl        = getEl(id + '-sdots')
+  const countEl       = getEl(id + '-scount')
+  const nextBtn       = getEl(id + '-snext')
+  const gapIdx        = parseInt(String(id).replace(/^gap/, ''), 10)
+  const sug           = currentSuggestions[currentSuggestionIdx] || {}
+  const sugRisk       = (sug.riskLevel === 'high' || sug.riskLevel === 'medium') ? sug.riskLevel : 'low'
+  const sugNeedsOk    = sug.needsUserConfirmation === true
+
+  if (cardEl) cardEl.innerHTML = `
+    <div style="width:100%">
+      <div class="suggestion-risk-row">
+        <span class="risk-badge risk-${sugRisk}">${riskLabel(sugRisk)}</span>
+        ${sug.sourceLabel ? `<span class="suggestion-source">${xss(sug.sourceLabel)}</span>` : ''}
+      </div>
+      <div>${xss(sug.text || '')}</div>
+      ${sugNeedsOk ? `
+      <label class="suggestion-confirm">
+        <input type="checkbox" id="${id}-sconfirm" onchange="updateUseBtn('${id}')">
+        <span>I can back this up if a hiring manager asks about it.</span>
+      </label>` : ''}
+      <div style="display:flex;justify-content:flex-end;gap:.4rem;
+        margin-top:.75rem;padding-top:.6rem;border-top:1px solid var(--border)">
+        <button
+          onclick="submitFeedback('suggestion', currentSuggestions[currentSuggestionIdx]?.text, 'like', currentGaps[${gapIdx}]); this.style.opacity='1'; this.nextElementSibling.style.opacity='.35'"
+          title="Helpful"
+          style="background:none;border:1.5px solid var(--border);border-radius:6px;
+          padding:.2rem .55rem;font-size:.85rem;cursor:pointer;
+          transition:border-color .15s;line-height:1.4">
+          👍
+        </button>
+        <button
+          onclick="submitFeedback('suggestion', currentSuggestions[currentSuggestionIdx]?.text, 'dislike', currentGaps[${gapIdx}]); this.style.opacity='1'; this.previousElementSibling.style.opacity='.35'"
+          title="Not helpful"
+          style="background:none;border:1.5px solid var(--border);border-radius:6px;
+          padding:.2rem .55rem;font-size:.85rem;cursor:pointer;
+          transition:border-color .15s;line-height:1.4">
+          👎
+        </button>
+      </div>
+    </div>`
+
+  if (countEl) countEl.textContent = `${currentSuggestionIdx + 1} of ${currentSuggestions.length}`
+
+  if (dotsEl) {
+    dotsEl.innerHTML = currentSuggestions.map((_, i) =>
+      `<div class="suggestion-dot${i === currentSuggestionIdx ? ' active' : ''}" onclick="jumpSuggestion('${id}',${i})"></div>`
+    ).join('')
+  }
+
+  const prevBtn = getEl(id + '-sprev')
+  if (prevBtn) prevBtn.disabled = currentSuggestionIdx === 0
+  if (nextBtn) nextBtn.disabled = currentSuggestionIdx === currentSuggestions.length - 1
+
+  if (suggestionsEl) suggestionsEl.classList.add('show')
+  updateUseBtn(id)
+}
+
+function riskLabel(level) {
+  return level === 'high' ? 'High risk' : level === 'medium' ? 'Medium risk' : 'Low risk'
+}
+
+// Gate the "Use this" button: medium/high-risk suggestions (needsUserConfirmation)
+// require the explicit confirmation checkbox before they can enter the impact flow.
+function updateUseBtn(id) {
+  const sug = currentSuggestions[currentSuggestionIdx] || {}
+  const btn = getEl(id + '-suse')
+  if (!btn) return
+  if (sug.needsUserConfirmation === true) {
+    const cb = getEl(id + '-sconfirm')
+    btn.disabled = !(cb && cb.checked)
+  } else {
+    btn.disabled = false
+  }
+}
+
+function navSuggestion(id, delta) {
+  const next = currentSuggestionIdx + delta
+  // cycle back to start when advancing past the last card
+  if (next >= currentSuggestions.length) { currentSuggestionIdx = 0 }
+  else if (next < 0) { currentSuggestionIdx = currentSuggestions.length - 1 }
+  else { currentSuggestionIdx = next }
+  renderSuggestions(id)
+}
+
+function jumpSuggestion(id, idx) {
+  currentSuggestionIdx = idx
+  renderSuggestions(id)
+}
+
+// Stage 2 -> 3: user picks a suggestion. Risk-gated, then into the impact step.
+async function useSuggestion(id, idx) {
+  const sug = currentSuggestions[currentSuggestionIdx]
+  if (!sug) return
+  // Risk gate: medium/high suggestions must be explicitly confirmed first.
+  if (sug.needsUserConfirmation === true) {
+    const cb = getEl(id + '-sconfirm')
+    if (!cb || !cb.checked) { window.showToast('Tick the box to confirm you can back this up first.', 'error'); return }
+  }
+  startImpactFlow(id, idx, sug)
+}
+
+// Shared entry into the impact-areas step. `suggestionLike` is a cleared
+// suggestion OR a try-anyway bestEvidence object - both carry
+// text/sourceId/sourceType/sourceLabel, which is all impact-areas needs.
+async function startImpactFlow(id, idx, suggestionLike) {
+  currentSelectedSuggestion = suggestionLike
+  currentImpactAreas = []
+  selectedImpactIds  = []
+
+  getEl(id + '-suggestions')?.classList.remove('show')
+  getEl(id + '-tryanyway')?.classList.remove('show')
+  hideEl(id + '-tryanyway')
+  hideEl(id + '-impacts')
+  hideEl(id + '-bullets')
+  setLoading2Text(id, 'Identifying impact…')
+  showEl(id + '-loading2')
+
+  const jd = document.getElementById('appJdText').value.trim()
+
+  try {
+    const token = await AUTH.getValidToken()
+    if (!token) { window.showToast('Session expired. Please log in again.', 'error'); closeFixPanel(id); return }
+
+    const res = await fetch(`${window.EDGE_BASE}/ai/impact-areas`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({
+        gapRequirement: currentGaps[idx],
+        jobDescription: jd,
+        selectedSuggestion: {
+          text:        suggestionLike.text,
+          sourceId:    suggestionLike.sourceId,
+          sourceType:  suggestionLike.sourceType,
+          sourceLabel: suggestionLike.sourceLabel
+        }
+      })
+    })
+    const data = await res.json()
+
+    if (!res.ok || !Array.isArray(data.impactAreas) || !data.impactAreas.length) {
+      // No impact areas - fall back to legacy single-step bullets
+      // (impact-bullets without selectedImpacts -> 3-version behaviour).
+      console.warn('[impact-areas] none returned; falling back to legacy bullets')
+      runImpactBullets(id, idx, null)
+      return
+    }
+
+    currentImpactAreas = data.impactAreas
+    currentPickRange   = data.pickRange || { min: 1, max: 2 }
+    selectedImpactIds  = []
+    hideEl(id + '-loading2')
+    renderImpactAreas(id, idx)
+  } catch (err) {
+    console.error('[startImpactFlow:impact-areas]', err)
+    window.showToast('Could not reach server. Please try again.', 'error')
+    closeFixPanel(id)
+  }
+}
+
+function renderImpactAreas(id, idx) {
+  const listEl     = getEl(id + '-ialist')
+  const continueEl = getEl(id + '-icontinue')
+  const min = currentPickRange.min || 1
+  const max = currentPickRange.max || 2
+
+  const labelEl = getEl(id + '-impacts')?.querySelector('.impact-areas-label')
+  if (labelEl) labelEl.textContent = `Pick the impact this adds (choose ${min === max ? min : min + '-' + max}):`
+
+  if (listEl) listEl.innerHTML = currentImpactAreas.map((ia) => {
+    const def   = ia.defensibility === 'amber' ? 'amber' : 'green'
+    const badge = def === 'amber' ? 'Needs a caveat' : 'Defensible'
+    // Number field shows only once the chip is selected (toggleImpact reveals it).
+    const numInput = (ia.numeric && ia.needsUserNumber)
+      ? `<div class="impact-number-wrap" id="${id}-ianum-${ia.id}" style="display:none">
+           <label>Your number:
+             <input type="text" inputmode="numeric" class="impact-number-input"
+               id="${id}-iafig-${ia.id}" value="${xss(ia.suggestedFigure || '')}"
+               placeholder="e.g. 20"
+               onclick="event.stopPropagation()" oninput="updateImpactContinue('${id}')">
+           </label>
+         </div>`
+      : ''
+    return `
+      <div class="impact-chip impact-${def}" id="${id}-iachip-${ia.id}"
+           onclick="toggleImpact('${id}','${ia.id}')" role="button" tabindex="0">
+        <div class="impact-chip-head">
+          <span class="impact-check">&#10003;</span>
+          <span class="impact-label">${xss(ia.label || '')}</span>
+          <span class="impact-badge impact-badge-${def}">${badge}</span>
+        </div>
+        ${ia.rationale ? `<div class="impact-rationale">${xss(ia.rationale)}</div>` : ''}
+        ${numInput}
+      </div>`
+  }).join('')
+
+  if (continueEl) continueEl.disabled = true
+  showEl(id + '-impacts', 'block')
+  getEl(id + '-impacts')?.classList.add('show')
+}
+
+function toggleImpact(id, iaId) {
+  const max = currentPickRange.max || 2
+  const pos = selectedImpactIds.indexOf(iaId)
+  if (pos >= 0) {
+    selectedImpactIds.splice(pos, 1)
+  } else {
+    if (selectedImpactIds.length >= max) {
+      window.showToast(`You can pick at most ${max}.`, 'error')
+      return
+    }
+    selectedImpactIds.push(iaId)
+  }
+  currentImpactAreas.forEach((ia) => {
+    const sel = selectedImpactIds.indexOf(ia.id) >= 0
+    getEl(`${id}-iachip-${ia.id}`)?.classList.toggle('selected', sel)
+    const numWrap = getEl(`${id}-ianum-${ia.id}`)
+    if (numWrap) numWrap.style.display = sel ? 'block' : 'none'
+  })
+  updateImpactContinue(id)
+}
+
+// pickRange enforcement: Continue is enabled only when the count is within
+// [min, max]. With the max cap in toggleImpact, the user can never proceed
+// with 0 or more than max (the backend silently caps at max otherwise).
+function updateImpactContinue(id) {
+  const min = currentPickRange.min || 1
+  const max = currentPickRange.max || 2
+  const n = selectedImpactIds.length
+  const continueEl = getEl(id + '-icontinue')
+  if (continueEl) continueEl.disabled = !(n >= min && n <= max)
+}
+
+function continueToImpactBullets(id, idx) {
+  const min = currentPickRange.min || 1
+  const max = currentPickRange.max || 2
+  if (selectedImpactIds.length < min || selectedImpactIds.length > max) return
+
+  // Resolve each chosen impact's figure: the typed/edited number when the field
+  // is present, else suggestedFigure, else null for non-numeric impacts.
+  const selectedImpacts = selectedImpactIds.map((iaId) => {
+    const ia = currentImpactAreas.find((x) => x.id === iaId) || {}
+    let figure = null
+    if (ia.numeric) {
+      const inp = getEl(`${id}-iafig-${ia.id}`)
+      if (inp && inp.value.trim() !== '') figure = inp.value.trim()
+      else if (ia.suggestedFigure) figure = ia.suggestedFigure
+    }
+    return { id: ia.id, label: ia.label, figure }
+  })
+
+  getEl(id + '-impacts')?.classList.remove('show')
+  hideEl(id + '-impacts')
+  runImpactBullets(id, idx, selectedImpacts)
+}
+
+// Stage 3 -> 4: grounded bullet rewrites. selectedImpacts is the 1-2 chosen
+// impacts (with resolved figures); pass null for the legacy 3-version path.
+async function runImpactBullets(id, idx, selectedImpacts) {
+  setLoading2Text(id, 'Writing your bullets…')
+  showEl(id + '-loading2')
+  hideEl(id + '-bullets')
+
+  const jd = document.getElementById('appJdText').value.trim()
+
+  try {
+    const token = await AUTH.getValidToken()
+    if (!token) { window.showToast('Session expired. Please log in again.', 'error'); closeFixPanel(id); return }
+
+    const payload = {
+      gapRequirement:     currentGaps[idx],
+      selectedSuggestion: currentSelectedSuggestion,
+      jobDescription:     jd,
+      careerProfile,
+      originalCvText,
+      excludedBullets:    Array.from(usedBullets)
+    }
+    if (Array.isArray(selectedImpacts) && selectedImpacts.length) {
+      payload.selectedImpacts = selectedImpacts
+    }
+
+    const res = await fetch(`${window.EDGE_BASE}/ai/impact-bullets`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify(payload)
+    })
+    const data = await res.json()
+
+    if (!res.ok || !data.bullets?.length) {
+      window.showToast(data.error || 'Could not generate bullets. Please try again.', 'error')
+      closeFixPanel(id); return
+    }
+
+    currentBullets        = data.bullets
+    currentOriginalBullet = data.originalBullet || ''
+    currentHardFacts      = data.hardFacts || []
+    currentSafeInferences = data.safeInferences || []
+    currentUsedImpacts    = Array.isArray(data.usedImpacts) ? data.usedImpacts : []
+    currentJobTitle       = data.jobTitle || ''
+    currentCompany        = data.company || ''
+    selectedBulletIdx     = -1
+
+    hideEl(id + '-loading2')
+    renderBulletOptions(id, idx)
+  } catch (err) {
+    console.error('[runImpactBullets:bullets]', err)
+    window.showToast('Could not reach server. Please try again.', 'error')
+    closeFixPanel(id)
+  }
+}
+
+function setLoading2Text(id, txt) {
+  const el = getEl(id + '-loading2')?.querySelector('.fix-loading-text')
+  if (el) el.textContent = txt
+}
+
+function closeFixPanel(id) {
+  getEl(id + '-panel')?.classList.remove('open')
+  getEl(id + '-suggestions')?.classList.remove('show')
+  getEl(id + '-impacts')?.classList.remove('show'); hideEl(id + '-impacts')
+  getEl(id + '-tryanyway')?.classList.remove('show'); hideEl(id + '-tryanyway')
+  hideEl(id + '-loading2')
+  const btn = getEl(id + '-btn')
+  if (btn) btn.disabled = false
+  if (currentFixingId === id) currentFixingId = null
+}
+
+// ════════════════════════════════════════════════════
+//  TRY ANYWAY (last resort, shown when no evidence matched)
+// ════════════════════════════════════════════════════
+async function runTryAnyway(id, idx) {
+  setLoading2Text(id, 'Looking for any angle…')
+  // Stage 1 loader is already visible from openFixPanel; swap to loading2 for clarity.
+  hideEl(id + '-loading')
+  showEl(id + '-loading2')
+
+  const jd = document.getElementById('appJdText').value.trim()
+
+  try {
+    const token = await AUTH.getValidToken()
+    if (!token) { window.showToast('Session expired. Please log in again.', 'error'); closeFixPanel(id); return }
+
+    const res = await fetch(`${window.EDGE_BASE}/ai/try-anyway`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({
+        gapRequirement: currentGaps[idx],
+        jobDescription: jd
+      })
+    })
+    const data = await res.json()
+
+    if (!res.ok) {
+      window.showToast(data.error || 'Could not find an angle for this gap.', 'error')
+      closeFixPanel(id); return
+    }
+
+    currentTryAnyway = data
+    hideEl(id + '-loading2')
+    renderTryAnyway(id, idx, data)
+  } catch (err) {
+    console.error('[runTryAnyway]', err)
+    window.showToast('Could not reach server. Please try again.', 'error')
+    closeFixPanel(id)
+  }
+}
+
+function renderTryAnyway(id, idx, data) {
+  const wrap = getEl(id + '-tryanyway')
+  if (!wrap) return
+
+  const best    = data.bestEvidence || null
+  const prompts = Array.isArray(data.prompts) ? data.prompts : []
+  // When we lead with strong evidence, the discovery prompts collapse beneath it.
+  const collapsed = best ? ' collapsed' : ''
+
+  const bestHTML = best ? `
+    <div class="best-evidence">
+      <div class="best-evidence-label">Closest strong evidence you have</div>
+      <div class="best-evidence-text">${xss(best.text || '')}</div>
+      <button class="btn-use-evidence" onclick="useBestEvidence('${id}',${idx})">Use this evidence →</button>
+    </div>` : ''
+
+  const noteHTML = data.alreadyDefensible
+    ? `<div class="try-note">You may already cover this${data.reason ? ': ' + xss(data.reason) : '.'}</div>`
+    : ''
+
+  const promptsHTML = prompts.length ? `
+    <div class="try-prompts${collapsed}" id="${id}-tryprompts">
+      <button class="try-prompts-toggle" onclick="toggleTryPrompts('${id}')">You might have${best ? ' more to add…' : '…'}</button>
+      <div class="try-prompts-list" id="${id}-tprompts">
+        ${prompts.map((p) => `
+          <div class="try-prompt">
+            <div class="try-prompt-text">${xss(p.prompt || '')}</div>
+            ${p.adds ? `<div class="try-prompt-adds">Adds: ${xss(p.adds)}</div>` : ''}
+          </div>`).join('')}
+      </div>
+    </div>` : ''
+
+  wrap.innerHTML = `
+    <div class="try-anyway-head">${best ? 'No ready-made match, but here is your closest evidence:' : 'No ready-made evidence matched this gap. You might have:'}</div>
+    ${bestHTML}
+    ${noteHTML}
+    ${promptsHTML}`
+
+  showEl(id + '-tryanyway', 'block')
+  wrap.classList.add('show')
+}
+
+// Feed the try-anyway bestEvidence straight into the impact flow as the
+// selectedSuggestion (it carries the same text/sourceId/sourceType/sourceLabel).
+function useBestEvidence(id, idx) {
+  const best = currentTryAnyway && currentTryAnyway.bestEvidence
+  if (!best) return
+  startImpactFlow(id, idx, best)
+}
+
+function toggleTryPrompts(id) {
+  getEl(id + '-tryprompts')?.classList.toggle('collapsed')
+}
+
+// Label each bullet with the impact it leads with, using the order echoed in
+// usedImpacts. 2 impacts -> bullet 0/1 lead with each, bullet 2 combines both.
+// 1 impact -> all bullets lead with it. 0 (legacy path) -> no label.
+function impactLabelForBullet(i) {
+  const u = currentUsedImpacts
+  if (!u || !u.length) return ''
+  if (u.length >= 2) {
+    if (i === 0) return u[0].label || ''
+    if (i === 1) return u[1].label || ''
+    return [u[0].label, u[1].label].filter(Boolean).join(' + ')
+  }
+  return u[0].label || ''
+}
+
+function renderBulletOptions(id, idx) {
+  const listEl    = getEl(id + '-blist')
+  const confirmEl = getEl(id + '-confirm')
+  const bulletsEl = getEl(id + '-bullets')
+
+  const labelEl = bulletsEl?.querySelector('.bullet-options-label')
+  if (labelEl && currentOriginalBullet) {
+    labelEl.innerHTML = `
+      <div class="original-bullet-box">
+        <div class="original-bullet-label">Current bullet in your CV:</div>
+        <div class="original-bullet-text">${xss(currentOriginalBullet)}</div>
+      </div>
+      <div style="font-size:.78rem;font-weight:700;color:var(--mid);margin-bottom:.85rem;font-family:'Sora',sans-serif">Choose your improved version:</div>`
+  }
+
+  if (listEl) listEl.innerHTML = currentBullets.map((b, i) => {
+    const impactTag = impactLabelForBullet(i)
+    return `<div>
+      ${impactTag ? `<div class="bullet-impact-tag">${xss(impactTag)}</div>` : ''}
+      <button class="bullet-option" id="${id}-bopt-${i}" onclick="selectBullet('${id}',${i})">${xss(b)}</button>
+      <div style="display:flex;gap:.4rem;margin-top:.5rem">
+        <button
+          onclick="submitFeedback('bullet', currentBullets[${i}], 'like', currentGaps[${idx}]); this.style.opacity='1'; this.nextElementSibling.style.opacity='.35'"
+          title="Good bullet"
+          style="background:none;border:1.5px solid var(--border);border-radius:6px;
+          padding:.18rem .5rem;font-size:.8rem;cursor:pointer;line-height:1.4">
+          👍
+        </button>
+        <button
+          onclick="submitFeedback('bullet', currentBullets[${i}], 'dislike', currentGaps[${idx}]); this.style.opacity='1'; this.previousElementSibling.style.opacity='.35'"
+          title="Poor bullet"
+          style="background:none;border:1.5px solid var(--border);border-radius:6px;
+          padding:.18rem .5rem;font-size:.8rem;cursor:pointer;line-height:1.4">
+          👎
+        </button>
+      </div>
+    </div>`
+  }).join('')
+
+  if (confirmEl) confirmEl.disabled = true
+
+  if (bulletsEl) { bulletsEl.style.display = 'block'; bulletsEl.classList.add('show') }
+}
+
+function selectBullet(id, idx) {
+  selectedBulletIdx = idx
+  currentBullets.forEach((_, i) => getEl(`${id}-bopt-${i}`)?.classList.toggle('selected', i === idx))
+  const confirmEl = getEl(id + '-confirm')
+  if (confirmEl) confirmEl.disabled = false
+}
+
+function confirmBullet(id, idx) {
+  if (selectedBulletIdx < 0 || !currentBullets[selectedBulletIdx]) return
+  fixedGaps[id] = {
+    bullet:         currentBullets[selectedBulletIdx],
+    gapText:        currentGaps[idx],
+    originalBullet: currentOriginalBullet,
+    hardFacts:      currentHardFacts,
+    safeInferences: currentSafeInferences,
+    jobTitle:       currentJobTitle,
+    company:        currentCompany,
+  }
+  if (currentOriginalBullet) usedBullets.add(currentOriginalBullet)
+
+  getEl(id + '-panel')?.classList.remove('open')
+  currentFixingId = null
+
+  const item = getEl(id + '-item')
+  if (item) item.outerHTML = buildGapItem(idx, currentGaps[idx], true)
+
+  updateGenerateBtn()
+  updateProjectedScore()
+  window.showToast('Gap fixed! Copy the bullet into your own CV, or generate a full upgraded version below.')
+}
+
+// CHANGE: copy confirmed bullet to clipboard
+function copyBullet(id) {
+  const bullet = fixedGaps[id]?.bullet
+  if (!bullet) return
+  navigator.clipboard.writeText(bullet)
+    .then(() => window.showToast('Bullet copied to clipboard!'))
+    .catch(() => window.showToast('Could not copy automatically. Please select and copy manually.', 'error'))
+}
+
+function updateGenerateBtn() {
+  const n   = Object.keys(fixedGaps).length
+  const btn = getEl('generateBtn')
+  if (getEl('genCount')) getEl('genCount').textContent = `${n} gap${n !== 1 ? 's' : ''} fixed`
+  if (getEl('genLabel'))  getEl('genLabel').textContent  = n === 0 ? 'Click "Fix this" on a gap above to start' : `${n} bullet${n !== 1 ? 's' : ''} ready to include`
+  if (btn) btn.disabled = n === 0
+}
+
+function updateProjectedScore() {
+  const resolved  = Object.keys(fixedGaps).length
+  const remaining = currentGaps.length - resolved
+  const projected = Math.min(lastScore + resolved * 3, 100 - remaining * 2, 98)
+  const reduced   = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const currentNum = parseInt(getEl('appScoreNum')?.textContent) || lastScore
+  if (currentNum !== projected) animateNum('appScoreNum', currentNum, projected, reduced ? 0 : 700, '%')
+  const ring = getEl('appRingVal')
+  if (ring) {
+    ring.style.stroke = scoreColour(projected)
+    // Let CSS token transition handle the smooth move — just set the target value
+    requestAnimationFrame(() => {
+      ring.style.strokeDashoffset = String(339.3 - (projected / 100) * 339.3)
+    })
+  }
+  const banner = getEl('appScoreBanner')
+  if (banner) banner.className = `score-banner ${projected >= 80 ? 'high' : projected >= 60 ? 'mid' : 'low'}`
+  const subLbl = document.querySelector('#appScoreBanner .score-sub-lbl')
+  if (subLbl) subLbl.textContent = 'Projected'
+}
+
+// ════════════════════════════════════════════════════
+//  GENERATE UPGRADED CV
+// CHANGE: removed tailorMode / preserve (Keep My Format) flow entirely
+// ════════════════════════════════════════════════════
+async function generateUpgradedCV() {
+  if (!Object.keys(fixedGaps).length) return
+
+  const btn  = getEl('generateBtn')
+  const text = getEl('generateBtnText')
+  if (btn) btn.disabled = true
+  if (text) text.innerHTML = '<span class="btn-spinner"></span> Generating your CV\u2026'
+
+  const jd = document.getElementById('appJdText').value.trim()
+  // CHANGE: send structured improvements — backend uses originalBullet + hardFacts
+  // to place the replacement precisely and stay grounded in evidence
+  const committedImprovements = Object.values(fixedGaps).map(g => ({
+    gapText:        g.gapText        || '',
+    originalBullet: g.originalBullet || '',
+    improvedBullet: g.bullet         || '',
+    hardFacts:      g.hardFacts      || [],
+    safeInferences: g.safeInferences || [],
+  }))
+
+  try {
+    const tailorToken = await AUTH.getValidToken()
+    if (!tailorToken) {
+      window.showToast('Session expired. Please log in again.', 'error')
+      if (btn) btn.disabled = false
+      if (text) text.textContent = 'Generate Upgraded CV \u2192'
+      return
+    }
+    const res = await fetch(`${window.EDGE_BASE}/ai/tailor`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${tailorToken}` },
+      body: JSON.stringify({
+        jobDescription: jd,
+        careerProfile,
+        committedImprovements,
+        originalCvText,
+        mode: 'rewrite'
+      })
+    })
+    const data = await res.json()
+
+    if (res.status === 429) {
+      window.showToast(data.error || 'Monthly limit reached. Upgrade to Pro for unlimited upgrades.', 'error')
+      AUTH.showUpgradePrompt?.()
+      if (btn) btn.disabled = false
+      if (text) text.textContent = 'Generate Upgraded CV \u2192'
+      return
+    }
+    if (!res.ok) {
+      window.showToast(data.error || 'CV generation failed. Please try again.', 'error')
+      if (btn) btn.disabled = false
+      if (text) text.textContent = 'Generate Upgraded CV \u2192'
+      return
+    }
+
+    tailoredCV = data.tailoredCV || ''
+
+    if (tailoredCV && userFullName) {
+      const firstLine = tailoredCV.trimStart().split('\n')[0].trim()
+      const looksLikeSection = firstLine === firstLine.toUpperCase() && firstLine.length >= 4 && /[A-Z]{2,}/.test(firstLine)
+      if (looksLikeSection || !firstLine) {
+        const contactLine = userEmail || ''
+        const header = userFullName + (contactLine ? '\n' + contactLine : '') + '\n\n'
+        tailoredCV = header + tailoredCV
+      }
+    }
+
+    renderTemplates()
+    renderPreview()
+
+    window.SB.from('usage_events').insert({
+      event_type: 'cv_upgrade',
+      metadata: {
+        score:    overallScore,
+        role:     extractedJobTitle || null,
+        company:  extractedCompany  || null,
+        template: selectedTmpl      || 'meridian'
+      }
+    }).then(() => {}).catch(() => {})
+
+    sessionStorage.setItem('cp_tailored_cv',   tailoredCV)
+    sessionStorage.setItem('cp_tmpl',          selectedTmpl)
+    sessionStorage.setItem('cp_last_score',    String(lastScore))
+    sessionStorage.setItem('cp_ext_company',   extractedCompany)
+    sessionStorage.setItem('cp_ext_title',     extractedJobTitle)
+    sessionStorage.setItem('cp_ext_location',  extractedLocation)
+    sessionStorage.setItem('cp_jd_snap',       document.getElementById('appJdText').value.trim().slice(0, 500))
+
+    const n = Object.keys(fixedGaps).length
+    const newScore = Math.min(lastScore + n * 3, 98)
+    const delta = getEl('scoreDelta')
+    if (delta) {
+      getEl('scoreDeltaText').textContent = `Match score: ${lastScore} \u2192 ${newScore}`
+      getEl('scoreDeltaSub').textContent  = `${n} change${n !== 1 ? 's' : ''} applied to your CV`
+      delta.style.display = 'flex'
+    }
+
+    getEl('upgradeSection').style.display    = 'block'
+    getEl('generateSticky').style.display    = 'none'
+    setTimeout(() => getEl('upgradeSection').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100)
+
+  } catch (err) {
+    console.error('[generateUpgradedCV]', err)
+    window.showToast('Could not reach server. Please try again.', 'error')
+    if (btn) btn.disabled = false
+    if (text) text.textContent = 'Generate Upgraded CV \u2192'
+  }
+}
+
+// ════════════════════════════════════════════════════
+//  TEMPLATE + DOWNLOAD
+// ════════════════════════════════════════════════════
+function tmplThumbnail(id, accent) {
+  const a = accent
+  if (id === 'meridian') return `
+    <div style="padding:12px 14px 0;background:#f8fafb;height:115px;overflow:hidden;font-size:0;line-height:0">
+      <div style="font-family:serif;font-size:11px;font-weight:700;color:${a};margin-bottom:2px;line-height:1">Your Name</div>
+      <div style="font-size:7px;color:#888;margin-bottom:5px;line-height:1">Professional Title</div>
+      <div style="border-bottom:1.5px solid ${a};padding-bottom:3px;margin-bottom:5px">
+        <div style="font-size:5.5px;color:#aaa;line-height:1.4">\u2709 email@example.com &nbsp;\u00b7&nbsp; 07700 900123 &nbsp;\u00b7&nbsp; London, UK</div>
+      </div>
+      <div style="font-size:6px;font-weight:800;color:${a};letter-spacing:.06em;margin-bottom:3px;line-height:1">PROFESSIONAL SUMMARY</div>
+      <div style="height:3px;background:#e0e8f0;border-radius:1px;margin-bottom:2px"></div>
+      <div style="height:3px;background:#e0e8f0;border-radius:1px;width:78%;margin-bottom:5px"></div>
+      <div style="font-size:6px;font-weight:800;color:${a};letter-spacing:.06em;margin-bottom:3px;line-height:1">EXPERIENCE</div>
+      <div style="font-size:5.5px;font-weight:700;color:#333;margin-bottom:2px;line-height:1">Job Title | Company</div>
+      <div style="height:2.5px;background:#e0e8f0;border-radius:1px;margin-bottom:1.5px;width:90%"></div>
+      <div style="height:2.5px;background:#e0e8f0;border-radius:1px;width:72%"></div>
+    </div>`
+  if (id === 'cascade') return `
+    <div style="padding:12px 14px 0;background:#f8fafb;height:115px;overflow:hidden;font-size:0;line-height:0">
+      <div style="font-size:9px;font-weight:800;color:${a};letter-spacing:.14em;text-align:center;line-height:1;margin-bottom:2px">YOUR NAME</div>
+      <div style="font-size:6px;color:#888;text-align:center;margin-bottom:4px;line-height:1;letter-spacing:.06em">PROFESSIONAL TITLE</div>
+      <div style="border-top:.5px solid ${a};border-bottom:.5px solid ${a};padding:2.5px 0;margin-bottom:5px;text-align:center">
+        <span style="font-size:5.5px;color:#999;line-height:1">email &nbsp;\u00b7&nbsp; phone &nbsp;\u00b7&nbsp; location</span>
+      </div>
+      <div style="font-size:6px;font-weight:800;color:${a};letter-spacing:.06em;margin-bottom:2px;line-height:1">PROFESSIONAL SUMMARY</div>
+      <div style="height:3px;background:#e0e8f0;border-radius:1px;margin-bottom:2px"></div>
+      <div style="height:3px;background:#e0e8f0;width:80%;border-radius:1px;margin-bottom:5px"></div>
+      <div style="font-size:6px;font-weight:800;color:${a};letter-spacing:.06em;margin-bottom:2px;line-height:1">EXPERIENCE</div>
+      <div style="height:2.5px;background:#e0e8f0;border-radius:1px;margin-bottom:1.5px"></div>
+      <div style="height:2.5px;background:#e0e8f0;width:75%;border-radius:1px"></div>
+    </div>`
+  if (id === 'apex') return `
+    <div style="display:flex;height:115px;overflow:hidden;background:#f8fafb">
+      <div style="width:38%;background:${a};padding:10px 6px;flex-shrink:0">
+        <div style="font-size:7.5px;font-weight:700;color:white;line-height:1;margin-bottom:2px">Your Name</div>
+        <div style="font-size:5.5px;color:rgba(255,255,255,.6);margin-bottom:7px;line-height:1">Job Title</div>
+        <div style="font-size:5.5px;font-weight:700;color:rgba(255,255,255,.7);letter-spacing:.05em;margin-bottom:3px;line-height:1">CONTACT</div>
+        <div style="height:2px;background:rgba(255,255,255,.18);border-radius:1px;margin-bottom:1.5px"></div>
+        <div style="height:2px;background:rgba(255,255,255,.18);border-radius:1px;margin-bottom:6px"></div>
+        <div style="font-size:5.5px;font-weight:700;color:rgba(255,255,255,.7);letter-spacing:.05em;margin-bottom:3px;line-height:1">SKILLS</div>
+        <div style="height:2px;background:rgba(255,255,255,.18);border-radius:1px;margin-bottom:1.5px"></div>
+        <div style="height:2px;background:rgba(255,255,255,.18);width:75%;border-radius:1px;margin-bottom:1.5px"></div>
+        <div style="height:2px;background:rgba(255,255,255,.18);width:55%;border-radius:1px"></div>
+      </div>
+      <div style="flex:1;padding:10px 7px">
+        <div style="font-size:5.5px;font-weight:800;color:${a};letter-spacing:.06em;margin-bottom:1.5px;line-height:1">EXPERIENCE</div>
+        <div style="height:.5px;background:${a};margin-bottom:3px"></div>
+        <div style="font-size:5px;font-weight:700;color:#333;margin-bottom:2px;line-height:1">Job Title</div>
+        <div style="height:2.5px;background:#e0e8f0;border-radius:1px;margin-bottom:1.5px;width:90%"></div>
+        <div style="height:2.5px;background:#e0e8f0;border-radius:1px;width:70%;margin-bottom:5px"></div>
+        <div style="font-size:5.5px;font-weight:800;color:${a};letter-spacing:.06em;margin-bottom:1.5px;line-height:1">EDUCATION</div>
+        <div style="height:.5px;background:${a};margin-bottom:3px"></div>
+        <div style="height:2.5px;background:#e0e8f0;border-radius:1px;margin-bottom:1.5px"></div>
+        <div style="height:2.5px;background:#e0e8f0;width:60%;border-radius:1px"></div>
+      </div>
+    </div>`
+  if (id === 'ember') return `
+    <div style="padding:12px 14px 0;background:#fdf8f8;height:115px;overflow:hidden;font-size:0;line-height:0">
+      <div style="font-family:serif;font-size:11px;font-weight:700;color:#7B1C2E;margin-bottom:2px;line-height:1">Your Name</div>
+      <div style="font-size:7px;color:#999;margin-bottom:5px;line-height:1">Professional Title</div>
+      <div style="border-bottom:2px solid #7B1C2E;padding-bottom:3px;margin-bottom:5px">
+        <div style="font-size:5.5px;color:#aaa;line-height:1.4">email@example.com &nbsp;·&nbsp; 07700 900123</div>
+      </div>
+      <div style="font-size:6px;font-weight:800;color:#7B1C2E;letter-spacing:.06em;margin-bottom:3px;line-height:1">PROFESSIONAL SUMMARY</div>
+      <div style="height:3px;background:#f0d8dc;border-radius:1px;margin-bottom:2px"></div>
+      <div style="height:3px;background:#f0d8dc;border-radius:1px;width:75%;margin-bottom:5px"></div>
+      <div style="font-size:6px;font-weight:800;color:#7B1C2E;letter-spacing:.06em;margin-bottom:2px;line-height:1">EXPERIENCE</div>
+      <div style="height:2.5px;background:#f0d8dc;border-radius:1px;margin-bottom:1.5px;width:90%"></div>
+      <div style="height:2.5px;background:#f0d8dc;border-radius:1px;width:68%"></div>
+    </div>`
+  if (id === 'dusk') return `
+    <div style="padding:12px 14px 0;background:#f8f8fd;height:115px;overflow:hidden;font-size:0;line-height:0">
+      <div style="font-size:11px;font-weight:800;color:#3730A3;margin-bottom:2px;line-height:1;letter-spacing:-.02em">Your Name</div>
+      <div style="font-size:7px;color:#888;margin-bottom:4px;line-height:1;letter-spacing:.04em;text-transform:uppercase">Professional Title</div>
+      <div style="height:.5px;background:#3730A3;margin-bottom:4px;opacity:.25"></div>
+      <div style="font-size:5.5px;color:#aaa;margin-bottom:6px;line-height:1.4">email · phone · location</div>
+      <div style="font-size:6px;font-weight:800;color:#3730A3;letter-spacing:.08em;margin-bottom:2px;line-height:1">PROFESSIONAL SUMMARY</div>
+      <div style="height:3px;background:#dddaf5;border-radius:1px;margin-bottom:2px"></div>
+      <div style="height:3px;background:#dddaf5;border-radius:1px;width:78%;margin-bottom:5px"></div>
+      <div style="font-size:6px;font-weight:800;color:#3730A3;letter-spacing:.08em;margin-bottom:2px;line-height:1">EXPERIENCE</div>
+      <div style="height:2.5px;background:#dddaf5;border-radius:1px;margin-bottom:1.5px;width:90%"></div>
+      <div style="height:2.5px;background:#dddaf5;border-radius:1px;width:65%"></div>
+    </div>`
+  if (id === 'shore') return `
+    <div style="padding:14px 16px 0;background:white;height:115px;overflow:hidden;font-size:0;line-height:0">
+      <div style="font-size:10px;font-weight:300;color:#264a7a;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;line-height:1">Your Name</div>
+      <div style="height:.5px;background:#264a7a;margin-bottom:4px;opacity:.2"></div>
+      <div style="font-size:5.5px;color:#aaa;margin-bottom:8px;line-height:1.5">email &nbsp;&middot;&nbsp; phone &nbsp;&middot;&nbsp; location</div>
+      <div style="font-size:5.5px;font-weight:400;color:#264a7a;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px;line-height:1">Experience</div>
+      <div style="height:.5px;background:#264a7a;margin-bottom:4px;opacity:.18"></div>
+      <div style="height:2.5px;background:#e8edf2;border-radius:1px;margin-bottom:2px;width:88%"></div>
+      <div style="height:2.5px;background:#e8edf2;border-radius:1px;margin-bottom:7px;width:65%"></div>
+      <div style="font-size:5.5px;font-weight:400;color:#264a7a;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px;line-height:1">Education</div>
+      <div style="height:.5px;background:#264a7a;margin-bottom:4px;opacity:.18"></div>
+      <div style="height:2.5px;background:#e8edf2;border-radius:1px;width:72%"></div>
+    </div>`
+  return `
+    <div style="padding:12px 14px 0;background:#f8fafb;height:115px;overflow:hidden;font-size:0;line-height:0">
+      <div style="font-family:serif;font-size:11px;font-weight:300;color:${a};letter-spacing:.02em;margin-bottom:2px;line-height:1">Your Name</div>
+      <div style="font-size:7px;color:#999;margin-bottom:4px;line-height:1">Professional Title</div>
+      <div style="height:.5px;background:${a};opacity:.35;margin-bottom:4px"></div>
+      <div style="font-size:5.5px;color:#aaa;margin-bottom:5px;line-height:1.4">email \u00b7 phone \u00b7 location</div>
+      <div style="font-size:6px;font-weight:600;color:${a};letter-spacing:.08em;margin-bottom:2px;line-height:1">PROFESSIONAL SUMMARY</div>
+      <div style="height:.5px;background:${a};opacity:.3;margin-bottom:3px"></div>
+      <div style="height:3px;background:#e8edf2;border-radius:1px;margin-bottom:2px"></div>
+      <div style="height:3px;background:#e8edf2;width:82%;border-radius:1px;margin-bottom:5px"></div>
+      <div style="font-size:6px;font-weight:600;color:${a};letter-spacing:.08em;margin-bottom:2px;line-height:1">EXPERIENCE</div>
+      <div style="height:.5px;background:${a};opacity:.3;margin-bottom:3px"></div>
+      <div style="height:2.5px;background:#e8edf2;border-radius:1px;margin-bottom:1.5px;width:90%"></div>
+      <div style="height:2.5px;background:#e8edf2;width:68%;border-radius:1px"></div>
+    </div>`
+}
+
+// CHANGE: removed plain filter — all templates are now in the list
+function renderTemplates() {
+  const wrap = getEl('templateCards')
+  if (!wrap) return
+  wrap.innerHTML = TEMPLATES.map(t => `
+    <div class="tmpl-card${selectedTmpl === t.id ? ' selected' : ''}" onclick="selectTemplate('${t.id}')">
+      <div class="tmpl-thumb" style="padding:0;background:#f8fafb;border-radius:6px 6px 0 0;overflow:hidden">
+        ${tmplThumbnail(t.id, t.accent)}
+      </div>
+      <div class="tmpl-card-footer">
+        <div>
+          <div class="tmpl-card-name">${t.name}</div>
+          <span style="font-size:.68rem;font-weight:700;padding:.2rem .6rem;border-radius:20px;color:${t.tagColor};background:${t.tagBg};display:inline-block;margin-top:4px">${t.tag}</span>
+        </div>
+        <div class="tmpl-check"><span class="tmpl-check-inner">\u2713</span></div>
+      </div>
+    </div>`).join('')
+}
+
+// CHANGE: removed plain-specific warning block
+function selectTemplate(id) {
+  selectedTmpl = id
+  renderTemplates()
+  renderPreview()
+  const el = getEl('previewTemplateName')
+  if (el) el.textContent = (TEMPLATES.find(t => t.id === id)?.name || '') + ' template'
+}
+
+const PREVIEW_SECTIONS = new Set([
+  'PROFESSIONAL SUMMARY','SUMMARY','PROFILE','OBJECTIVE',
+  'CORE SKILLS','SKILLS','KEY SKILLS','TECHNICAL SKILLS','SKILLS & EXPERTISE',
+  'WORK EXPERIENCE','EXPERIENCE','EMPLOYMENT HISTORY','EMPLOYMENT',
+  'EDUCATION','EDUCATION & QUALIFICATIONS','QUALIFICATIONS',
+  'CERTIFICATIONS','CERTIFICATES','LICENCES','LICENSES','ACHIEVEMENTS','AWARDS',
+  'ADDITIONAL INFORMATION','ADDITIONAL','INTERESTS','REFERENCES',
+])
+
+function isPreviewSection(line) {
+  const up = line.toUpperCase()
+  return (line === up && line.length >= 4 && /[A-Z]{2,}/.test(line) && !/^\d/.test(line) && !line.startsWith('\u2022') && !line.startsWith('-')) ||
+         PREVIEW_SECTIONS.has(up)
+}
+
+function formatCVAsHTML(text, tmpl) {
+  const accent = tmpl.accent
+  const id     = tmpl.id
+  const lines  = text.split('\n')
+  let html     = ''
+  let nameDone    = false
+  let contactDone = false
+
+  for (let i = 0; i < lines.length; i++) {
+    const raw  = lines[i]
+    const line = raw.trim()
+
+    if (!line) {
+      if (nameDone && contactDone) html += '<div style="height:5px"></div>'
+      continue
+    }
+
+    if (!nameDone) {
+      let nameStyle
+      if (id === 'cascade') {
+        nameStyle = `font-family:'Sora',sans-serif;font-size:16px;font-weight:800;color:${accent};text-align:center;letter-spacing:.14em;text-transform:uppercase;line-height:1.15;margin-bottom:3px`
+      } else if (id === 'apex') {
+        nameStyle = `font-family:'DM Sans',sans-serif;font-size:19px;font-weight:800;color:${accent};letter-spacing:-.02em;line-height:1.15;margin-bottom:3px`
+      } else if (id === 'shore') {
+        nameStyle = `font-family:'DM Sans',sans-serif;font-size:15px;font-weight:300;color:${accent};letter-spacing:.1em;text-transform:uppercase;line-height:1.15;margin-bottom:3px`
+      } else if (id === 'ember') {
+        nameStyle = `font-family:'DM Serif Display',serif;font-size:22px;font-weight:700;color:${accent};font-style:italic;line-height:1.15;margin-bottom:3px`
+      } else if (id === 'dusk') {
+        nameStyle = `font-family:'Sora',sans-serif;font-size:18px;font-weight:800;color:${accent};letter-spacing:-.03em;line-height:1.15;margin-bottom:3px`
+      } else {
+        nameStyle = `font-family:'DM Serif Display',serif;font-size:20px;font-weight:700;color:${accent};line-height:1.15;margin-bottom:3px`
+      }
+      html += `<div style="${nameStyle}">${xss(line)}</div>`
+      nameDone = true
+      continue
+    }
+
+    if (!contactDone && !isPreviewSection(line)) {
+      const parts = line.split('|').map(p => p.trim()).filter(Boolean)
+      if (parts.length > 0) {
+        const contactAlign = id === 'cascade' ? 'center' : 'left'
+        html += `<div style="font-size:8.5px;color:#777;margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:${contactAlign}">`
+        parts.forEach((part, idx) => {
+          html += `<span style="display:flex;align-items:center;gap:3px">`
+          if (/@/.test(part))            html += `<span style="font-size:8px">\u2709</span>`
+          else if (/^\d|^\+/.test(part)) html += `<span style="font-size:8px">\u260e</span>`
+          else if (idx >= 2)             html += `<span style="font-size:8px">\u2299</span>`
+          html += `${xss(part)}</span>`
+          if (idx < parts.length - 1) html += `<span style="color:#ddd">|</span>`
+        })
+        html += `</div>`
+        if (id === 'cascade') {
+          html += `<div style="border-top:.5px solid ${accent};border-bottom:.5px solid ${accent};margin-bottom:9px;padding:1px 0;opacity:.5"></div>`
+        } else if (id === 'shore') {
+          html += `<div style="border-bottom:.5px solid ${accent};margin-bottom:9px;opacity:.25"></div>`
+        } else {
+          html += `<div style="border-bottom:1.5px solid ${accent};margin-bottom:9px;opacity:.7"></div>`
+        }
+        contactDone = true
+        continue
+      }
+    }
+
+    if (isPreviewSection(line)) {
+      let sectionStyle
+      if (id === 'cascade') {
+        sectionStyle = `font-family:'Sora',sans-serif;font-size:7.5px;font-weight:700;letter-spacing:.14em;color:${accent};text-transform:uppercase;text-align:center;margin:9px 0 4px;border-top:.5px solid ${accent};border-bottom:.5px solid ${accent};padding:2px 0;opacity:.85`
+      } else if (id === 'apex') {
+        sectionStyle = `font-family:'DM Sans',sans-serif;font-size:8.5px;font-weight:800;color:${accent};text-transform:uppercase;letter-spacing:.06em;margin:9px 0 3px;padding:3px 0 3px 7px;border-left:2px solid ${accent}`
+      } else if (id === 'shore') {
+        sectionStyle = `font-family:'DM Sans',sans-serif;font-size:7px;font-weight:400;color:${accent};text-transform:uppercase;letter-spacing:.16em;margin:10px 0 4px;border-bottom:.5px solid ${accent};padding-bottom:3px;opacity:.6`
+      } else if (id === 'ember') {
+        sectionStyle = `font-family:'DM Serif Display',serif;font-size:10px;font-weight:700;color:${accent};font-style:italic;margin:9px 0 3px;padding-bottom:3px;border-bottom:2px solid ${accent}`
+      } else if (id === 'dusk') {
+        sectionStyle = `font-family:'Sora',sans-serif;font-size:8px;font-weight:800;letter-spacing:.08em;color:${accent};text-transform:uppercase;margin:9px 0 3px;padding-bottom:2px;border-bottom:2px solid ${accent}`
+      } else {
+        sectionStyle = `font-family:'Sora',sans-serif;font-size:8px;font-weight:800;letter-spacing:.1em;color:${accent};text-transform:uppercase;margin:9px 0 3px;padding-bottom:2px;border-bottom:1px solid ${accent};opacity:.9`
+      }
+      html += `<div style="${sectionStyle}">${xss(line)}</div>`
+      continue
+    }
+
+    if (/\s\|\s/.test(line) && /\d{4}/.test(line)) {
+      const parts = line.split('|').map(p => p.trim())
+      const role  = parts[0] || ''
+      const rest  = parts.slice(1).join(' \u00b7 ')
+      html += `<div style="display:flex;justify-content:space-between;align-items:baseline;margin:5px 0 2px">`
+      html += `<span style="font-family:'DM Sans',sans-serif;font-size:9.5px;font-weight:700;color:#222">${xss(role)}</span>`
+      html += `<span style="font-size:8px;color:#888;white-space:nowrap;margin-left:8px">${xss(rest)}</span>`
+      html += `</div>`
+      continue
+    }
+
+    if (/^[\u2022\-\*]\s/.test(line)) {
+      const txt = line.replace(/^[\u2022\-\*]\s*/, '')
+      html += `<div style="display:flex;gap:5px;margin-bottom:2px;padding-left:2px">`
+      html += `<span style="color:${accent};flex-shrink:0;font-size:8px;margin-top:2px">\u2022</span>`
+      html += `<span style="font-family:'DM Sans',sans-serif;font-size:9.5px;color:#333;line-height:1.55">${xss(txt)}</span>`
+      html += `</div>`
+      continue
+    }
+
+    html += `<div style="font-family:'DM Sans',sans-serif;font-size:9.5px;color:#444;line-height:1.5;margin-bottom:2px">${xss(line)}</div>`
+  }
+
+  return html
+}
+
+function renderPreview() {
+  const p = getEl('cvPaper')
+  if (!p) return
+  if (!tailoredCV) {
+    p.innerHTML = '<div style="color:#bbb;font-size:.82rem;text-align:center;padding:2rem 0">Your upgraded CV will appear here.</div>'
+    return
+  }
+  const cleaned = cleanMarkdown(tailoredCV)
+  p.style.whiteSpace = ''
+  p.style.fontFamily = ''
+  p.style.fontSize   = ''
+  p.style.lineHeight = ''
+  p.style.color      = ''
+  const tmpl = TEMPLATES.find(t => t.id === selectedTmpl) || TEMPLATES[0]
+  p.innerHTML = formatCVAsHTML(cleaned, tmpl)
+}
+
+async function handleExport(format) {
+  if (!tailoredCV) { window.showToast('No CV to download yet.', 'error'); return }
+
+  const btnIds = { docx: 'dlDocx', pdf: 'dlPdf', txt: 'dlTxt' }
+  const btn    = getEl(btnIds[format])
+  const orig   = btn?.textContent
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="btn-spinner"></span>' }
+
+  const fullName = parsedCvName || 'CV'
+  const safeName = fullName.replace(/[^a-z0-9\s]/gi, '').trim().replace(/\s+/g, '_') || 'CV'
+
+  try {
+    if (format === 'txt') {
+      const blob = new Blob([tailoredCV], { type: 'text/plain;charset=utf-8' })
+      const url  = URL.createObjectURL(blob)
+      const a    = document.createElement('a')
+      a.href = url; a.download = `${safeName}_ClearedPath.txt`
+      document.body.appendChild(a); a.click(); document.body.removeChild(a)
+      setTimeout(() => URL.revokeObjectURL(url), 100)
+      window.showToast('Downloaded as plain text.')
+    } else {
+      const exportToken = await AUTH.getValidToken()
+      if (!exportToken) { window.showToast('Session expired. Please log in again.', 'error'); return }
+      const res = await fetch(`${window.EDGE_BASE}/export/cv`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${exportToken}` },
+        body: JSON.stringify({ cvText: tailoredCV, templateId: selectedTmpl, format, candidateName: fullName })
+      })
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}))
+        window.showToast(err.error || 'Export failed. Please try again.', 'error')
+        return
+      }
+      const blob = await res.blob()
+      const url  = URL.createObjectURL(blob)
+      const a    = document.createElement('a')
+      a.href = url; a.download = `${safeName}_ClearedPath.${format}`
+      document.body.appendChild(a); a.click(); document.body.removeChild(a)
+      setTimeout(() => URL.revokeObjectURL(url), 100)
+      window.showToast(`Downloaded as ${format.toUpperCase()}. Saved to your applications.`)
+      saveToApplications().catch(() => {})
+    }
+  } catch (err) {
+    console.error('[handleExport]', err)
+    window.showToast('Download failed. Please try again.', 'error')
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = orig || format }
+  }
+}
+
+async function saveToCvVersions() {
+  if (!tailoredCV) return
+  const user = AUTH.getUser()
+  if (!user?.id) return
+  const { error } = await window.SB.from('cv_versions').insert({
+    user_id:     user.id,
+    job_title:   extractedJobTitle || null,
+    company:     extractedCompany  || null,
+    score:       lastScore         || null,
+    content:     tailoredCV,
+    template_id: selectedTmpl || null
+  })
+  if (error && !error.message?.includes('row-level security')) {
+    console.error('[saveToCvVersions]', error.message)
+  }
+}
+
+async function saveToApplications() {
+  const jd = document.getElementById('appJdText')?.value?.trim() || ''
+  const { error } = await window.SB.from('job_applications').insert({
+    role:            extractedJobTitle || 'Unknown role',
+    job_title:       extractedJobTitle || null,
+    company:         extractedCompany  || 'Unknown company',
+    location:        extractedLocation || null,
+    status:          'applied',
+    match_score:     lastScore || null,
+    job_description: jd || null,
+    notes:           `CV upgraded with ClearedPath \u00b7 ${new Date().toLocaleDateString('en-GB')}`,
+    applied_at:      new Date().toISOString()
+  })
+  if (error && !error.message?.includes('row-level security')) {
+    console.error('[saveToApplications]', error.message)
+  }
+}
+
+async function finishAndRedirect() {
+  const btn = getEl('doneBtn')
+  if (btn) { btn.disabled = true; btn.textContent = 'Saving\u2026' }
+  const jd   = document.getElementById('appJdText')?.value?.trim() || ''
+  const user = AUTH.getUser()
+
+  // Save the generated CV and capture its id so the application can link to it
+  cvVersionId = null
+  try {
+    const { data: saved, error: saveErr } = await window.SB
+      .from('cv_versions')
+      .insert({
+        user_id:         user?.id,
+        job_title:       extractedJobTitle || null,
+        company:         extractedCompany  || null,
+        score:           overallScore      || null,
+        content:         tailoredCV,
+        template_id:     selectedTmpl      || 'meridian',
+        job_description: jd                || null,
+        cv_upload_id:    cvUploadId        || null
+      })
+      .select('id')
+      .single()
+    if (!saveErr) cvVersionId = saved?.id
+  } catch (e) { console.error('[cv_versions save]', e) }
+
+  ;['cp_tailored_cv','cp_tmpl','cp_last_score','cp_ext_company','cp_ext_title','cp_ext_location','cp_jd_snap'].forEach(k => sessionStorage.removeItem(k))
+  // OPTION B: prompt to log the application before redirecting to the dashboard
+  document.getElementById('saveAppRole').value    = extractedJobTitle || ''
+  document.getElementById('saveAppCompany').value = extractedCompany  || ''
+  document.getElementById('saveAppModal').style.display = 'flex'
+}
+
+function skipSaveApp() {
+  document.getElementById('saveAppModal').style.display = 'none'
+  window.location.href = 'dashboard.html'
+}
+
+async function confirmSaveApp() {
+  const role    = document.getElementById('saveAppRole').value.trim()
+  const company = document.getElementById('saveAppCompany').value.trim()
+  if (role && company) {
+    try {
+      await window.SB.from('job_applications').insert({
+        role,
+        company,
+        status:      'applied',
+        match_score: overallScore || null,
+        applied_at:  new Date().toISOString(),
+        cv_version_id: cvVersionId || null
+      })
+    } catch (e) { console.error('[saveApp]', e) }
+  }
+  document.getElementById('saveAppModal').style.display = 'none'
+  window.location.href = 'dashboard.html'
+}
+
+// ════════════════════════════════════════════════════
+//  RENDER + UTILITY HELPERS
+// ════════════════════════════════════════════════════
+function renderKwPills(containerId, keywords, type) {
+  const el = getEl(containerId)
+  if (!el) return
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!keywords.length) {
+    el.innerHTML = type === 'found'
+      ? '<span style="font-size:.82rem;color:var(--soft)">None found</span>'
+      : '<span style="font-size:.82rem;color:var(--green);font-weight:700">Great coverage!</span>'
+    return
+  }
+  el.innerHTML = keywords.map(k => `<span class="kw-pill ${type}">${xss(k)}</span>`).join('')
+  // Stagger pills in — cap at 18 items to keep delays short
+  const pills = el.querySelectorAll('.kw-pill')
+  const base  = containerId === 'appMatchedKw' ? 300 : 380
+  pills.forEach((pill, i) => {
+    if (reduced) { pill.classList.add('kw-visible'); return }
+    const delay = base + Math.min(i, 18) * 38
+    setTimeout(() => pill.classList.add('kw-visible'), delay)
+  })
+}
+
+function scoreColour(s) { return s >= 80 ? '#5DBB63' : s >= 60 ? '#4A90D9' : s >= 40 ? '#F9D056' : '#E05A5A' }
+function scoreTitle(s)  { return s >= 80 ? 'Strong match. Great fit.' : s >= 60 ? 'Good match. A few gaps.' : s >= 40 ? 'Partial match. Needs work.' : 'Low match. Significant gaps.' }
+function scoreContext(s) {
+  return s >= 80 ? 'Recruiters shortlisting from this job would likely keep your CV.' :
+         s >= 60 ? 'Your CV has a solid base but is missing phrases recruiters look for.' :
+         s >= 40 ? 'Targeted changes before applying would meaningfully improve your chances.' :
+                   'Your CV needs significant alignment before this role is worth applying for.'
+}
+
+function animateNum(id, from, to, dur, suffix = '') {
+  const el = getEl(id)
+  if (!el) return
+  const t0   = performance.now()
+  const tick = now => {
+    const p    = Math.min((now - t0) / dur, 1)
+    const ease = 1 - Math.pow(1 - p, 3)
+    el.textContent = Math.round(from + (to - from) * ease) + suffix
+    if (p < 1) requestAnimationFrame(tick)
+  }
+  requestAnimationFrame(tick)
+}
+
+function fmtDate(d) {
+  if (!d) return ''
+  try { return new Date(d).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) } catch { return '' }
+}
+
+function xss(s) {
+  if (!s) return ''
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}
+
+function getEl(id)              { return document.getElementById(id) }
+function showEl(id, disp = '')  { const e = getEl(id); if (e) e.style.display = disp }
+function hideEl(id)             { const e = getEl(id); if (e) e.style.display = 'none' }
+</script>
+
+<div id="saveAppModal" style="
+  display:none;position:fixed;inset:0;
+  background:rgba(14,45,82,.5);z-index:2000;
+  align-items:center;justify-content:center;padding:1rem;
+">
+  <div style="background:white;border-radius:18px;width:100%;max-width:420px;
+    box-shadow:0 24px 60px rgba(14,45,82,.2);overflow:hidden">
+    <div style="display:flex;align-items:center;justify-content:space-between;
+      padding:1.1rem 1.5rem;border-bottom:1px solid var(--border)">
+      <h3 style="font-size:.97rem;font-weight:700;color:var(--dark);
+        font-family:'Sora',sans-serif;margin:0">Log this application?</h3>
+      <button onclick="skipSaveApp()"
+        style="background:none;border:none;font-size:1.25rem;
+        color:var(--soft);cursor:pointer;line-height:1">×</button>
+    </div>
+    <div style="padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:.85rem">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.85rem">
+        <div>
+          <div style="font-size:.78rem;font-weight:700;color:var(--dark);
+            margin-bottom:.3rem;font-family:'Sora',sans-serif">Job title</div>
+          <input id="saveAppRole" maxlength="200"
+            style="width:100%;padding:.5rem .8rem;border-radius:8px;
+            border:1.5px solid var(--border);font-family:'DM Sans',sans-serif;
+            font-size:.88rem;outline:none;box-sizing:border-box">
+        </div>
+        <div>
+          <div style="font-size:.78rem;font-weight:700;color:var(--dark);
+            margin-bottom:.3rem;font-family:'Sora',sans-serif">Company</div>
+          <input id="saveAppCompany" maxlength="200"
+            style="width:100%;padding:.5rem .8rem;border-radius:8px;
+            border:1.5px solid var(--border);font-family:'DM Sans',sans-serif;
+            font-size:.88rem;outline:none;box-sizing:border-box">
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:.75rem;
+      padding:.9rem 1.5rem;border-top:1px solid var(--border);background:var(--bg)">
+      <button onclick="skipSaveApp()"
+        style="background:none;border:1.5px solid var(--border);color:var(--mid);
+        font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;
+        padding:.5rem 1rem;border-radius:8px;cursor:pointer">
+        Skip
+      </button>
+      <button onclick="confirmSaveApp()"
+        style="background:var(--orange);color:white;border:none;
+        font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:700;
+        padding:.5rem 1.25rem;border-radius:8px;cursor:pointer">
+        Save &amp; go to dashboard
+      </button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

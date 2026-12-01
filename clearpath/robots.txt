@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# Block all authenticated app pages
+Disallow: /dashboard.html
+Disallow: /ATS.html
+Disallow: /profile.html
+Disallow: /tailor.html
+Disallow: /account-settings.html
+Disallow: /login.html
+Disallow: /reset-password.html
+
+# Block assets — no content value
+Disallow: /assets/
+Disallow: /env.js
+
+# Sitemap
+Sitemap: https://clearedpath.co.uk/sitemap.xml

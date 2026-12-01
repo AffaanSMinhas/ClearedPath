@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account Settings | ClearedPath</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://clearedpath.co.uk/account-settings.html">
+<meta name="theme-color" content="#0e2d52">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://ivcnlmrnkvphcdwnplyx.supabase.co" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css?v=2">
+
+<script src="env.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+
+<style>
+body { background: var(--bg); }
+.app-sidebar .pro-pill { background: linear-gradient(135deg, var(--blue), var(--sky)); }
+.app-sidebar .pro-pill:hover { box-shadow: 0 6px 18px rgba(74,144,217,.4); }
+
+/* ── Page header ── */
+.settings-header { margin-bottom: 2rem; }
+.settings-header h1 { font-family: 'DM Serif Display', serif; font-size: 1.85rem; color: var(--dark); margin-bottom: .3rem; line-height: 1.2; }
+.settings-header p  { font-size: .92rem; color: var(--mid); line-height: 1.6; }
+
+/* ── Cards grid ── */
+.settings-grid { display: flex; flex-direction: column; gap: 1.5rem; max-width: 640px; }
+
+/* .card from shared.css handles lift + border glow; we extend here */
+.settings-card {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,.04);
+  /* transition extended to use tokens for the card-level shadow change */
+  transition:
+    box-shadow var(--dur-base) var(--ease-smooth),
+    transform   var(--dur-base) var(--ease-out-quint),
+    border-color var(--dur-base) var(--ease-smooth);
+}
+.settings-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.07); }
+
+.settings-card-header { padding: 1.25rem 1.5rem 1rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: .75rem; }
+
+.settings-card-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+.settings-card:hover .settings-card-icon { transform: scale(1.1); }
+.settings-card-icon.blue  { background: rgba(74,144,217,.12); color: var(--blue); }
+.settings-card-icon.green { background: rgba(34,197,94,.1);   color: #16a34a; }
+.settings-card-icon.amber { background: rgba(245,158,11,.1);  color: #d97706; }
+.settings-card-icon.red   { background: rgba(239,68,68,.08);  color: #dc2626; }
+
+.settings-card-title { font-family: 'Sora', sans-serif; font-size: .92rem; font-weight: 700; color: var(--dark); letter-spacing: -.01em; }
+.settings-card-sub   { font-size: .78rem; color: var(--mid); margin-top: .1rem; }
+.settings-card-body  { padding: 1.35rem 1.5rem 1.5rem; }
+
+/* Danger zone card — distinct border accent */
+.settings-card.danger-card { border-color: rgba(220,38,38,.14); }
+.settings-card.danger-card:hover { border-color: rgba(220,38,38,.28); box-shadow: 0 4px 16px rgba(220,38,38,.08); }
+
+/* ── Fields ── */
+.field-group { margin-bottom: 1.1rem; }
+.field-group:last-child { margin-bottom: 0; }
+.field-label { display: block; font-family: 'Sora', sans-serif; font-size: .75rem; font-weight: 700; color: var(--mid); letter-spacing: .06em; text-transform: uppercase; margin-bottom: .45rem; }
+.field-input {
+  width: 100%; padding: .72rem .95rem;
+  border: 1.5px solid var(--border); border-radius: 10px;
+  font-family: 'DM Sans', sans-serif; font-size: .93rem; color: var(--dark);
+  background: white;
+  transition:
+    border-color var(--dur-fast) var(--ease-smooth),
+    box-shadow   var(--dur-fast) var(--ease-smooth);
+  box-sizing: border-box; -webkit-appearance: none; appearance: none;
+}
+.field-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(74,144,217,.12); }
+.field-input:disabled { background: #f8f9fb; color: var(--mid); cursor: not-allowed; border-color: var(--border); }
+.field-hint { font-size: .77rem; color: var(--soft); margin-top: .35rem; line-height: 1.5; }
+.field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; }
+
+/* ── Buttons ── */
+.btn-save {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .7rem 1.5rem; border-radius: 10px;
+  font-family: 'Sora', sans-serif; font-size: .85rem; font-weight: 700;
+  border: none; cursor: pointer;
+  transition:
+    background     var(--dur-base) var(--ease-smooth),
+    transform      var(--dur-base) var(--ease-out-quint),
+    box-shadow     var(--dur-base) var(--ease-smooth),
+    opacity        var(--dur-fast) var(--ease-smooth);
+  background: var(--orange); color: white; margin-top: 1.1rem; touch-action: manipulation;
+}
+.btn-save:hover:not(:disabled) { background: #e07740; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(244,135,75,.38); }
+.btn-save:active:not(:disabled) { transform: translateY(0) scale(.97); box-shadow: none; }
+.btn-save:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.btn-save.loading::before { content: ''; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.4); border-top-color: white; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .65rem 1.25rem; border-radius: 10px;
+  font-family: 'Sora', sans-serif; font-size: .83rem; font-weight: 700;
+  border: 1.5px solid var(--border); cursor: pointer;
+  transition:
+    border-color var(--dur-base) var(--ease-smooth),
+    color        var(--dur-base) var(--ease-smooth),
+    background   var(--dur-base) var(--ease-smooth),
+    transform    var(--dur-base) var(--ease-out-quint),
+    box-shadow   var(--dur-base) var(--ease-smooth);
+  background: white; color: var(--dark); text-decoration: none;
+}
+.btn-secondary:hover { border-color: var(--blue); color: var(--blue); background: rgba(74,144,217,.04); transform: translateY(-1px); box-shadow: 0 3px 10px rgba(74,144,217,.12); }
+.btn-secondary:active { transform: translateY(0) scale(.97); box-shadow: none; }
+
+.btn-danger {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .65rem 1.25rem; border-radius: 10px;
+  font-family: 'Sora', sans-serif; font-size: .83rem; font-weight: 700;
+  border: 1.5px solid rgba(220,38,38,.25); cursor: pointer;
+  transition:
+    background   var(--dur-base) var(--ease-smooth),
+    border-color var(--dur-base) var(--ease-smooth),
+    transform    var(--dur-base) var(--ease-out-quint),
+    box-shadow   var(--dur-base) var(--ease-smooth);
+  background: rgba(239,68,68,.04); color: #dc2626; margin-top: .85rem;
+}
+.btn-danger:hover { background: rgba(239,68,68,.1); border-color: #dc2626; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(220,38,38,.16); }
+.btn-danger:active { transform: translateY(0) scale(.97); box-shadow: none; }
+
+/* ── Plan section ── */
+.plan-badge { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .85rem; border-radius: 20px; font-family: 'Sora', sans-serif; font-size: .75rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 1rem; }
+.plan-badge.free { background: rgba(0,0,0,.05); color: var(--mid); }
+.plan-badge.pro  { background: linear-gradient(135deg, var(--blue), var(--sky)); color: white; }
+.plan-features { list-style: none; padding: 0; margin: 0 0 1.25rem; display: flex; flex-direction: column; gap: .45rem; }
+.plan-features li { font-size: .88rem; color: var(--mid); display: flex; align-items: center; gap: .55rem; }
+.plan-features li::before { content: '\2713'; color: #16a34a; font-weight: 700; font-size: .8rem; flex-shrink: 0; }
+.plan-features li.locked::before { content: '\2717'; color: #dc2626; }
+.plan-cta {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .75rem 1.6rem; border-radius: 10px;
+  font-family: 'Sora', sans-serif; font-size: .88rem; font-weight: 800;
+  border: none; cursor: pointer;
+  transition:
+    background  var(--dur-base) var(--ease-smooth),
+    transform   var(--dur-base) var(--ease-out-quint),
+    box-shadow  var(--dur-base) var(--ease-smooth);
+  text-decoration: none; background: var(--orange); color: white;
+}
+.plan-cta:hover { background: #e07740; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(244,135,75,.42); }
+.plan-cta:active { transform: translateY(0) scale(.97); box-shadow: none; }
+.plan-divider { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+
+/* ── Field messages — smooth reveal ── */
+.field-msg {
+  font-size: .8rem; margin-top: .4rem; padding: .42rem .75rem; border-radius: 7px;
+  /* use opacity+transform so the transition is smooth */
+  opacity: 0; transform: translateY(-4px);
+  transition:
+    opacity   var(--dur-base) var(--ease-out-quint),
+    transform var(--dur-base) var(--ease-out-quint);
+  /* hidden by default without display:none so transitions fire */
+  visibility: hidden; pointer-events: none;
+}
+.field-msg.ok {
+  background: rgba(34,197,94,.08); color: #15803d;
+  opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto;
+}
+.field-msg.error {
+  background: rgba(239,68,68,.08); color: #dc2626;
+  opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto;
+}
+
+/* ── Delete modal ── */
+/* Overlay uses display:none / display:flex toggled by .open — animate via overlay + box */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(14,45,82,.55);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  align-items: center; justify-content: center; padding: 1rem;
+}
+.modal-overlay.open { display: flex; }
+/* Box animates in when overlay has .open — pure CSS, no data-reveal */
+.modal-box {
+  background: white; border-radius: 20px; padding: 2rem;
+  max-width: 420px; width: 100%;
+  box-shadow: 0 24px 64px rgba(0,0,0,.18);
+  animation: modal-in var(--dur-slow) var(--ease-out-expo);
+}
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(.93) translateY(12px); }
+  to   { opacity: 1; transform: scale(1)   translateY(0); }
+}
+.modal-icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(239,68,68,.1); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.1rem; }
+.modal-title { font-family: 'DM Serif Display', serif; font-size: 1.35rem; color: var(--dark); margin-bottom: .5rem; }
+.modal-body { font-size: .9rem; color: var(--mid); line-height: 1.65; margin-bottom: 1.25rem; }
+.modal-confirm-label { font-family: 'Sora', sans-serif; font-size: .78rem; font-weight: 700; color: var(--mid); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .45rem; display: block; }
+.modal-confirm-input {
+  width: 100%; padding: .65rem .9rem;
+  border: 1.5px solid var(--border); border-radius: 9px;
+  font-family: 'DM Sans', sans-serif; font-size: .93rem; color: var(--dark);
+  margin-bottom: 1.1rem; box-sizing: border-box;
+  transition: border-color var(--dur-fast) var(--ease-smooth), box-shadow var(--dur-fast) var(--ease-smooth);
+}
+.modal-confirm-input:focus { outline: none; border-color: #dc2626; box-shadow: 0 0 0 3px rgba(220,38,38,.1); }
+.modal-actions { display: flex; gap: .65rem; }
+.modal-cancel {
+  flex: 1; padding: .72rem; border-radius: 10px;
+  border: 1.5px solid var(--border); background: white;
+  font-family: 'Sora', sans-serif; font-size: .85rem; font-weight: 700;
+  cursor: pointer; color: var(--dark);
+  transition: border-color var(--dur-base) var(--ease-smooth), color var(--dur-base) var(--ease-smooth), transform var(--dur-base) var(--ease-out-quint);
+}
+.modal-cancel:hover { border-color: var(--blue); color: var(--blue); }
+.modal-cancel:active { transform: scale(.97); }
+.modal-delete {
+  flex: 1; padding: .72rem; border-radius: 10px;
+  border: none; background: #dc2626; color: white;
+  font-family: 'Sora', sans-serif; font-size: .85rem; font-weight: 700;
+  cursor: pointer;
+  transition: background var(--dur-base) var(--ease-smooth), transform var(--dur-base) var(--ease-out-quint), opacity var(--dur-fast) var(--ease-smooth);
+}
+.modal-delete:hover:not(:disabled) { background: #b91c1c; transform: translateY(-1px); }
+.modal-delete:active:not(:disabled) { transform: scale(.97); }
+.modal-delete:disabled { opacity: .45; cursor: not-allowed; }
+
+@media (max-width: 640px) {
+  .settings-grid { max-width: 100%; }
+  .field-row-2 { grid-template-columns: 1fr; }
+  .settings-card-body { padding: 1.1rem 1.1rem 1.25rem; }
+  .settings-card-header { padding: 1rem 1.1rem .85rem; }
+}
+
+/* Reduced motion: collapse all custom transitions/animations */
+@media (prefers-reduced-motion: reduce) {
+  .settings-card,
+  .settings-card-icon,
+  .field-input,
+  .btn-save, .btn-secondary, .btn-danger, .plan-cta,
+  .field-msg,
+  .modal-box,
+  .modal-cancel, .modal-delete {
+    transition: none !important;
+    animation: none !important;
+  }
+  .field-msg.ok, .field-msg.error {
+    opacity: 1; transform: none; visibility: visible; pointer-events: auto;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <aside class="app-sidebar">
+    <div class="sidebar-logo">
+      <a href="dashboard.html">Cleared<span style="color:var(--orange)">Path</span></a>
+    </div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section">Main</div>
+      <a class="sidebar-item" href="dashboard.html"><span class="sidebar-icon">&#8862;</span> Dashboard</a>
+      <div class="sidebar-section">Tools</div>
+      <a class="sidebar-item" href="ATS.html"><span class="sidebar-icon">&#9678;</span> CV Match</a>
+      <a class="sidebar-item" href="tailor.html"><span class="sidebar-icon">&#9993;</span> Cover Letter</a>
+      <a class="sidebar-item" href="cv-library.html"><span class="sidebar-icon">&#128193;</span> CV Library</a>
+      <div class="sidebar-section">Account</div>
+      <a class="sidebar-item" href="profile.html"><span class="sidebar-icon">&#8857;</span> Profile</a>
+      <a class="sidebar-item active" href="account-settings.html"><span class="sidebar-icon">&#9881;</span> Account Settings</a>
+      <button class="sidebar-item" id="logoutBtn"><span class="sidebar-icon">&rarr;</span> Log out</button>
+    </div>
+    <div class="sidebar-bottom">
+      <a class="pro-pill" id="proPill" href="pricing.html">&#10022; Upgrade to Pro</a>
+      <div class="sidebar-user" role="button" tabindex="0" aria-label="Go to profile">
+        <div class="user-av" id="userAvatar">?</div>
+        <div>
+          <div class="user-name" id="userName">Loading...</div>
+          <div class="user-plan" id="userPlan">Free</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Open menu" style="margin-bottom:1rem">&#9776; Menu</button>
+
+    <div class="settings-header">
+      <h1 data-enter style="--enter-delay:0ms">Account Settings</h1>
+      <p data-enter style="--enter-delay:100ms">Manage your email, password, plan, and account preferences.</p>
+    </div>
+
+    <div class="settings-grid" data-reveal-group>
+
+      <div class="settings-card card" data-reveal="up">
+        <div class="settings-card-header">
+          <div class="settings-card-icon blue">&#8857;</div>
+          <div>
+            <div class="settings-card-title">Personal Details</div>
+            <div class="settings-card-sub">Update your name and email address</div>
+          </div>
+        </div>
+        <div class="settings-card-body">
+          <div class="field-group">
+            <label class="field-label" for="displayName">Full name</label>
+            <input class="field-input" type="text" id="displayName" placeholder="Your name" autocomplete="name">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="currentEmail">Email address</label>
+            <input class="field-input" type="email" id="currentEmail" placeholder="you@example.com" autocomplete="email">
+            <p class="field-hint">A verification link will be sent to your new address before the change takes effect.</p>
+            <div class="field-msg" id="emailMsg"></div>
+          </div>
+          <button class="btn-save" id="saveDetailsBtn" onclick="saveDetails()">Save changes</button>
+        </div>
+      </div>
+
+      <div class="settings-card card" data-reveal="up">
+        <div class="settings-card-header">
+          <div class="settings-card-icon green">&#128274;</div>
+          <div>
+            <div class="settings-card-title">Change Password</div>
+            <div class="settings-card-sub">Keep your account secure with a strong password</div>
+          </div>
+        </div>
+        <div class="settings-card-body">
+          <div class="field-group">
+            <label class="field-label" for="currentPassword">Current password</label>
+            <input class="field-input" type="password" id="currentPassword" placeholder="Enter current password" autocomplete="current-password">
+          </div>
+          <div class="field-row-2">
+            <div class="field-group">
+              <label class="field-label" for="newPassword">New password</label>
+              <input class="field-input" type="password" id="newPassword" placeholder="Min. 8 characters" autocomplete="new-password">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="confirmPassword">Confirm new password</label>
+              <input class="field-input" type="password" id="confirmPassword" placeholder="Repeat password" autocomplete="new-password">
+            </div>
+          </div>
+          <div class="field-msg" id="passwordMsg"></div>
+          <button class="btn-save" id="savePasswordBtn" onclick="savePassword()">Update password</button>
+        </div>
+      </div>
+
+      <div class="settings-card card" data-reveal="up">
+        <div class="settings-card-header">
+          <div class="settings-card-icon amber">&#11089;</div>
+          <div>
+            <div class="settings-card-title">Your Plan</div>
+            <div class="settings-card-sub">Manage your ClearedPath subscription</div>
+          </div>
+        </div>
+        <div class="settings-card-body">
+          <div id="planFree" style="display:none">
+            <div class="plan-badge free">Free plan</div>
+            <ul class="plan-features">
+              <li>Unlimited CV Match scores</li>
+              <li>3 CV Upgrades per month</li>
+              <li>1 Cover Letter per month</li>
+              <li class="locked">Unlimited CV Upgrades</li>
+              <li class="locked">10+ premium templates</li>
+              <li class="locked">CV version history</li>
+              <li class="locked">Priority email support</li>
+            </ul>
+            <a class="plan-cta" href="pricing.html">Upgrade to Pro &rarr;</a>
+          </div>
+          <div id="planPro" style="display:none">
+            <div class="plan-badge pro">&#10022; Pro</div>
+            <ul class="plan-features">
+              <li>Unlimited CV Match scores</li>
+              <li>Unlimited CV Upgrades</li>
+              <li>Unlimited Cover Letters</li>
+              <li>10+ premium templates</li>
+              <li>CV version history</li>
+              <li>Priority email support</li>
+            </ul>
+            <hr class="plan-divider">
+            <p style="font-size:.85rem;color:var(--mid);margin-bottom:.85rem;line-height:1.6">
+              Manage your billing, update your payment method, or cancel your subscription through the Stripe billing portal.
+            </p>
+            <button class="btn-secondary" onclick="openBillingPortal()">Manage billing &rarr;</button>
+          </div>
+          <div id="planLoading" style="color:var(--soft);font-size:.88rem">Loading plan details...</div>
+        </div>
+      </div>
+
+      <div class="settings-card card danger-card" data-reveal="up">
+        <div class="settings-card-header">
+          <div class="settings-card-icon red">&#9888;</div>
+          <div>
+            <div class="settings-card-title">Danger Zone</div>
+            <div class="settings-card-sub">Permanent actions that cannot be undone</div>
+          </div>
+        </div>
+        <div class="settings-card-body">
+          <p style="font-size:.88rem;color:var(--mid);line-height:1.65;margin-bottom:.25rem">
+            Deleting your account will permanently remove all your data including your career profile, CV history, and application tracking. This cannot be undone.
+          </p>
+          <button class="btn-danger" onclick="openDeleteModal()">Delete my account</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal-box">
+    <div class="modal-icon">&#9888;</div>
+    <div class="modal-title">Delete your account?</div>
+    <div class="modal-body">
+      This will permanently delete your account, career profile, CV history, and all application data. Type <strong>DELETE</strong> to confirm.
+    </div>
+    <label class="modal-confirm-label" for="deleteConfirmInput">Type DELETE to confirm</label>
+    <input class="modal-confirm-input" type="text" id="deleteConfirmInput" placeholder="DELETE" oninput="checkDeleteInput()">
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closeDeleteModal()">Cancel</button>
+      <button class="modal-delete" id="confirmDeleteBtn" disabled onclick="deleteAccount()">Delete account</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/auth.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/shared.js?v=2"></script>
+<script>
+;(async () => {
+  const ok = await AUTH.guard()
+  if (!ok) return
+
+  AUTH.initUI && AUTH.initUI()
+
+  const user = AUTH.getUser ? AUTH.getUser() : null
+  if (user) {
+    const emailEl = document.getElementById('currentEmail')
+    if (emailEl) emailEl.value = user.email || ''
+  }
+
+  const profile = await AUTH.loadProfile()
+  AUTH.initUI && AUTH.initUI()
+  const nameEl = document.getElementById('displayName')
+  if (nameEl) {
+    nameEl.value = profile?.full_name
+      || AUTH.getUser()?.user_metadata?.full_name
+      || ''
+  }
+
+  if (AUTH.isPro?.()) {
+    document.getElementById('sidebarUpgradeItem')?.remove()
+    document.getElementById('proPill')?.remove()
+  }
+
+  loadPlan()
+})()
+
+// ── PLAN ──────────────────────────────────────────────────────────
+async function loadPlan() {
+  try {
+    const { data: prof } = await window.SB
+      .from('profiles')
+      .select('plan')
+      .eq('id', (AUTH.getUser?.() || {}).id)
+      .maybeSingle()
+
+    const plan = prof?.plan || 'free'
+    document.getElementById('planLoading').style.display = 'none'
+    document.getElementById(plan === 'pro' ? 'planPro' : 'planFree').style.display = 'block'
+  } catch {
+    document.getElementById('planLoading').style.display = 'none'
+    document.getElementById('planFree').style.display    = 'block'
+  }
+}
+
+// ── PERSONAL DETAILS ──────────────────────────────────────────────
+async function saveDetails() {
+  const btn      = document.getElementById('saveDetailsBtn')
+  const nameVal  = document.getElementById('displayName').value.trim()
+  const emailVal = document.getElementById('currentEmail').value.trim()
+  const msgEl    = document.getElementById('emailMsg')
+  const user     = AUTH.getUser ? AUTH.getUser() : null
+
+  msgEl.className   = 'field-msg'
+  msgEl.textContent = ''
+
+  if (!emailVal)               { showMsg(msgEl, 'error', 'Email address is required.'); return }
+  if (!emailVal.includes('@')) { showMsg(msgEl, 'error', 'Please enter a valid email address.'); return }
+
+  setLoading(btn, true)
+
+  try {
+    const updates = {}
+    if (user?.email && emailVal !== user.email) updates.email = emailVal
+    if (nameVal) updates.data = { full_name: nameVal }
+
+    if (Object.keys(updates).length === 0) {
+      showMsg(msgEl, 'ok', 'No changes to save.')
+      setLoading(btn, false)
+      return
+    }
+
+    const { error } = await window.SB.auth.updateUser(updates)
+
+    if (!error && nameVal && user?.id) {
+      const { error: profileErr } = await window.SB
+        .from('profiles')
+        .update({ full_name: nameVal })
+        .eq('id', user.id)
+      if (profileErr) console.error('[saveDetails] profiles update:', profileErr.message)
+    }
+
+    if (error) {
+      showMsg(msgEl, 'error', error.message || 'Could not update details. Please try again.')
+    } else if (updates.email) {
+      showMsg(msgEl, 'ok', 'Verification email sent to ' + emailVal + '. Check your inbox to confirm the change.')
+    } else {
+      showMsg(msgEl, 'ok', 'Details updated successfully.')
+      const cached = JSON.parse(localStorage.getItem('clearpath_user') || '{}')
+      cached.full_name = nameVal
+      localStorage.setItem('clearpath_user', JSON.stringify(cached))
+      document.getElementById('displayName').value = nameVal
+      AUTH.refreshUI && AUTH.refreshUI()
+    }
+  } catch (err) {
+    showMsg(msgEl, 'error', 'Something went wrong. Please try again.')
+    console.error('[saveDetails]', err)
+  }
+
+  setLoading(btn, false)
+}
+
+// ── CHANGE PASSWORD ───────────────────────────────────────────────
+// FIX: was using AUTH.fetch with snake_case field names.
+// Edge function /auth/update-password expects camelCase: currentPassword, newPassword.
+// Now uses AUTH.getValidToken() + fetch with Content-Type header.
+async function savePassword() {
+  const btn       = document.getElementById('savePasswordBtn')
+  const currentPw = document.getElementById('currentPassword').value
+  const newPw     = document.getElementById('newPassword').value
+  const confirmPw = document.getElementById('confirmPassword').value
+  const msgEl     = document.getElementById('passwordMsg')
+
+  msgEl.className   = 'field-msg'
+  msgEl.textContent = ''
+
+  if (!currentPw)          { showMsg(msgEl, 'error', 'Please enter your current password.'); return }
+  if (!newPw)              { showMsg(msgEl, 'error', 'Please enter a new password.'); return }
+  if (newPw.length < 8)   { showMsg(msgEl, 'error', 'New password must be at least 8 characters.'); return }
+  if (newPw !== confirmPw) { showMsg(msgEl, 'error', 'New passwords do not match.'); return }
+  if (currentPw === newPw) { showMsg(msgEl, 'error', 'New password must be different from your current password.'); return }
+
+  setLoading(btn, true)
+
+  try {
+    const token = await AUTH.getValidToken()
+    if (!token) {
+      showMsg(msgEl, 'error', 'Session expired. Please log in again.')
+      setLoading(btn, false)
+      return
+    }
+
+    const res  = await fetch(`${window.EDGE_BASE}/auth/update-password`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body:    JSON.stringify({ currentPassword: currentPw, newPassword: newPw })
+    })
+    const data = await res.json()
+
+    if (!res.ok) {
+      showMsg(msgEl, 'error', data.error || 'Could not update password. Please try again.')
+    } else {
+      showMsg(msgEl, 'ok', 'Password updated successfully.')
+      document.getElementById('currentPassword').value = ''
+      document.getElementById('newPassword').value     = ''
+      document.getElementById('confirmPassword').value = ''
+    }
+  } catch (err) {
+    showMsg(msgEl, 'error', 'Something went wrong. Please try again.')
+    console.error('[savePassword]', err)
+  }
+
+  setLoading(btn, false)
+}
+
+// ── BILLING PORTAL ────────────────────────────────────────────────
+async function openBillingPortal() {
+  try {
+    const token = await AUTH.getValidToken()
+    const res = await fetch(`${window.EDGE_BASE}/payments/portal`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body:    JSON.stringify({ return_url: window.location.href })
+    })
+    const data = await res.json()
+    if (data.url) {
+      window.location.href = data.url
+    } else {
+      window.showToast('Could not open billing portal. Please try again.', 'error')
+    }
+  } catch {
+    window.showToast('Could not open billing portal. Please try again.', 'error')
+  }
+}
+
+// ── DELETE ACCOUNT ────────────────────────────────────────────────
+function openDeleteModal() {
+  document.getElementById('deleteModal').classList.add('open')
+  document.getElementById('deleteConfirmInput').value = ''
+  document.getElementById('confirmDeleteBtn').disabled = true
+  setTimeout(() => document.getElementById('deleteConfirmInput').focus(), 100)
+}
+function closeDeleteModal() {
+  document.getElementById('deleteModal').classList.remove('open')
+}
+function checkDeleteInput() {
+  document.getElementById('confirmDeleteBtn').disabled =
+    document.getElementById('deleteConfirmInput').value !== 'DELETE'
+}
+async function deleteAccount() {
+  const btn = document.getElementById('confirmDeleteBtn')
+  btn.disabled    = true
+  btn.textContent = 'Deleting...'
+  try {
+    const user = AUTH.getUser ? AUTH.getUser() : null
+    if (user?.id) {
+      await window.SB.from('profiles')
+        .update({ deleted_at: new Date().toISOString() })
+        .eq('id', user.id)
+    }
+    await window.SB.auth.signOut()
+    localStorage.clear()
+    sessionStorage.clear()
+    window.location.href = 'index.html?deleted=true'
+  } catch {
+    window.showToast('Something went wrong. Please contact support@clearedpath.co.uk', 'error')
+    btn.disabled    = false
+    btn.textContent = 'Delete account'
+    closeDeleteModal()
+  }
+}
+
+document.getElementById('deleteModal').addEventListener('click', function(e) {
+  if (e.target === this) closeDeleteModal()
+})
+
+// ── HELPERS ───────────────────────────────────────────────────────
+function setLoading(btn, loading) {
+  btn.disabled = loading
+  if (loading) {
+    btn.classList.add('loading')
+    btn.dataset.orig = btn.textContent
+    btn.textContent  = ''
+  } else {
+    btn.classList.remove('loading')
+    btn.textContent = btn.dataset.orig || 'Save'
+  }
+}
+
+function showMsg(el, type, text) {
+  el.className   = 'field-msg ' + type
+  el.textContent = text
+}
+</script>
+</body>
+</html>

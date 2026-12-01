@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - ClearedPath | Why We Built This</title>
+<meta name="description" content="ClearedPath exists because the job market changed and nobody updated the rulebook. We built the tool we wished existed, giving every job seeker a fair shot against automated screening.">
+<meta name="author" content="ClearedPath Ltd">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0e2d52">
+<link rel="canonical" href="https://clearedpath.co.uk/about.html">
+<meta property="og:type"        content="website">
+<meta property="og:title"       content="About - ClearedPath | Why We Built This">
+<meta property="og:description" content="ClearedPath exists because the job market changed and nobody updated the rulebook for the people applying. We built the tool we wished existed.">
+<meta property="og:url"         content="https://clearedpath.co.uk/about.html">
+<meta property="og:site_name"   content="ClearedPath">
+<meta property="og:locale"      content="en_GB">
+<meta property="og:image"       content="https://clearedpath.co.uk/assets/og-image.jpg">
+<meta name="twitter:card"        content="summary">
+<meta name="twitter:title"       content="About ClearedPath">
+<meta name="twitter:description" content="We built the tool we wished existed. Here's why.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css?v=2">
+
+<style>
+body { background: var(--bg); }
+
+/* ── HERO ──────────────────────────────────────────────────────────── */
+.about-hero {
+  background: linear-gradient(135deg, #0a1e3c 0%, var(--dark) 55%, #0e2d52 100%);
+  padding: 5.5rem 5vw 5rem;
+  margin-top: 68px;
+  position: relative;
+  overflow: hidden;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  
+}
+.about-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.05) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+/* Bottom curve */
+.about-hero::after {
+  content: '';
+  position: absolute; bottom: -2px; left: 0; right: 0;
+  height: 64px;
+  background: var(--bg);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+/* Right-side decorative glow */
+.hero-glow {
+  position: absolute; top: -30%; right: -8%;
+  width: 520px; height: 520px;
+  background: radial-gradient(circle, rgba(74,144,217,.22) 0%, transparent 65%);
+  pointer-events: none;
+}
+/* Abstract journey path graphic */
+.hero-graphic {
+  position: absolute; right: 6%; bottom: 10%;
+  width: 280px; opacity: .18;
+  display: none;
+}
+@media (min-width: 900px) { .hero-graphic { display: block; } }
+
+.about-hero-inner {
+  position: relative; z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: .45rem;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 20px; padding: .3rem .9rem;
+  font-size: .7rem; font-weight: 700; letter-spacing: .12em;
+  color: rgba(255,255,255,.75); text-transform: uppercase;
+  margin-bottom: 1.25rem; font-family: 'Sora', sans-serif;
+}
+.about-hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  color: white; line-height: 1.12; margin-bottom: 1rem;
+}
+/* Orange italic emphasis on "existed" per Concept 1 */
+.about-hero h1 em {
+  font-style: italic;
+  color: var(--orange);
+}
+.about-hero .hero-lead {
+  color: rgba(255,255,255,.62);
+  font-size: 1rem; line-height: 1.8;
+  max-width: 480px; margin-bottom: 2rem;
+}
+/* Scroll CTA ghost button */
+.hero-scroll-cta {
+  display: inline-flex; align-items: center; gap: .55rem;
+  font-family: 'Sora', sans-serif; font-size: .88rem; font-weight: 700;
+  color: rgba(255,255,255,.8);
+  background: rgba(255,255,255,.1);
+  border: 1.5px solid rgba(255,255,255,.22);
+  border-radius: 10px; padding: .65rem 1.35rem;
+  text-decoration: none; transition: all .18s;
+}
+.hero-scroll-cta:hover {
+  background: rgba(255,255,255,.18);
+  color: white;
+  transform: translateY(-1px);
+}
+.scroll-arrow { font-size: 1rem; }
+
+/* ── STORY ─────────────────────────────────────────────────────────── */
+.about-section { padding: 5rem 5vw; background: white; }
+.about-section.alt { background: var(--bg); }
+.about-inner { max-width: 780px; margin: 0 auto; }
+.section-eyebrow {
+  font-size: .7rem; font-weight: 800; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--blue);
+  font-family: 'Sora', sans-serif; margin-bottom: .75rem;
+  display: block;
+}
+.about-inner h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.85rem; color: var(--dark); margin-bottom: 1.35rem;
+}
+.about-inner p {
+  font-size: .96rem; color: var(--mid);
+  line-height: 1.9; margin-bottom: 1.25rem;
+}
+.about-inner p:last-child { margin-bottom: 0; }
+.about-inner strong { color: var(--dark); }
+
+/* Highlighted sentence pull-out */
+.pull-quote {
+  border-left: 3px solid var(--orange);
+  padding: .75rem 1.25rem;
+  background: rgba(244,135,75,.05);
+  border-radius: 0 10px 10px 0;
+  margin: 1.75rem 0;
+}
+.pull-quote p {
+  font-size: 1rem; color: var(--dark);
+  font-weight: 500; line-height: 1.75;
+  margin-bottom: 0;
+}
+
+/* ── MISSION ───────────────────────────────────────────────────────── */
+.mission-section {
+  background: var(--dark);
+  padding: 5rem 5vw;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.mission-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.04) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+.mission-inner {
+  position: relative; z-index: 1;
+  max-width: 640px; margin: 0 auto;
+}
+.mission-label {
+  font-family: 'Sora', sans-serif;
+  font-size: .7rem; font-weight: 800;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--sky); margin-bottom: 2rem; display: block;
+}
+.mission-quote-wrap {
+  position: relative;
+}
+/* Large decorative quotation marks */
+.quote-open, .quote-close {
+  font-family: 'DM Serif Display', serif;
+  font-size: 5rem; line-height: .8;
+  color: var(--orange); opacity: .55;
+  display: block;
+  user-select: none; pointer-events: none;
+}
+.quote-open { text-align: left; margin-bottom: -.5rem; }
+.quote-close { text-align: right; margin-top: -.5rem; }
+.mission-quote-wrap p {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+  color: white; line-height: 1.55;
+  font-style: italic; margin: 0; padding: 0 1rem;
+}
+
+/* ── VALUES ────────────────────────────────────────────────────────── */
+.values-section { background: white; padding: 5rem 5vw; }
+.values-inner { max-width: 900px; margin: 0 auto; }
+.values-header { text-align: center; margin-bottom: 3.5rem; }
+.values-header h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.85rem; color: var(--dark);
+  margin-bottom: .75rem;
+}
+.values-header p {
+  font-size: .93rem; color: var(--mid);
+  max-width: 420px; margin: 0 auto; line-height: 1.75;
+}
+/* Orange underline accent */
+.values-accent {
+  width: 48px; height: 3px;
+  background: var(--orange);
+  border-radius: 2px;
+  margin: .85rem auto 0;
+}
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.value-item {
+  text-align: center;
+  padding: 2rem 1.25rem;
+  border-radius: 18px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  transition: transform .2s, box-shadow .2s;
+}
+.value-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(27,79,138,.1);
+}
+.value-icon-circle {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  margin: 0 auto 1.25rem;
+  box-shadow: 0 2px 10px rgba(27,79,138,.07);
+  transition: border-color .18s;
+}
+.value-item:hover .value-icon-circle { border-color: rgba(74,144,217,.35); }
+.value-item h4 {
+  font-family: 'Sora', sans-serif;
+  font-size: .9rem; font-weight: 800;
+  color: var(--dark); margin-bottom: .6rem;
+}
+.value-item p {
+  font-size: .86rem; color: var(--mid);
+  line-height: 1.72;
+}
+
+/* ── CONTACT ───────────────────────────────────────────────────────── */
+.contact-section {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 5rem 5vw;
+  text-align: center;
+}
+.contact-section h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.85rem; color: var(--dark); margin-bottom: .75rem;
+}
+.contact-lead {
+  color: var(--mid); font-size: .95rem;
+  max-width: 440px; margin: 0 auto 2.75rem; line-height: 1.75;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem; max-width: 680px; margin: 0 auto 2.25rem;
+}
+.contact-card {
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 16px; padding: 1.75rem;
+  transition: box-shadow .2s, border-color .18s;
+}
+.contact-card:hover {
+  box-shadow: 0 6px 24px rgba(27,79,138,.09);
+  border-color: rgba(74,144,217,.3);
+}
+.contact-card .c-icon { font-size: 1.5rem; margin-bottom: .75rem; }
+.contact-card h4 {
+  font-size: .7rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .12em; color: var(--soft);
+  margin-bottom: .5rem; font-family: 'Sora', sans-serif;
+}
+.contact-card a {
+  font-size: .88rem; color: var(--blue);
+  text-decoration: none; transition: color .2s;
+  word-break: break-all;
+}
+.contact-card a:hover { color: var(--dark); }
+.contact-form-cta {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-size: .9rem; font-weight: 700;
+  color: var(--orange); text-decoration: none;
+  transition: color .2s;
+}
+.contact-form-cta:hover { color: #e07540; }
+
+/* ── FOOTER ────────────────────────────────────────────────────────── */
+footer { background: var(--navy); padding: 4rem 5vw 2rem; }
+.footer-grid {
+  max-width: 1160px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem; margin-bottom: 3rem;
+}
+.footer-brand p { font-size: .85rem; color: rgba(232,244,255,.45); line-height: 1.75; max-width: 240px; }
+.footer-col h4 { font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: rgba(232,244,255,.35); margin-bottom: 1rem; font-family: 'Sora', sans-serif; }
+.footer-col a { display: block; font-size: .85rem; color: rgba(232,244,255,.5); margin-bottom: .6rem; text-decoration: none; transition: color .2s; }
+.footer-col a:hover { color: #e8f4ff; }
+.footer-bottom {
+  max-width: 1160px; margin: 0 auto;
+  border-top: 1px solid rgba(232,244,255,.08); padding-top: 1.75rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-bottom small { color: rgba(232,244,255,.25); font-size: .78rem; }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a { font-size: .78rem; color: rgba(232,244,255,.3); text-decoration: none; transition: color .2s; }
+.footer-bottom-links a:hover { color: rgba(232,244,255,.6); }
+
+/* ── RESPONSIVE ────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .values-grid  { grid-template-columns: 1fr; gap: 1.25rem; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+  .footer-bottom-links { justify-content: center; }
+  .about-hero { padding: 4rem 5vw 4.5rem; }
+}
+@media (max-width: 980px) { .nav-links li:nth-child(n+4) { display: none; } }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">Cleared<span style="color:var(--orange)">Path</span></a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+  </ul>
+  <div class="nav-cta" id="navCta">
+    <a class="btn btn-md btn-outline" href="login.html"><span>Log in</span></a>
+    <a class="btn btn-md btn-orange" href="ats-check.html"><span>Check my CV score</span></a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="about-hero">
+  <div class="hero-glow parallax-slow" aria-hidden="true"></div>
+
+  <!-- Decorative abstract journey graphic -->
+  <svg class="hero-graphic" viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="240" cy="40" r="32" fill="white" opacity=".6"/>
+    <circle cx="200" cy="90" r="20" fill="white" opacity=".4"/>
+    <circle cx="150" cy="130" r="14" fill="white" opacity=".3"/>
+    <circle cx="90"  cy="155" r="10" fill="white" opacity=".25"/>
+    <path d="M80 160 Q130 120 160 115 Q195 110 210 85 Q225 60 245 38"
+          stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4" opacity=".5"/>
+    <circle cx="80" cy="162" r="5" fill="white" opacity=".7"/>
+  </svg>
+
+  <div class="about-hero-inner">
+    <div class="hero-badge" data-enter="fade" style="--enter-delay:0ms">Our story</div>
+    <h1 data-enter style="--enter-delay:100ms">We built the tool<br>we wished <em>existed</em>.</h1>
+    <p class="hero-lead" data-enter style="--enter-delay:220ms">ClearedPath exists because the job market changed and nobody updated the rulebook for the people applying.</p>
+    <a class="hero-scroll-cta" href="#mission" data-enter style="--enter-delay:340ms">
+      Our Mission <span class="scroll-arrow">&#8595;</span>
+    </a>
+  </div>
+</div>
+
+<!-- ── WHY WE BUILT THIS ── -->
+<section class="about-section">
+  <div class="about-inner">
+    <span class="section-eyebrow" data-reveal="left">Why we built this</span>
+    <h2 data-reveal="left" style="--reveal-delay:60ms">The problem most people<br>don't know exists.</h2>
+    <p data-reveal="up" style="--reveal-delay:0ms">Companies are using automated screening systems to filter applications before a single human being reads them. Qualified candidates, people with exactly the right experience, are being rejected not because they are underqualified, but because their CV does not speak the language these systems are trained on.</p>
+    <p data-reveal="up" style="--reveal-delay:0ms">It is not a new problem. But it is a growing one. As more companies adopt automated recruitment tools, the gap between a well-optimised application and a generic one keeps widening. The people who understand this are getting through. Everyone else is left wondering why they never hear back.</p>
+
+    <div class="pull-quote" data-reveal="scale">
+      <p>Your experience is real. Your qualifications are valid. You just needed a way to make sure the right people know that too.</p>
+    </div>
+
+    <p data-reveal="up" style="--reveal-delay:0ms">We built ClearedPath to close that gap. Not by gaming the system, but by giving every job seeker access to the same information and tools the system is built around.</p>
+  </div>
+</section>
+
+<!-- ── MISSION ── -->
+<section class="mission-section" id="mission">
+  <div class="mission-inner">
+    <span class="mission-label" data-reveal="fade">Our Mission</span>
+    <div class="mission-quote-wrap reveal-pop" data-reveal="scale" style="--reveal-delay:80ms">
+      <span class="quote-open">&ldquo;</span>
+      <p>To level the playing field for every job seeker by giving them the insights and tools to get past automated screening and in front of real people.</p>
+      <span class="quote-close">&rdquo;</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── VALUES ── -->
+<section class="values-section">
+  <div class="values-inner">
+    <div class="values-header" data-reveal="up">
+      <span class="section-eyebrow">What we stand for</span>
+      <h2>Our Values</h2>
+      <p>Not written for a slide deck. These shape every decision we make about how the product works.</p>
+      <div class="values-accent" aria-hidden="true"></div>
+    </div>
+    <div class="values-grid" data-reveal-group>
+      <div class="value-item card" data-reveal="up" data-tilt>
+        <div class="value-icon-circle" aria-hidden="true">&#128101;</div>
+        <h4>People First</h4>
+        <p>We put job seekers at the heart of everything we do. Every feature we build starts with the question: does this make their search easier?</p>
+      </div>
+      <div class="value-item card" data-reveal="up" data-tilt>
+        <div class="value-icon-circle" aria-hidden="true">&#128274;</div>
+        <h4>Honest &amp; Transparent</h4>
+        <p>No hidden agendas, no hype. Just the truth. We never fabricate experience or invent qualifications. Everything we generate is built from what you have actually done.</p>
+      </div>
+      <div class="value-item card" data-reveal="up" data-tilt>
+        <div class="value-icon-circle" aria-hidden="true">&#128200;</div>
+        <h4>Always Improving</h4>
+        <p>We continuously evolve to deliver better results. Your data belongs to you and you can delete everything at any time. No exceptions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="contact-section">
+  <h2 data-reveal="up">We're here if you need us.</h2>
+  <p class="contact-lead" data-reveal="up" style="--reveal-delay:70ms">A question, a suggestion or something not working? We read every message and aim to respond within one working day.</p>
+  <div class="contact-grid" data-reveal-group>
+    <div class="contact-card card" data-reveal="up">
+      <div class="c-icon" aria-hidden="true">&#128172;</div>
+      <h4>General</h4>
+      <a href="mailto:hello@clearedpath.co.uk">hello@clearedpath.co.uk</a>
+    </div>
+    <div class="contact-card card" data-reveal="up">
+      <div class="c-icon" aria-hidden="true">&#128274;</div>
+      <h4>Privacy</h4>
+      <a href="mailto:privacy@clearedpath.co.uk">privacy@clearedpath.co.uk</a>
+    </div>
+    <div class="contact-card card" data-reveal="up">
+      <div class="c-icon" aria-hidden="true">&#9878;&#65039;</div>
+      <h4>Legal</h4>
+      <a href="mailto:legal@clearedpath.co.uk">legal@clearedpath.co.uk</a>
+    </div>
+  </div>
+  <a class="contact-form-cta" href="contact.html" data-reveal="fade" style="--reveal-delay:140ms">Or use our contact form &rarr;</a>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="/" style="font-family:'DM Serif Display',serif;font-size:1.65rem;letter-spacing:-.01em;color:#e8f4ff;text-decoration:none;display:block;margin-bottom:1rem">Cleared<span style="color:var(--orange)">Path</span></a>
+      <p>CV tailoring and application tools built for the UK job market.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="ats-check.html">CV Match Score</a>
+      <a href="tailor.html">Cover Letter</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="login.html#signup">Sign up free</a>
+      <a href="login.html">Log in</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="careers.html">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="cookies.html">Cookie Policy</a>
+      <a href="privacy.html#gdpr">GDPR Rights</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <small>&copy; 2026 ClearedPath Ltd. Registered in England &amp; Wales. All rights reserved.</small>
+    <div class="footer-bottom-links">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="cookies.html">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/shared.js?v=2"></script>
+<script src="env.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script src="assets/auth.js"></script>
+<script>
+;(async () => {
+  if (!window.AUTH) return
+  const token = await AUTH.getValidToken()
+  if (!token) return
+  const navCta = document.getElementById('navCta')
+  if (navCta) {
+    navCta.innerHTML =
+      '<a class="btn btn-md btn-orange" href="dashboard.html"><span>Dashboard</span><span class="arrow">→</span></a>'
+  }
+})()
+</script>
+<script src="assets/nav.js"></script>
+<script>ClearNav.init({ active: 'about' })</script>
+</body>
+</html>

@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CV Match Score: See How Well You Match Any Job | ClearedPath</title>
+<meta name="description" content="Upload your CV, paste a job description and get your match score in seconds. See every missing keyword and exactly which lines to rewrite. Free, no account needed.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://clearedpath.co.uk/ats-check.html">
+<meta name="author" content="ClearedPath Ltd">
+<meta name="theme-color" content="#0e2d52">
+
+<meta property="og:type"        content="website">
+<meta property="og:title"       content="CV Match Score | ClearedPath">
+<meta property="og:description" content="Find out in seconds how well your CV matches any job. See every missing keyword and exactly which lines to rewrite before you apply.">
+<meta property="og:url"         content="https://clearedpath.co.uk/ats-check.html">
+<meta property="og:site_name"   content="ClearedPath">
+<meta property="og:locale"      content="en_GB">
+<meta property="og:image"       content="https://clearedpath.co.uk/assets/og-ats-check.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt"   content="ClearedPath CV Match Score">
+
+<meta name="twitter:card"        content="summary_large_image">
+<meta name="twitter:title"       content="CV Match Score | ClearedPath">
+<meta name="twitter:description" content="Upload your CV, paste a job and get your match score instantly.">
+<meta name="twitter:image"       content="https://clearedpath.co.uk/assets/og-ats-check.png">
+
+<link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ClearedPath CV Match Score",
+  "description": "CV match score tool for UK job seekers. Upload your CV, paste a job description and get your score, missing keywords and rewrite suggestions.",
+  "url": "https://clearedpath.co.uk/ats-check.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "en-GB",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+  "provider": { "@type": "Organization", "name": "ClearedPath Ltd", "url": "https://clearedpath.co.uk" },
+  "featureList": ["CV match score", "Missing keyword analysis", "Bullet point improvements", "No account required"]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css?v=2">
+
+<script src="env.js"></script>
+
+<style>
+body { background: var(--bg); }
+
+@keyframes spin  { to { transform: rotate(360deg); } }
+@keyframes popIn { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: scale(1); } }
+
+.spinner { width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,.3); border-top-color: white; border-radius: 50%; animation: spin .7s linear infinite; display: inline-block; }
+
+/* ── Results entrance ─────────────────────────────────────────────────────── */
+/* Applied by JS when results are shown — fades+rises the whole block in.     */
+#pubResults.results-visible {
+  animation: resultsEnter var(--dur-slower) var(--ease-out-expo) both;
+}
+@keyframes resultsEnter {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pubResults.results-visible { animation: none; opacity: 1; transform: none; }
+}
+
+/* ── Score ring easing ────────────────────────────────────────────────────── */
+/* Override the hardcoded transition so it uses our token */
+.ring-val {
+  transition: stroke-dashoffset var(--dur-slower) var(--ease-out-expo) !important;
+}
+
+/* ── Score number tabular figures ─────────────────────────────────────────── */
+.score-big { font-variant-numeric: tabular-nums; }
+.ss-val    { font-variant-numeric: tabular-nums; }
+
+/* ── Sub-score stagger-in ─────────────────────────────────────────────────── */
+.sub-score {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-slow) var(--ease-out-quint), transform var(--dur-slow) var(--ease-out-quint);
+}
+.sub-score.ss-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sub-score { opacity: 1; transform: none; transition: none; }
+}
+
+/* ── Keyword pill stagger-in ──────────────────────────────────────────────── */
+.kw-pill {
+  opacity: 0;
+  transform: scale(.88);
+  transition: opacity var(--dur-base) var(--ease-spring), transform var(--dur-base) var(--ease-spring);
+}
+.kw-pill.kw-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kw-pill { opacity: 1; transform: none; transition: none; }
+}
+
+/* ── Bullet item stagger-in ───────────────────────────────────────────────── */
+.bullet-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--dur-slow) var(--ease-out-quint), transform var(--dur-slow) var(--ease-out-quint);
+}
+.bullet-item.bi-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bullet-item { opacity: 1; transform: none; transition: none; }
+}
+
+/* ── Tip banner transition ────────────────────────────────────────────────── */
+.tip-banner {
+  /* display is toggled by JS; also fade in when shown */
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--dur-slow) var(--ease-out-quint), transform var(--dur-slow) var(--ease-out-quint);
+}
+.tip-banner.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tip-banner, .tip-banner.show { opacity: 1; transform: none; transition: none; }
+}
+
+/* ── Upload zone enhanced drag-over ──────────────────────────────────────── */
+.upload-zone { transition: border-color var(--dur-base) var(--ease-smooth),
+                            background   var(--dur-base) var(--ease-smooth),
+                            transform    var(--dur-base) var(--ease-spring); }
+.upload-zone.dragover {
+  transform: scale(1.025);
+  border-color: var(--blue);
+  background: rgba(74,144,217,.06);
+}
+
+/* ── Score ring glow pulse on reveal ─────────────────────────────────────── */
+.ring-val.ring-glow {
+  filter: drop-shadow(0 0 6px currentColor);
+  animation: ringGlowFade 1.8s var(--ease-smooth) forwards;
+}
+@keyframes ringGlowFade {
+  0%   { filter: drop-shadow(0 0 8px currentColor); }
+  70%  { filter: drop-shadow(0 0 6px currentColor); }
+  100% { filter: drop-shadow(0 0 2px currentColor); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring-val.ring-glow { animation: none; filter: none; }
+}
+
+/* ── Kw cards reveal ──────────────────────────────────────────────────────── */
+.kw-card {
+  transition: transform var(--dur-base) var(--ease-spring),
+              box-shadow var(--dur-base) var(--ease-smooth);
+}
+
+/* ── Result footer fade-in ────────────────────────────────────────────────── */
+.pub-result-footer {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-slow) var(--ease-out-quint), transform var(--dur-slow) var(--ease-out-quint);
+}
+.pub-result-footer.rf-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pub-result-footer, .pub-result-footer.rf-visible { opacity: 1; transform: none; transition: none; }
+}
+
+.pub-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5vw;
+  /* Note: !important needed here; shared.css targets the nav element selector
+     directly and .pub-nav class specificity (0-1-0) can lose to nav.dark-nav (0-1-1).
+     We own the intent here: force dark background. */
+  background: rgba(14,32,64,.96) !important;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,.08) !important;
+}
+.pub-logo { font-family: 'DM Serif Display', serif; font-size: 1.55rem; letter-spacing: -.01em; color: #e8f4ff; text-decoration: none; }
+.pub-logo span { color: var(--orange); }
+.pub-nav-links { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+.pub-nav-links a { font-size: .86rem; font-weight: 500; color: rgba(232,244,255,.52); text-decoration: none; transition: color .18s; }
+.pub-nav-links a:hover { color: #e8f4ff; }
+.pub-nav-right { display: flex; gap: .6rem; }
+.nav-btn { font-family: 'DM Sans', sans-serif; font-size: .84rem; font-weight: 700; padding: .48rem 1.15rem; border-radius: 8px; cursor: pointer; text-decoration: none; transition: all .18s; border: none; }
+.nav-btn.outline { background: transparent; color: rgba(232,244,255,.65); border: 1.5px solid rgba(255,255,255,.18); }
+.nav-btn.outline:hover { border-color: rgba(255,255,255,.42); color: white; }
+.nav-btn.cta { background: var(--orange); color: white; }
+.nav-btn.cta:hover { background: #e07540; transform: translateY(-1px); }
+
+.page-intro {
+  margin-top: 68px;
+  background: var(--navy);
+  padding: 2.25rem 5vw 2rem;
+  text-align: center;
+}
+.page-intro h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+  color: white;
+  line-height: 1.2;
+  margin-bottom: .6rem;
+}
+.page-intro h1 em { font-style: italic; color: var(--sky); }
+.page-intro p {
+  color: rgba(255,255,255,.58);
+  font-size: .92rem;
+  line-height: 1.75;
+  max-width: 500px;
+  margin: 0 auto 1.1rem;
+}
+.steps-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 24px;
+  padding: .4rem .85rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.step-lbl {
+  font-size: .71rem;
+  font-weight: 700;
+  color: rgba(255,255,255,.5);
+  font-family: 'Sora', sans-serif;
+  letter-spacing: .04em;
+}
+.step-sep { color: rgba(255,255,255,.22); font-size: .75rem; }
+
+.pub-main { max-width: 900px; margin: 0 auto; padding: 2rem 5vw 6rem; }
+
+.input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+
+.input-card { background: white; border-radius: 16px; border: 1.5px solid var(--border); overflow: hidden; transition: border-color .18s; }
+.input-card:focus-within { border-color: rgba(74,144,217,.45); box-shadow: 0 0 0 3px rgba(74,144,217,.07); }
+.card-header { padding: .85rem 1.15rem; border-bottom: 1px solid var(--border); background: var(--bg); display: flex; align-items: center; gap: .65rem; }
+.card-header h3 { font-family: 'Sora', sans-serif; font-size: .84rem; font-weight: 700; color: var(--dark); }
+.card-header p { font-size: .72rem; color: var(--soft); margin-top: .08rem; }
+.card-step { font-family: 'Sora', sans-serif; font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: white; background: var(--blue); border-radius: 20px; padding: .18rem .55rem; flex-shrink: 0; }
+.card-icon { font-size: 1rem; }
+
+.upload-zone { margin: 1rem 1.15rem; border: 2px dashed rgba(74,144,217,.28); border-radius: 12px; padding: 1.75rem 1rem; text-align: center; cursor: pointer; transition: all .18s; position: relative; }
+.upload-zone:hover, .upload-zone.dragover { border-color: var(--blue); background: rgba(74,144,217,.04); }
+.upload-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.upload-icon  { font-size: 1.65rem; margin-bottom: .5rem; }
+.upload-title { font-size: .86rem; font-weight: 700; color: var(--dark); margin-bottom: .15rem; }
+.upload-title span { color: var(--blue); }
+.upload-sub   { font-size: .73rem; color: var(--soft); }
+
+.pdf-preview { display: none; align-items: center; gap: .75rem; background: rgba(74,144,217,.06); border-radius: 10px; border: 1.5px solid rgba(74,144,217,.18); padding: .8rem .9rem; margin: 0 1.15rem 1rem; }
+.pdf-preview.show { display: flex; }
+.pdf-icon { font-size: 1.35rem; flex-shrink: 0; }
+.pdf-info { flex: 1; min-width: 0; }
+.pdf-name { font-size: .84rem; font-weight: 700; color: var(--dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pdf-size { font-size: .7rem; color: var(--soft); margin-top: .08rem; }
+.pdf-remove { background: none; border: none; cursor: pointer; color: var(--soft); font-size: .9rem; padding: .2rem; transition: color .18s; flex-shrink: 0; }
+.pdf-remove:hover { color: var(--red); }
+
+.jd-textarea { width: 100%; height: 188px; padding: .85rem 1.15rem; border: none; outline: none; resize: none; font-family: 'DM Sans', sans-serif; font-size: .88rem; color: var(--dark); line-height: 1.72; background: white; box-sizing: border-box; -webkit-appearance: none; appearance: none; }
+.jd-textarea::placeholder { color: var(--soft); }
+.char-bar { padding: .35rem 1.15rem; font-size: .7rem; color: var(--soft); text-align: right; border-top: 1px solid var(--border); background: var(--bg); }
+
+.check-wrap { text-align: center; margin: 1.25rem 0 2.5rem; }
+.btn-check {
+  font-family: 'Sora', sans-serif; font-size: .97rem; font-weight: 700;
+  padding: .9rem 2.5rem; border-radius: 10px; cursor: pointer; border: none;
+  display: inline-flex; align-items: center; gap: .6rem;
+  background: var(--orange); color: white;
+  transition: background .18s, transform .18s, box-shadow .18s;
+  touch-action: manipulation;
+}
+.btn-check:hover { background: #e07540; transform: translateY(-2px); box-shadow: 0 8px 22px rgba(244,135,75,.3); }
+.btn-check:disabled { opacity: .62; cursor: not-allowed; transform: none; box-shadow: none; }
+.check-note { margin-top: .75rem; font-size: .74rem; color: var(--soft); }
+
+.error-box { background: rgba(224,90,90,.06); border: 1.5px solid rgba(224,90,90,.22); border-radius: 10px; padding: .9rem 1.15rem; color: #a03030; font-size: .85rem; margin-bottom: 1.15rem; display: none; }
+
+.score-banner { border-radius: 18px; padding: 1.85rem 2.25rem; margin-bottom: 1.25rem; display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; position: relative; overflow: hidden; }
+.score-banner::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.04) 1.5px, transparent 1.5px); background-size: 22px 22px; }
+.score-banner.high { background: linear-gradient(135deg, #0a3a0a, #1a5c1a); }
+.score-banner.mid  { background: linear-gradient(135deg, var(--dark), #1a3f72); }
+.score-banner.low  { background: linear-gradient(135deg, #5c2a0a, #8a3a12); }
+.score-circle { position: relative; z-index: 1; width: 118px; height: 118px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.score-circle svg { position: absolute; top: 0; left: 0; transform: rotate(-90deg); }
+.ring-bg  { fill: none; stroke: rgba(255,255,255,.1); stroke-width: 9; }
+.ring-val { fill: none; stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1); }
+.score-big { font-family: 'DM Serif Display', serif; font-size: 2.6rem; color: white; line-height: 1; position: relative; z-index: 1; }
+.score-sub-lbl { font-size: .6rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.48); position: relative; z-index: 1; margin-top: .12rem; }
+.score-right { position: relative; z-index: 1; }
+.score-right h2 { font-family: 'DM Serif Display', serif; font-size: 1.35rem; color: white; margin-bottom: .35rem; }
+.score-summary { color: rgba(255,255,255,.62); font-size: .88rem; line-height: 1.7; margin-bottom: .42rem; }
+.score-context  { font-size: .76rem; color: rgba(255,255,255,.4); margin-bottom: 1.1rem; line-height: 1.6; }
+.sub-scores { display: flex; gap: .55rem; flex-wrap: wrap; }
+.sub-score  { background: rgba(255,255,255,.1); border-radius: 8px; padding: .45rem .85rem; }
+.ss-lbl { font-size: .6rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.42); margin-bottom: .18rem; font-family: 'Sora', sans-serif; }
+.ss-val { font-family: 'Sora', sans-serif; font-size: .94rem; font-weight: 800; color: white; }
+
+.tip-banner { background: rgba(74,144,217,.06); border: 1.5px solid rgba(74,144,217,.18); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; display: none; align-items: flex-start; gap: .75rem; }
+.tip-banner.show { display: flex; }
+.tip-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: .05rem; }
+.tip-content strong { display: block; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--dark); margin-bottom: .25rem; font-family: 'Sora', sans-serif; }
+.tip-content p { font-size: .86rem; color: var(--mid); line-height: 1.68; margin: 0; }
+
+.kw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-bottom: 1.25rem; }
+.kw-card { background: white; border-radius: 12px; border: 1.5px solid var(--border); overflow: hidden; }
+.kw-card-head { padding: .75rem 1.15rem; border-bottom: 1px solid var(--border); background: var(--bg); display: flex; align-items: center; gap: .5rem; }
+.kw-card-head h3 { font-family: 'Sora', sans-serif; font-size: .8rem; font-weight: 700; color: var(--dark); }
+.kw-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.kw-dot.found   { background: var(--green); }
+.kw-dot.missing { background: var(--red); }
+.kw-pills { display: flex; flex-wrap: wrap; gap: .38rem; padding: .85rem 1.15rem; }
+.kw-pill { font-size: .74rem; font-weight: 600; padding: .24rem .68rem; border-radius: 20px; }
+.kw-pill.found   { background: rgba(93,187,99,.1); color: #2a6e2e; }
+.kw-pill.missing { background: rgba(224,90,90,.08); color: #a03030; }
+
+.pub-bullets-card { background: white; border-radius: 16px; border: 1.5px solid var(--border); overflow: hidden; margin-bottom: 1.25rem; }
+.pub-bullets-head { padding: 1rem 1.4rem; border-bottom: 1px solid var(--border); background: var(--bg); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.pub-bullets-head h3 { font-family: 'Sora', sans-serif; font-size: .86rem; font-weight: 700; color: var(--dark); }
+.pub-bullets-count { font-size: .7rem; font-weight: 700; padding: .25rem .7rem; border-radius: 20px; background: rgba(74,144,217,.1); color: var(--blue); }
+.pub-nudge { background: var(--bg); border-bottom: 1px solid var(--border); padding: .9rem 1.4rem; display: none; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.pub-nudge.show { display: flex; }
+.pub-nudge p { font-size: .83rem; color: var(--mid); margin: 0; }
+.pub-nudge p strong { color: var(--dark); }
+.pub-nudge-btn { font-family: 'DM Sans', sans-serif; font-size: .81rem; font-weight: 700; padding: .48rem 1rem; border-radius: 8px; background: var(--dark); color: white; border: none; cursor: pointer; white-space: nowrap; transition: all .18s; touch-action: manipulation; }
+.pub-nudge-btn:hover { background: #0e2d52; transform: translateY(-1px); }
+
+.bullet-item { border-bottom: 1px solid var(--border); padding: 1.25rem 1.4rem; }
+.bullet-item:last-child { border-bottom: none; }
+.bullet-role { font-size: .68rem; font-weight: 700; color: var(--soft); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .55rem; font-family: 'Sora', sans-serif; }
+.bullet-original { font-size: .86rem; color: var(--mid); line-height: 1.7; padding: .7rem .9rem; background: rgba(224,90,90,.04); border-radius: 8px; border-left: 3px solid rgba(224,90,90,.3); margin-bottom: .9rem; }
+.suggest-label { font-size: .68rem; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: .07em; margin-bottom: .4rem; display: flex; align-items: center; gap: .35rem; font-family: 'Sora', sans-serif; }
+.suggest-label::before { content: '✶'; }
+.bullet-edit { width: 100%; padding: .7rem .9rem; border-radius: 8px; border: 1.5px solid rgba(93,187,99,.28); background: rgba(93,187,99,.03); font-family: 'DM Sans', sans-serif; font-size: .86rem; color: var(--dark); line-height: 1.7; outline: none; resize: vertical; transition: border-color .18s; box-sizing: border-box; }
+.bullet-edit:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(93,187,99,.1); background: white; }
+.btn-accept  { font-family: 'DM Sans', sans-serif; font-size: .78rem; font-weight: 700; padding: .42rem 1rem; border-radius: 7px; cursor: pointer; border: none; background: var(--green); color: white; transition: all .15s; touch-action: manipulation; }
+.btn-accept:hover { background: #4aaa52; transform: translateY(-1px); }
+.btn-accept.done { background: rgba(93,187,99,.13); color: #2a6e2e; cursor: default; transform: none; }
+.btn-dismiss { font-family: 'DM Sans', sans-serif; font-size: .78rem; font-weight: 600; padding: .42rem 1rem; border-radius: 7px; cursor: pointer; border: 1.5px solid var(--border); background: white; color: var(--soft); transition: all .18s; touch-action: manipulation; }
+.btn-dismiss:hover { border-color: var(--red); color: var(--red); }
+.bullet-btns { display: flex; gap: .45rem; margin-top: .65rem; }
+
+.pub-result-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; }
+.btn-reset-pub { font-family: 'DM Sans', sans-serif; font-size: .86rem; font-weight: 600; padding: .6rem 1.4rem; border-radius: 9px; cursor: pointer; background: white; color: var(--mid); border: 1.5px solid var(--border); display: inline-flex; align-items: center; gap: .45rem; transition: all .18s; touch-action: manipulation; }
+.btn-reset-pub:hover { border-color: var(--blue); color: var(--dark); }
+.btn-signup-cta { font-family: 'Sora', sans-serif; font-size: .86rem; font-weight: 700; padding: .6rem 1.4rem; border-radius: 9px; cursor: pointer; background: var(--dark); color: white; border: none; display: inline-flex; align-items: center; gap: .45rem; transition: all .18s; text-decoration: none; touch-action: manipulation; }
+.btn-signup-cta:hover { background: #0e2d52; transform: translateY(-1px); }
+
+.gate-overlay { display: none; position: fixed; inset: 0; z-index: 300; background: rgba(14,32,64,.85); backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 1.5rem; }
+.gate-overlay.open { display: flex; }
+.gate-card { background: white; border-radius: 22px; padding: 2.25rem; max-width: 440px; width: 100%; text-align: center; box-shadow: 0 28px 70px rgba(0,0,0,.3); animation: popIn .3s cubic-bezier(.34,1.56,.64,1); }
+.gate-card h2 { font-family: 'DM Serif Display', serif; font-size: 1.45rem; color: var(--dark); margin-bottom: .55rem; }
+.gate-card > p { font-size: .88rem; color: var(--mid); line-height: 1.72; margin-bottom: 1.35rem; }
+.gate-perks { list-style: none; text-align: left; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: .48rem; padding: 0; }
+.gate-perks li { font-size: .84rem; color: var(--mid); display: flex; align-items: flex-start; gap: .6rem; line-height: 1.55; }
+.gate-perks li::before { content: '✓'; color: var(--blue); font-weight: 800; flex-shrink: 0; margin-top: .05rem; }
+.gate-btns { display: flex; flex-direction: column; gap: .6rem; }
+.gate-cta { display: block; width: 100%; font-family: 'Sora', sans-serif; font-size: .93rem; font-weight: 700; padding: .88rem; border-radius: 10px; cursor: pointer; border: none; background: var(--dark); color: white; text-decoration: none; text-align: center; transition: all .18s; touch-action: manipulation; }
+.gate-cta:hover { background: #0e2d52; transform: translateY(-1px); }
+.gate-login { display: block; width: 100%; font-family: 'DM Sans', sans-serif; font-size: .88rem; font-weight: 600; padding: .76rem; border-radius: 10px; cursor: pointer; border: 1.5px solid var(--border); background: white; color: var(--dark); text-decoration: none; text-align: center; transition: border-color .18s; }
+.gate-login:hover { border-color: var(--blue); }
+.gate-dismiss { margin-top: .85rem; font-size: .74rem; color: var(--soft); cursor: pointer; background: none; border: none; width: 100%; font-family: 'DM Sans', sans-serif; }
+.gate-dismiss:hover { color: var(--dark); }
+
+.pub-footer { background: #0e2040; padding: 1.85rem 5vw; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.pub-footer-logo { font-family: 'DM Serif Display', serif; font-size: 1.35rem; color: #e8f4ff; text-decoration: none; }
+.pub-footer-logo span { color: var(--orange); }
+.pub-footer-links { display: flex; gap: 1.35rem; flex-wrap: wrap; }
+.pub-footer-links a { color: rgba(232,244,255,.38); font-size: .78rem; text-decoration: none; transition: color .18s; }
+.pub-footer-links a:hover { color: #e8f4ff; }
+.pub-footer small { color: rgba(232,244,255,.2); font-size: .74rem; }
+
+/* shared.css applies section { padding: 5.5rem 5vw } to ALL sections.
+   Both tool sections need zero padding; layout handles spacing. */
+#pubInputSection,
+#pubResults { padding: 0; }
+
+@media (max-width: 700px) {
+  .input-grid     { grid-template-columns: 1fr; }
+  .score-banner   { grid-template-columns: 1fr; text-align: center; padding: 1.5rem; }
+  .sub-scores     { justify-content: center; }
+  .kw-grid        { grid-template-columns: 1fr; }
+  .pub-nav-links  { display: none; }
+  .pub-footer     { flex-direction: column; text-align: center; }
+  .pub-footer-links { justify-content: center; }
+  .pub-result-footer { flex-direction: column; align-items: stretch; text-align: center; }
+  .page-intro     { padding: 1.75rem 5vw 1.5rem; }
+  .pub-main       { padding: 1.5rem 4vw 5rem; }
+}
+@media (max-width: 400px) {
+  .pub-main       { padding: 1.25rem 3vw 4rem; }
+  .page-intro h1  { font-size: 1.6rem; }
+  .upload-zone    { padding: 1.25rem 1rem; }
+  .btn-check      { width: 100%; justify-content: center; padding: .85rem 1.5rem; }
+  .gate-card      { padding: 1.75rem 1.25rem; }
+  .bullet-btns    { flex-direction: column; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Gate modal -->
+<div class="gate-overlay" id="gateOverlay">
+  <div class="gate-card">
+    <h2>Save this result</h2>
+    <p>Create a free account to save your results, edit every suggested line and download your updated CV. No card required.</p>
+    <ul class="gate-perks">
+      <li>Suggestions for every flagged line</li>
+      <li>Rewrite and download your CV</li>
+      <li>Word and PDF export</li>
+      <li>Unlimited checks</li>
+    </ul>
+    <div class="gate-btns">
+      <button class="gate-cta" onclick="goToSignup()">Create free account</button>
+      <a class="gate-login" href="login.html">Already have an account? Log in</a>
+    </div>
+    <button class="gate-dismiss" onclick="closeGate()">Continue without saving</button>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="dark-nav">
+  <a class="logo" href="/">Cleared<span style="color:var(--orange)">Path</span></a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-cta" id="navCta">
+    <a class="btn btn-md btn-outline" href="login.html"><span>Log in</span></a>
+    <a class="btn btn-md btn-orange" href="login.html#signup"><span>Sign up free</span></a>
+  </div>
+</nav>
+
+<!-- Page intro -->
+<div class="page-intro">
+  <h1 data-enter style="--enter-delay:0ms">See how well your CV<br>matches any <em>specific job</em></h1>
+  <p data-enter style="--enter-delay:120ms">Upload your CV, paste a job description and get your match score with every missing keyword identified.</p>
+  <div class="steps-bar" aria-label="Steps" data-enter style="--enter-delay:230ms">
+    <span class="step-lbl">1. Upload CV</span>
+    <span class="step-sep">&rarr;</span>
+    <span class="step-lbl">2. Paste job</span>
+    <span class="step-sep">&rarr;</span>
+    <span class="step-lbl">3. View score</span>
+  </div>
+</div>
+
+<main class="pub-main">
+
+  <div class="error-box" id="pubErrorBox" role="alert"></div>
+
+  <section id="pubInputSection" aria-label="CV upload and job description">
+
+    <div class="input-grid" data-reveal-group>
+
+      <!-- CV upload -->
+      <div class="input-card card" data-reveal="up">
+        <div class="card-header">
+          <span class="card-step">Step 1</span>
+          <div><h3>Upload your CV</h3><p>PDF &middot; Max 5MB</p></div>
+        </div>
+        <div class="upload-zone" id="uploadZone"
+          ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)"
+          role="button" aria-label="Upload CV: drag and drop or browse">
+          <input type="file" id="pdfInput" accept=".pdf" onchange="handleFile(event)" aria-label="Choose PDF file">
+          <div class="upload-icon" aria-hidden="true">&#128206;</div>
+          <div class="upload-title">Drop here or <span>browse</span></div>
+          <div class="upload-sub">PDF only &middot; Max 5MB</div>
+        </div>
+        <div class="pdf-preview" id="pdfPreview" role="status">
+          <span class="pdf-icon" aria-hidden="true">&#128196;</span>
+          <div class="pdf-info">
+            <div class="pdf-name" id="pdfName"></div>
+            <div class="pdf-size" id="pdfSize"></div>
+          </div>
+          <button class="pdf-remove" onclick="removePdf()" aria-label="Remove CV">&times;</button>
+        </div>
+      </div>
+
+      <!-- Job description -->
+      <div class="input-card card" data-reveal="up">
+        <div class="card-header">
+          <span class="card-step">Step 2</span>
+          <div><h3>Paste the job description</h3><p>More detail = more accurate score</p></div>
+        </div>
+        <textarea class="jd-textarea" id="pubJdText"
+          placeholder="Paste the full job description here...&#10;&#10;The more detail, the more accurate your score."
+          aria-label="Job description"></textarea>
+        <div class="char-bar" id="pubCharBar" aria-live="polite">0 characters</div>
+      </div>
+
+    </div><!-- /input-grid -->
+
+    <div class="check-wrap" data-reveal="up">
+      <button class="btn-check" id="checkBtn" onclick="runCheck()">
+        <span id="checkBtnText">Check my match</span>
+        <span id="checkArrow">&rarr;</span>
+      </button>
+      <p class="check-note">No account needed &middot; Results in about 10 seconds</p>
+    </div>
+
+  </section>
+
+  <!-- Results -->
+  <section id="pubResults" style="display:none" aria-label="Match score results" aria-live="polite">
+
+    <div class="score-banner mid" id="pubScoreBanner">
+      <div class="score-circle">
+        <svg width="118" height="118" viewBox="0 0 118 118" aria-hidden="true">
+          <circle class="ring-bg"  cx="59" cy="59" r="49"/>
+          <circle class="ring-val" cx="59" cy="59" r="49" id="pubRingVal" stroke-dasharray="307.9" stroke-dashoffset="307.9"/>
+        </svg>
+        <span class="score-big" id="pubScoreNum">0</span>
+        <span class="score-sub-lbl">Match</span>
+      </div>
+      <div class="score-right">
+        <h2 id="pubScoreTitle"></h2>
+        <p class="score-summary" id="pubScoreSummary"></p>
+        <p class="score-context"  id="pubScoreContext"></p>
+        <div class="sub-scores">
+          <div class="sub-score"><div class="ss-lbl">Keywords</div><div class="ss-val" id="pubKwScore">...</div></div>
+          <div class="sub-score"><div class="ss-lbl">Experience</div><div class="ss-val" id="pubExpScore">...</div></div>
+          <div class="sub-score"><div class="ss-lbl">Skills</div><div class="ss-val" id="pubSkillScore">...</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-banner" id="pubTipBanner">
+      <div class="tip-icon" aria-hidden="true">&#128161;</div>
+      <div class="tip-content">
+        <strong>Top priority</strong>
+        <p id="pubTopTip"></p>
+      </div>
+    </div>
+
+    <div class="kw-grid">
+      <div class="kw-card">
+        <div class="kw-card-head">
+          <span class="kw-dot found" aria-hidden="true"></span>
+          <h3>Matched</h3>
+        </div>
+        <div class="kw-pills" id="pubMatchedKw"></div>
+      </div>
+      <div class="kw-card">
+        <div class="kw-card-head">
+          <span class="kw-dot missing" aria-hidden="true"></span>
+          <h3>Missing</h3>
+        </div>
+        <div class="kw-pills" id="pubMissingKw"></div>
+      </div>
+    </div>
+
+    <div class="pub-bullets-card" id="pubBulletsCard" style="display:none">
+      <div class="pub-bullets-head">
+        <h3>Lines to improve</h3>
+        <span class="pub-bullets-count" id="pubBulletsCount"></span>
+      </div>
+      <div class="pub-nudge" id="pubNudge">
+        <p>Sign up free to edit every suggestion and download your updated CV.</p>
+        <button class="pub-nudge-btn" onclick="showGate()">Save and continue &rarr;</button>
+      </div>
+      <div id="pubBulletsList"></div>
+    </div>
+
+    <div class="pub-result-footer">
+      <button class="btn-reset-pub" onclick="resetCheck()">&larr; Check a different job</button>
+      <a class="btn-signup-cta" href="login.html#signup">Create a free account to save and download &rarr;</a>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="pub-footer">
+  <a class="pub-footer-logo" href="/">Cleared<span>Path</span></a>
+  <nav class="pub-footer-links" aria-label="Footer navigation">
+    <a href="/">Home</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="blog.html">Blog</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <small>&copy; 2026 ClearedPath Ltd. Registered in England &amp; Wales.</small>
+</footer>
+
+<script>
+'use strict'
+
+// EDGE_BASE is set by env.js; fallback constructs it from ENV if needed
+const EDGE_BASE = window.EDGE_BASE || (window.ENV?.SUPABASE_URL || '') + '/functions/v1'
+
+let pdfBase64   = null
+let pdfFileName = null
+
+// ── File upload ────────────────────────────────────────────────────────────
+function onDragOver(e) { e.preventDefault(); getEl('uploadZone').classList.add('dragover') }
+function onDragLeave()  { getEl('uploadZone').classList.remove('dragover') }
+function onDrop(e) {
+  e.preventDefault()
+  getEl('uploadZone').classList.remove('dragover')
+  if (e.dataTransfer.files[0]) processFile(e.dataTransfer.files[0])
+}
+function handleFile(e) { if (e.target.files[0]) processFile(e.target.files[0]) }
+
+function processFile(file) {
+  if (file.type !== 'application/pdf') { showError('Please upload a PDF file.'); return }
+  if (file.size > 5 * 1024 * 1024)    { showError('File too large. Maximum 5MB.'); return }
+  const reader = new FileReader()
+  reader.onload = e => {
+    pdfBase64   = e.target.result.split(',')[1]
+    pdfFileName = file.name
+    getEl('pdfName').textContent = file.name
+    getEl('pdfSize').textContent = (file.size / 1024).toFixed(0) + ' KB'
+    getEl('pdfPreview').classList.add('show')
+    getEl('uploadZone').style.display = 'none'
+    getEl('pubErrorBox').style.display = 'none'
+  }
+  reader.readAsDataURL(file)
+}
+
+function removePdf() {
+  pdfBase64 = null; pdfFileName = null
+  getEl('pdfPreview').classList.remove('show')
+  getEl('uploadZone').style.display = 'block'
+  getEl('pdfInput').value = ''
+}
+
+getEl('pubJdText').addEventListener('input', function() {
+  getEl('pubCharBar').textContent = `${this.value.length.toLocaleString()} characters`
+})
+
+// ── Check ──────────────────────────────────────────────────────────────────
+async function runCheck() {
+  const jd = getEl('pubJdText').value.trim()
+  getEl('pubErrorBox').style.display = 'none'
+
+  if (!pdfBase64)             { showError('Please upload your CV as a PDF first.'); return }
+  if (!jd || jd.length < 50) { showError('Please paste a job description (at least 50 characters).'); return }
+
+  const btn = getEl('checkBtn')
+  btn.disabled = true
+  getEl('checkBtnText').textContent = 'Analysing…'
+  getEl('checkArrow').innerHTML = '<span class="spinner"></span>'
+
+  try {
+    const res = await fetch(`${EDGE_BASE}/ai/ats/score`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ cv_pdf: pdfBase64, cv_filename: pdfFileName, job_description: jd })
+    })
+    if (res.status === 429) {
+      const data = await res.json()
+      showError(data.error || 'Too many checks this hour. Please try again later or create a free account.')
+      return
+    }
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}))
+      showError(data.error || 'Analysis failed. Please try again.')
+      return
+    }
+    const data = await res.json()
+    renderResults(data)
+  } catch (err) {
+    console.error('[ats-check]', err)
+    showError('Could not connect. Please check your internet and try again.')
+  } finally {
+    btn.disabled = false
+    getEl('checkBtnText').textContent = 'Check my match'
+    getEl('checkArrow').innerHTML = '&rarr;'
+  }
+}
+
+// ── Render results ─────────────────────────────────────────────────────────
+function renderResults(data) {
+  const score   = data.overall_score || 0
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  getEl('pubInputSection').style.display = 'none'
+
+  const resultsEl = getEl('pubResults')
+  resultsEl.style.display = 'block'
+  // Trigger entrance animation (reflow first to re-fire if re-run)
+  resultsEl.classList.remove('results-visible')
+  void resultsEl.offsetWidth
+  resultsEl.classList.add('results-visible')
+
+  const banner = getEl('pubScoreBanner')
+  banner.className = `score-banner ${score >= 80 ? 'high' : score >= 60 ? 'mid' : 'low'}`
+
+  // Score ring — set colour, then animate fill after one frame
+  const ring = getEl('pubRingVal')
+  ring.style.stroke = scoreColour(score)
+  // Reset to 0 first (instant), then animate to target
+  ring.style.transition = 'none'
+  ring.style.strokeDashoffset = '307.9'
+  ring.classList.remove('ring-glow')
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      ring.style.transition = '' // restore CSS token transition
+      ring.style.strokeDashoffset = String(307.9 - (score / 100) * 307.9)
+      if (!reduced) {
+        // Add glow class in sync with the ring fill completing
+        setTimeout(() => ring.classList.add('ring-glow'), 100)
+      }
+    })
+  })
+
+  // Count-up with reduced-motion guard
+  animateNum('pubScoreNum', 0, score, reduced ? 0 : 1300, '%')
+
+  getEl('pubScoreTitle').textContent   = scoreTitle(score)
+  getEl('pubScoreSummary').textContent = data.summary || ''
+  getEl('pubScoreContext').textContent = scoreContext(score)
+
+  // Sub-scores: set values, then stagger them in
+  getEl('pubKwScore').textContent    = (data.keyword_score    || 0) + '%'
+  getEl('pubExpScore').textContent   = (data.experience_score || 0) + '%'
+  getEl('pubSkillScore').textContent = (data.skills_score     || 0) + '%'
+  const subScoreEls = document.querySelectorAll('.sub-score')
+  subScoreEls.forEach((el, i) => {
+    el.classList.remove('ss-visible')
+    if (reduced) { el.classList.add('ss-visible'); return }
+    setTimeout(() => el.classList.add('ss-visible'), 500 + i * 90)
+  })
+
+  const tipBanner = getEl('pubTipBanner')
+  if (data.top_tip && tipBanner) {
+    getEl('pubTopTip').textContent = data.top_tip
+    // Brief delay so the tip slides in after the banner settles
+    setTimeout(() => tipBanner.classList.add('show'), reduced ? 0 : 320)
+  }
+
+  renderKwPills('pubMatchedKw', data.matched_keywords || [], 'found')
+  renderKwPills('pubMissingKw', data.missing_keywords || [], 'missing')
+
+  const bullets     = data.bullet_suggestions || []
+  const bulletsCard = getEl('pubBulletsCard')
+  if (bullets.length && bulletsCard) {
+    bulletsCard.style.display = 'block'
+    getEl('pubBulletsCount').textContent = `${bullets.length} line${bullets.length !== 1 ? 's' : ''} to improve`
+    getEl('pubNudge').classList.add('show')
+    renderBullets(bullets)
+  }
+
+  // Result footer entrance
+  const footer = document.querySelector('.pub-result-footer')
+  if (footer) {
+    footer.classList.remove('rf-visible')
+    if (reduced) { footer.classList.add('rf-visible') }
+    else { setTimeout(() => footer.classList.add('rf-visible'), 600) }
+  }
+
+  // Bridge JD to ATS.html for signed-in users navigating via the gate
+  try { sessionStorage.setItem('cp_ats_jd', getEl('pubJdText').value.trim().slice(0, 3000)) } catch {}
+
+  getEl('pubResults').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+}
+
+function renderBullets(bullets) {
+  const list = getEl('pubBulletsList')
+  const norm = bullets.map(b => {
+    if (typeof b === 'string') return { role: 'Your experience', original: b, suggestion: b }
+    return {
+      role:       b.role       || 'Your experience',
+      original:   b.original   || b.text   || b.bullet || '',
+      suggestion: b.suggestion || b.improved || b.rewrite || ''
+    }
+  }).filter(b => b.original)
+
+  if (!norm.length) { getEl('pubBulletsCard').style.display = 'none'; return }
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  list.innerHTML = ''
+  norm.forEach((b, i) => {
+    const item = document.createElement('div')
+    item.className = 'bullet-item'
+    item.id = `pbi-${i}`
+    if (i === 0) {
+      item.innerHTML = `
+        <div class="bullet-role">${xss(b.role)}</div>
+        <div class="bullet-original">${xss(b.original)}</div>
+        <div class="suggest-label">Suggested rewrite</div>
+        <textarea class="bullet-edit" rows="3">${xss(b.suggestion || b.original)}</textarea>
+        <div class="bullet-btns">
+          <button class="btn-accept" id="ba-${i}" onclick="acceptBullet(${i})">✓ Accept</button>
+          <button class="btn-dismiss" onclick="dismissBullet(${i})">Dismiss</button>
+        </div>`
+    } else {
+      item.innerHTML = `
+        <div class="bullet-role">${xss(b.role)}</div>
+        <div class="bullet-original">${xss(b.original)}</div>
+        <div class="suggest-label">Suggested rewrite</div>
+        <div style="position:relative">
+          <textarea class="bullet-edit" rows="3" style="filter:blur(4px);user-select:none;pointer-events:none">${xss(b.suggestion || b.original)}</textarea>
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(239,247,255,.85);border-radius:8px;cursor:pointer" onclick="showGate()">
+            <button style="font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:700;padding:.5rem 1.1rem;border-radius:7px;background:var(--dark);color:white;border:none;cursor:pointer;touch-action:manipulation">Sign up free to unlock &rarr;</button>
+          </div>
+        </div>`
+    }
+    list.appendChild(item)
+    // Stagger each bullet item in
+    if (reduced) {
+      item.classList.add('bi-visible')
+    } else {
+      setTimeout(() => item.classList.add('bi-visible'), 480 + i * 110)
+    }
+  })
+}
+
+function acceptBullet(i) {
+  const btn = getEl(`ba-${i}`)
+  if (btn) { btn.textContent = 'Accepted ✓'; btn.classList.add('done'); btn.disabled = true }
+}
+function dismissBullet(i) {
+  const item = getEl(`pbi-${i}`)
+  if (item) { item.style.opacity = '.35'; item.style.pointerEvents = 'none' }
+}
+
+function resetCheck() {
+  getEl('pubInputSection').style.display = 'block'
+  getEl('pubResults').style.display      = 'none'
+  if (getEl('pubBulletsCard')) getEl('pubBulletsCard').style.display = 'none'
+  getEl('pubNudge')?.classList.remove('show')
+  getEl('pubTipBanner')?.classList.remove('show')
+  removePdf()
+  getEl('pubJdText').value = ''
+  getEl('pubCharBar').textContent = '0 characters'
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+// ── Gate ───────────────────────────────────────────────────────────────────
+function showGate()  { getEl('gateOverlay').classList.add('open') }
+function closeGate() { getEl('gateOverlay').classList.remove('open') }
+function goToSignup() {
+  // Save PDF base64 to sessionStorage for the signup carry-over flow
+  // Limit to ~2.2MB of base64 to stay well within sessionStorage quotas
+  if (pdfBase64 && pdfBase64.length < 3 * 1024 * 1024) {
+    try {
+      sessionStorage.setItem('cp_ats_pdf',      pdfBase64)
+      sessionStorage.setItem('cp_ats_pdf_name', pdfFileName || 'cv.pdf')
+    } catch {}
+  }
+  window.location.href = 'login.html#signup'
+}
+
+// ── Error ──────────────────────────────────────────────────────────────────
+function showError(msg) {
+  const b = getEl('pubErrorBox')
+  b.textContent   = msg
+  b.style.display = 'block'
+  b.scrollIntoView({ behavior: 'smooth', block: 'center' })
+}
+
+// ── Utilities ──────────────────────────────────────────────────────────────
+function scoreColour(s) { return s >= 80 ? '#5DBB63' : s >= 60 ? '#4A90D9' : s >= 40 ? '#F9D056' : '#E05A5A' }
+function scoreTitle(s)  { return s >= 80 ? 'Strong match.' : s >= 60 ? 'Good match. A few gaps.' : s >= 40 ? 'Partial match. Needs work.' : 'Low match. Significant gaps.' }
+function scoreContext(s) {
+  return s >= 80 ? 'Recruiters shortlisting from this role would likely keep your CV.' :
+         s >= 60 ? 'Your CV has a solid base but is missing phrases recruiters look for.' :
+         s >= 40 ? 'Targeted changes before applying would meaningfully improve your chances.' :
+                   'Your CV needs significant alignment before this role is worth applying for.'
+}
+function animateNum(id, from, to, dur, suffix = '') {
+  const el = getEl(id)
+  if (!el) return
+  if (dur <= 0) { el.textContent = Math.round(to) + suffix; return }
+  const t0 = performance.now()
+  const tick = now => {
+    const p    = Math.min((now - t0) / dur, 1)
+    const ease = 1 - Math.pow(1 - p, 3)
+    el.textContent = Math.round(from + (to - from) * ease) + suffix
+    if (p < 1) requestAnimationFrame(tick)
+  }
+  requestAnimationFrame(tick)
+}
+function renderKwPills(containerId, keywords, type) {
+  const el = getEl(containerId)
+  if (!el) return
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!keywords.length) {
+    el.innerHTML = type === 'found'
+      ? '<span style="font-size:.8rem;color:var(--soft)">None found</span>'
+      : '<span style="font-size:.8rem;color:var(--green);font-weight:700">Great coverage!</span>'
+    return
+  }
+  el.innerHTML = keywords.map(k => `<span class="kw-pill ${type}">${xss(k)}</span>`).join('')
+  // Stagger pills in — cap stagger at 18 items to avoid very long delays
+  const pills = el.querySelectorAll('.kw-pill')
+  const base  = containerId === 'pubMatchedKw' ? 280 : 360 // missing pills start later
+  pills.forEach((pill, i) => {
+    if (reduced) { pill.classList.add('kw-visible'); return }
+    const delay = base + Math.min(i, 18) * 38
+    setTimeout(() => pill.classList.add('kw-visible'), delay)
+  })
+}
+function xss(s) {
+  if (!s) return ''
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+}
+function getEl(id) { return document.getElementById(id) }
+</script>
+
+<script src="assets/nav.js"></script>
+<script>ClearNav.init({ active: 'home', dark: true,
+  cta: { label: 'Sign up free', href: 'login.html#signup' } })</script>
+</body>
+</html>

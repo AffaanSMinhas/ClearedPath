@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - ClearedPath</title>
+<meta name="description" content="Get in touch with the ClearedPath team. Questions about your account, feedback, or anything else. We read every message.">
+<meta name="author" content="ClearedPath Ltd">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0e2d52">
+<link rel="canonical" href="https://clearedpath.co.uk/contact.html">
+<meta property="og:type"        content="website">
+<meta property="og:title"       content="Contact - ClearedPath">
+<meta property="og:description" content="Questions, feedback, or anything else. Get in touch with the team.">
+<meta property="og:url"         content="https://clearedpath.co.uk/contact.html">
+<meta property="og:site_name"   content="ClearedPath">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css?v=2">
+<style>
+/* ── PAGE HERO ── */
+.contact-hero {
+  background: linear-gradient(155deg, var(--dark) 0%, #0f3360 55%, #0e2d52 100%);
+  padding: 5rem 0 4rem;
+  margin-top: 68px;
+  position: relative;
+  overflow: hidden;
+}
+.contact-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(126,200,227,.07) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+/* Decorative right-side glow — hero-grade scroll moment */
+.contact-hero::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(74,144,217,.18) 0%, transparent 65%);
+  pointer-events: none;
+  border-radius: 50%;
+}
+.contact-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(74,144,217,.15);
+  border: 1px solid rgba(74,144,217,.25);
+  border-radius: 20px;
+  padding: 5px 14px;
+  margin-bottom: 1.25rem;
+}
+.hero-eyebrow span {
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--sky);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-family: 'Sora', sans-serif;
+}
+.contact-hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  color: white;
+  line-height: 1.15;
+  margin-bottom: .85rem;
+}
+.contact-hero h1 em { color: var(--sky); font-style: italic; }
+.contact-hero p {
+  font-size: 1rem;
+  color: rgba(255,255,255,.72);
+  line-height: 1.75;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ── MAIN SECTION ── */
+.contact-section { background: var(--bg); padding: 4rem 0 6rem; }
+.contact-wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* ── FORM CARD ── */
+.form-card {
+  background: white;
+  border-radius: 22px;
+  border: 1.5px solid rgba(74,144,217,.12);
+  box-shadow: 0 6px 32px rgba(27,79,138,.07);
+  padding: 2.5rem;
+  /* smooth transition for sent state */
+  transition: box-shadow var(--dur-base) var(--ease-smooth);
+}
+.form-card:focus-within {
+  box-shadow: 0 8px 40px rgba(74,144,217,.13);
+}
+.form-card h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.55rem;
+  color: var(--dark);
+  margin-bottom: .4rem;
+}
+.form-card > p {
+  font-size: .92rem;
+  color: var(--mid);
+  line-height: 1.65;
+  margin-bottom: 2rem;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.field { margin-bottom: 1.25rem; }
+.field label {
+  display: block;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--mid);
+  margin-bottom: .42rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-family: 'Sora', sans-serif;
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: .85rem 1rem;
+  border-radius: 10px;
+  border: 1.5px solid rgba(74,144,217,.2);
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  font-size: .95rem;
+  color: var(--dark);
+  outline: none;
+  transition: border-color var(--dur-base) var(--ease-smooth),
+              box-shadow var(--dur-base) var(--ease-smooth),
+              background var(--dur-base) var(--ease-smooth),
+              transform var(--dur-fast) var(--ease-smooth);
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(74,144,217,.1);
+  background: white;
+}
+.field input::placeholder, .field textarea::placeholder { color: var(--soft); }
+.field textarea { min-height: 140px; resize: vertical; line-height: 1.7; }
+.field select { cursor: pointer; color: var(--dark); }
+/* Error state — shared .field-error shake + red border */
+.field input.err,
+.field select.err,
+.field textarea.err {
+  border-color: var(--red) !important;
+}
+
+.char-hint { font-size: .76rem; color: var(--soft); text-align: right; margin-top: .35rem; }
+/* Animate char-hint colour as limit approaches */
+.char-hint.warn { color: var(--orange); }
+
+/* ── SUBMIT BUTTON ── */
+/* Inherits shared .btn + .btn-orange styles; extra full-width layout only */
+.submit-btn {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(90deg, #e07000 0%, var(--orange) 40%, #f9a86a 70%, var(--orange) 100%);
+  background-size: 200% auto;
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: 'Sora', sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  box-shadow: 0 6px 24px rgba(244,135,75,.35);
+  transition: transform var(--dur-base) var(--ease-spring),
+              box-shadow var(--dur-base) var(--ease-smooth),
+              background-position var(--dur-slow) var(--ease-smooth),
+              opacity var(--dur-base) var(--ease-smooth);
+  margin-top: .25rem;
+}
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(244,135,75,.45);
+  background-position: right center;
+}
+.submit-btn:active:not(:disabled) {
+  transform: scale(.97);
+  box-shadow: 0 3px 12px rgba(244,135,75,.3);
+}
+.submit-btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+/* ── SUCCESS STATE ── */
+.success-state { display: none; text-align: center; padding: 2.5rem 1rem; }
+.success-state.show { display: block; }
+.form-card.sent .contact-form { display: none; }
+.success-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a5c1a, var(--green));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+  font-size: 1.75rem;
+  box-shadow: 0 8px 24px rgba(93,187,99,.3);
+  animation: popIn .4s cubic-bezier(.17,.67,.3,1.3) both;
+}
+.success-state h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.55rem;
+  color: var(--dark);
+  margin-bottom: .5rem;
+}
+.success-state p {
+  font-size: .92rem;
+  color: var(--mid);
+  line-height: 1.7;
+  max-width: 340px;
+  margin: 0 auto 1.5rem;
+}
+.success-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--blue);
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: opacity var(--dur-fast) var(--ease-smooth);
+}
+.success-back:hover { opacity: .7; }
+
+/* ── SIDEBAR ── */
+.contact-sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+.info-card {
+  background: white;
+  border-radius: 18px;
+  border: 1.5px solid var(--border);
+  padding: 1.5rem;
+  box-shadow: 0 3px 14px rgba(27,79,138,.05);
+}
+.info-card h3 {
+  font-family: 'Sora', sans-serif;
+  font-size: .88rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 1rem;
+  letter-spacing: -.01em;
+}
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: .85rem;
+  padding: .75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.info-item:last-child { border-bottom: none; padding-bottom: 0; }
+.info-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(74,144,217,.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: background var(--dur-base) var(--ease-smooth),
+              transform var(--dur-base) var(--ease-spring);
+}
+.info-item:hover .info-icon {
+  background: rgba(74,144,217,.16);
+  transform: scale(1.1);
+}
+.info-item strong {
+  display: block;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: .15rem;
+}
+.info-item span { font-size: .8rem; color: var(--mid); line-height: 1.55; }
+.info-item a { color: var(--blue); text-decoration: none; font-size: .8rem; }
+.info-item a:hover { text-decoration: underline; }
+
+.dark-card {
+  background: linear-gradient(145deg, var(--dark) 0%, #0f3360 100%);
+  border-radius: 18px;
+  padding: 1.5rem;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.dark-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(126,200,227,.07) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+.dark-card-inner { position: relative; z-index: 1; }
+.dark-card .eyebrow {
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sky);
+  margin-bottom: .65rem;
+  font-family: 'Sora', sans-serif;
+}
+.dark-card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem;
+  color: white;
+  line-height: 1.3;
+  margin-bottom: .5rem;
+}
+.dark-card p { font-size: .83rem; color: rgba(255,255,255,.68); line-height: 1.65; margin-bottom: 1rem; }
+.dark-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--sky);
+  text-decoration: none;
+  font-family: 'Sora', sans-serif;
+  transition: opacity var(--dur-fast) var(--ease-smooth),
+              gap var(--dur-base) var(--ease-spring);
+}
+.dark-card a:hover { opacity: .8; gap: .6rem; }
+
+/* ── SPINNER ── */
+@keyframes spin-s { to { transform: rotate(360deg); } }
+.btn-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid rgba(255,255,255,.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin-s .7s linear infinite;
+  display: inline-block;
+}
+@keyframes popIn {
+  from { transform: scale(.5); opacity: 0; }
+  to   { transform: scale(1);  opacity: 1; }
+}
+
+/* ── FOOTER ── */
+footer { background: var(--navy); padding: 4rem 5vw 2rem; }
+.footer-grid {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand p { font-size: .85rem; color: rgba(232,244,255,.45); line-height: 1.75; max-width: 240px; }
+.footer-col h4 {
+  font-size: .76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: rgba(232,244,255,.35);
+  margin-bottom: 1rem;
+  font-family: 'Sora', sans-serif;
+}
+.footer-col a {
+  display: block;
+  font-size: .85rem;
+  color: rgba(232,244,255,.5);
+  margin-bottom: .6rem;
+  text-decoration: none;
+  transition: color var(--dur-base) var(--ease-smooth);
+}
+.footer-col a:hover { color: #e8f4ff; }
+.footer-bottom {
+  max-width: 1160px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(232,244,255,.08);
+  padding-top: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-bottom small { color: rgba(232,244,255,.25); font-size: .78rem; }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a {
+  font-size: .78rem;
+  color: rgba(232,244,255,.3);
+  text-decoration: none;
+  transition: color var(--dur-base) var(--ease-smooth);
+}
+.footer-bottom-links a:hover { color: rgba(232,244,255,.6); }
+
+@media (max-width: 860px) {
+  .contact-wrap { grid-template-columns: 1fr; }
+  .contact-sidebar { order: -1; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+  .footer-bottom-links { justify-content: center; }
+}
+@media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+
+/* ── VALID FIELD INDICATOR (using .is-valid from shared) ── */
+.field input.is-valid,
+.field select.is-valid,
+.field textarea.is-valid {
+  /* shared.css drives green ring — no override needed; keep selector for clarity */
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">Cleared<span style="color:var(--orange)">Path</span></a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+  </ul>
+  <div class="nav-cta" id="navCta">
+    <a class="btn btn-md btn-outline" href="login.html"><span>Log in</span></a>
+    <a class="btn btn-md btn-orange" href="ats-check.html"><span>Check my CV score</span></a>
+  </div>
+</nav>
+
+<!-- HERO — data-enter for above-fold elements -->
+<section class="contact-hero">
+  <div class="contact-hero-inner">
+    <div class="hero-eyebrow" data-enter="fade" style="--enter-delay:0ms"><span>✦ Get in touch</span></div>
+    <h1 data-enter style="--enter-delay:80ms">We read <em>every</em> message</h1>
+    <p data-enter style="--enter-delay:180ms">Questions about your account, feedback on a feature, or just want to say hi. The team replies within one business day.</p>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="contact-wrap">
+
+    <!-- FORM — data-reveal on the card as a whole; success/form states controlled by existing JS -->
+    <div class="form-card" id="formCard" data-reveal="up">
+      <div class="contact-form">
+        <h2>Send us a message</h2>
+        <p>Fill in the form and we'll get back to you at the email you provide.</p>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="firstName">First name *</label>
+            <input type="text" id="firstName" placeholder="Jane" autocomplete="given-name">
+          </div>
+          <div class="field">
+            <label for="lastName">Last name</label>
+            <input type="text" id="lastName" placeholder="Smith" autocomplete="family-name">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address *</label>
+          <input type="email" id="email" placeholder="jane@example.com" autocomplete="email">
+        </div>
+
+        <div class="field">
+          <label for="subject">What is this about? *</label>
+          <select id="subject">
+            <option value="" disabled selected>Select a topic</option>
+            <option value="account">My account or subscription</option>
+            <option value="cv-upgrade">CV Upgrade: question or issue</option>
+            <option value="cv-check">CV Check: question or issue</option>
+            <option value="cover-letter">Cover Letter: question or issue</option>
+            <option value="billing">Billing or payment</option>
+            <option value="feedback">Product feedback</option>
+            <option value="bug">Bug report</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Message *</label>
+          <textarea id="message" placeholder="Tell us what's on your mind. The more detail you give, the faster we can help." maxlength="2000" oninput="updateChar()"></textarea>
+          <div class="char-hint"><span id="charCount">0</span> / 2000</div>
+        </div>
+
+        <button class="submit-btn" id="submitBtn" onclick="sendMessage()">
+          <span id="submitText">Send message →</span>
+        </button>
+      </div>
+
+      <!-- Success state — toggled by JS, NOT data-reveal (was hidden at load) -->
+      <div class="success-state" id="successState">
+        <div class="success-icon">✓</div>
+        <h3>Message sent!</h3>
+        <p>Thanks for reaching out. We'll reply to your email within one business day.</p>
+        <button class="success-back" onclick="resetForm()">← Send another message</button>
+      </div>
+    </div>
+
+    <!-- SIDEBAR — staggered reveal group -->
+    <div class="contact-sidebar" data-reveal-group>
+
+      <div class="info-card card" data-reveal="up">
+        <h3>Other ways to reach us</h3>
+        <div class="info-item">
+          <div class="info-icon">✉</div>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:hello@clearedpath.co.uk">hello@clearedpath.co.uk</a>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">⏱</div>
+          <div>
+            <strong>Response time</strong>
+            <span>Within 1 business day, usually faster</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🇬🇧</div>
+          <div>
+            <strong>Based in the UK</strong>
+            <span>We understand the UK job market and how it works</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dark-card lift" data-reveal="up">
+        <div class="dark-card-inner">
+          <div class="eyebrow">✦ Pro users</div>
+          <h3>Priority support included</h3>
+          <p>On a Pro plan? Your messages are flagged for priority review and we aim to reply within a few hours during business days.</p>
+          <a href="pricing.html">See Pro plans →</a>
+        </div>
+      </div>
+
+      <div class="info-card card" data-reveal="up">
+        <h3>Common questions</h3>
+        <div class="info-item">
+          <div class="info-icon">🔑</div>
+          <div>
+            <strong>Can't log in?</strong>
+            <a href="login.html">Try password reset first →</a>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">💳</div>
+          <div>
+            <strong>Billing issue?</strong>
+            <span>Include your account email and we'll sort it</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📄</div>
+          <div>
+            <strong>CV Upgrade not working?</strong>
+            <span>Let us know your browser and what step you're on</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="/" style="font-family:'DM Serif Display',serif;font-size:1.65rem;letter-spacing:-.01em;color:#e8f4ff;text-decoration:none;display:block;margin-bottom:1rem">Cleared<span style="color:var(--orange)">Path</span></a>
+      <p>CV tailoring and application tools built for the UK job market.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="ats-check.html">CV Match Score</a>
+      <a href="tailor.html">Cover Letter</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="login.html#signup">Sign up free</a>
+      <a href="login.html">Log in</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="careers.html">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="cookies.html">Cookie Policy</a>
+      <a href="privacy.html#gdpr">GDPR Rights</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <small>&copy; 2026 ClearedPath Ltd. Registered in England &amp; Wales. All rights reserved.</small>
+    <div class="footer-bottom-links">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="cookies.html">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/shared.js?v=2"></script>
+<script>
+'use strict'
+
+// Edge Function endpoint (public, no auth required)
+const CONTACT_URL = 'https://ivcnlmrnkvphcdwnplyx.supabase.co/functions/v1/contact'
+
+function updateChar() {
+  const ta    = document.getElementById('message')
+  const hint  = document.getElementById('charCount')
+  const wrap  = ta.closest('.field')?.querySelector('.char-hint')
+  const len   = ta.value.length
+  hint.textContent = len
+  if (wrap) {
+    wrap.classList.toggle('warn', len > 1800)
+  }
+}
+
+function clearFieldErrors() {
+  document.querySelectorAll('.field input, .field select, .field textarea')
+    .forEach(el => {
+      el.classList.remove('err', 'field-error', 'is-valid')
+    })
+}
+
+function markErr(id) {
+  const el = document.getElementById(id)
+  if (!el) return
+  el.classList.add('err', 'field-error')
+  // Remove field-error class after shake animation completes so it can re-trigger
+  el.addEventListener('animationend', () => el.classList.remove('field-error'), { once: true })
+}
+
+function markValid(id) {
+  const el = document.getElementById(id)
+  if (el) {
+    el.classList.remove('err', 'field-error')
+    el.classList.add('is-valid')
+  }
+}
+
+async function sendMessage() {
+  clearFieldErrors()
+
+  const firstName = document.getElementById('firstName').value.trim()
+  const lastName  = document.getElementById('lastName').value.trim()
+  const email     = document.getElementById('email').value.trim()
+  const subject   = document.getElementById('subject').value
+  const message   = document.getElementById('message').value.trim()
+
+  let valid = true
+  if (!firstName)                           { markErr('firstName'); window.showToast?.('Please enter your first name.', 'error');         valid = false }
+  if (!email || !email.includes('@'))       { markErr('email');     window.showToast?.('Please enter a valid email address.', 'error');   valid = false }
+  if (!subject)                             { markErr('subject');   window.showToast?.('Please select a topic.', 'error');               valid = false }
+  if (message.length < 10)                  { markErr('message');   window.showToast?.('Please write a bit more so we can help properly.', 'error'); valid = false }
+  if (!valid) return
+
+  // Mark valid fields with green ring
+  if (firstName) markValid('firstName')
+  if (email && email.includes('@')) markValid('email')
+  if (subject) markValid('subject')
+  if (message.length >= 10) markValid('message')
+
+  const btn  = document.getElementById('submitBtn')
+  const text = document.getElementById('submitText')
+  btn.disabled    = true
+  text.innerHTML  = '<span class="btn-spinner"></span> Sending…'
+
+  try {
+    const res = await fetch(CONTACT_URL, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({
+        name:    `${firstName} ${lastName}`.trim(),
+        email,
+        subject,
+        message,
+      })
+    })
+
+    const data = await res.json()
+
+    if (!res.ok) {
+      window.showToast?.(data.error || 'Something went wrong, please try again.', 'error')
+      return
+    }
+
+    // Success — JS-controlled state change (no data-reveal on these panels)
+    document.getElementById('formCard').classList.add('sent')
+    document.getElementById('successState').classList.add('show')
+
+  } catch {
+    window.showToast?.('Could not reach the server - please try again or email hello@clearedpath.co.uk directly.', 'error')
+  } finally {
+    btn.disabled   = false
+    text.innerHTML = 'Send message →'
+  }
+}
+
+function resetForm() {
+  document.getElementById('formCard').classList.remove('sent')
+  document.getElementById('successState').classList.remove('show')
+  ;['firstName', 'lastName', 'email', 'subject', 'message'].forEach(id => {
+    const el = document.getElementById(id)
+    if (el) el.value = ''
+  })
+  document.getElementById('charCount').textContent = '0'
+  clearFieldErrors()
+}
+
+// Live validation — mark fields valid as user corrects them (not on load)
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  const liveValidate = (id, check) => {
+    const el = document.getElementById(id)
+    if (!el) return
+    el.addEventListener('blur', () => {
+      if (el.classList.contains('err') || el.classList.contains('field-error')) {
+        if (check(el.value)) markValid(id)
+      }
+    })
+  }
+  liveValidate('firstName', v => v.trim().length > 0)
+  liveValidate('email',     v => v.trim().includes('@') && v.trim().length > 4)
+  liveValidate('subject',   v => v && v !== '')
+  liveValidate('message',   v => v.trim().length >= 10)
+})
+</script>
+
+<script src="env.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script src="assets/auth.js"></script>
+<script>
+;(async () => {
+  if (!window.AUTH) return
+  const token = await window.AUTH.getValidToken()
+  if (!token) return
+  const navCta = document.getElementById('navCta')
+  if (navCta) {
+    navCta.innerHTML =
+      '<a class="btn btn-md btn-orange" href="dashboard.html"><span>Dashboard</span><span class="arrow">→</span></a>'
+  }
+})()
+</script>
+<script src="assets/nav.js"></script>
+<script>ClearNav.init({ active: 'contact' })</script>
+</body>
+</html>

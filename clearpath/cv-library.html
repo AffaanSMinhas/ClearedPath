@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV Library | ClearedPath</title>
+<meta name="description" content="Your ClearedPath CV library. Download every tailored CV you have generated.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e2d52">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://ivcnlmrnkvphcdwnplyx.supabase.co" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css?v=2">
+
+<script src="env.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+
+<style>
+/* ── BASE ── */
+body { background: var(--bg); }
+.app-sidebar .pro-pill { background: linear-gradient(135deg, var(--blue), var(--sky)); }
+.app-sidebar .pro-pill:hover { box-shadow: 0 6px 18px rgba(74,144,217,.4); }
+
+/* ── PAGE HEADING ── */
+.page-head { margin-bottom: 1.75rem; }
+.page-head h1 { font-family: 'DM Serif Display', serif; font-size: 1.65rem; color: var(--dark); margin-bottom: .35rem; }
+.page-head p { font-size: .9rem; color: var(--mid); }
+
+/* ── CARD ── */
+.card { background: white; border-radius: 16px; border: 1.5px solid rgba(74,144,217,.12); overflow: hidden; box-shadow: 0 3px 16px rgba(27,79,138,.05); margin-bottom: 1.5rem; }
+.card-head { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 1.5rem; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: .75rem; }
+.card-head h3 { font-size: .97rem; font-weight: 700; color: var(--dark); font-family: 'Sora', sans-serif; }
+.card-head-count { font-size: .82rem; color: var(--soft); }
+
+/* ── ON FILE ── */
+.cv-upload-row { display: flex; align-items: center; gap: .6rem; padding: 1.25rem 1.5rem; }
+.cv-upload-row .cv-icon { font-size: 1.4rem; flex-shrink: 0; }
+.cv-upload-info { flex: 1; min-width: 0; }
+.cv-upload-name { font-size: .9rem; font-weight: 700; color: var(--dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cv-upload-meta { font-size: .76rem; color: var(--soft); margin-top: .12rem; }
+.cv-replace-link { font-size: .78rem; font-weight: 700; color: var(--blue); text-decoration: none; flex-shrink: 0; transition: color .18s; }
+.cv-replace-link:hover { color: var(--dark); }
+.cv-no-upload { font-size: .88rem; color: var(--soft); padding: 1.25rem 1.5rem; }
+
+/* ── TABLE ── */
+table { width: 100%; border-collapse: collapse; }
+thead th { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); padding: .72rem 1.5rem; text-align: left; background: var(--bg); border-bottom: 1px solid var(--border); border-top: none; font-family: 'Sora', sans-serif; }
+tbody tr { border-bottom: 1px solid var(--border); transition: background var(--dur-base) var(--ease-smooth), opacity var(--dur-slow) var(--ease-out-quint), transform var(--dur-slow) var(--ease-out-quint); }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: rgba(74,144,217,.06); }
+tbody td { padding: .9rem 1.5rem; font-size: .9rem; color: var(--mid); vertical-align: middle; }
+tbody td:first-child { color: var(--dark); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ── TABLE ROW CASCADE (JS-rendered, driven by .row-enter class) ── */
+tbody tr.row-enter {
+  opacity: 0;
+  transform: translateY(12px);
+}
+tbody tr.row-enter.row-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  tbody tr.row-enter { opacity: 1; transform: none; }
+}
+
+/* ── MATCH PILL ── */
+.match-pill { display: inline-block; padding: .25rem .7rem; border-radius: 20px; font-size: .74rem; font-weight: 800; }
+.match-pill.hi   { background: rgba(93,187,99,.15);  color: #2a6e2e; }
+.match-pill.md   { background: rgba(74,144,217,.12); color: var(--dark); }
+.match-pill.lo   { background: rgba(244,135,75,.15); color: #c0522a; }
+.match-pill.none { background: var(--bg); color: var(--soft); }
+
+/* ── DOWNLOAD BUTTON ── */
+.btn-dl {
+  background: none; border: 1.5px solid var(--border); border-radius: 6px;
+  padding: .3rem .7rem; font-size: .8rem; color: var(--mid); cursor: pointer;
+  transition: border-color var(--dur-base) var(--ease-smooth),
+              color var(--dur-base) var(--ease-smooth),
+              transform var(--dur-base) var(--ease-spring),
+              box-shadow var(--dur-base) var(--ease-smooth);
+  line-height: 1.5;
+  font-family: 'DM Sans', sans-serif; white-space: nowrap;
+}
+.btn-dl:hover:not(:disabled) {
+  border-color: var(--blue); color: var(--blue);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(74,144,217,.18);
+}
+.btn-dl:active:not(:disabled) { transform: translateY(0) scale(.96); box-shadow: none; }
+.btn-dl:disabled { opacity: .4; cursor: not-allowed; }
+
+/* ── EMPTY STATE ── */
+.empty-state { text-align: center; padding: 3rem 2rem; }
+.empty-state .e-emoji { font-size: 2.2rem; margin-bottom: .85rem; }
+.empty-state h4 { font-size: .97rem; color: var(--dark); margin-bottom: .38rem; font-family: 'Sora', sans-serif; font-weight: 700; }
+.empty-state p { font-size: .88rem; color: var(--soft); max-width: 320px; margin: 0 auto 1.25rem; line-height: 1.68; }
+.empty-cta { display: inline-flex; align-items: center; gap: .4rem; font-size: .87rem; font-weight: 700; color: white; background: var(--orange); padding: .65rem 1.25rem; border-radius: 9px; text-decoration: none; border: none; cursor: pointer; transition: background var(--dur-base) var(--ease-smooth), transform var(--dur-base) var(--ease-spring); font-family: 'DM Sans', sans-serif; }
+.empty-cta:hover { background: #e07540; transform: translateY(-2px); }
+.empty-cta:active { transform: translateY(0) scale(.97); }
+
+/* ── EMPTY STATE ENTRANCE ── */
+.empty-state-enter {
+  opacity: 0;
+  transform: scale(.96) translateY(10px);
+  transition: opacity var(--dur-slow) var(--ease-out-quint),
+              transform var(--dur-slow) var(--ease-out-quint);
+}
+.empty-state-enter.empty-state-visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .empty-state-enter { opacity: 1; transform: none; }
+}
+
+/* ── ON FILE ENTRANCE ── */
+.onfile-enter {
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity var(--dur-slow) var(--ease-out-quint),
+              transform var(--dur-slow) var(--ease-out-quint);
+}
+.onfile-enter.onfile-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .onfile-enter { opacity: 1; transform: none; }
+}
+
+/* ── SPINNER ── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.mini-spinner { width: 13px; height: 13px; border: 2px solid rgba(74,144,217,.35); border-top-color: var(--blue); border-radius: 50%; animation: spin .7s linear infinite; display: inline-block; vertical-align: middle; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  #versionsWrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  thead th:nth-child(2), tbody td:nth-child(2) { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="app-sidebar">
+    <div class="sidebar-logo">
+      <a href="/">Cleared<span style="color:var(--orange)">Path</span></a>
+    </div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section">Main</div>
+      <a class="sidebar-item" href="dashboard.html"><span class="sidebar-icon">⊞</span> Dashboard</a>
+
+      <div class="sidebar-section">Tools</div>
+      <a class="sidebar-item" href="ATS.html"><span class="sidebar-icon">◎</span> CV Match</a>
+      <a class="sidebar-item" href="tailor.html"><span class="sidebar-icon">✉</span> Cover Letter</a>
+      <a class="sidebar-item active" href="cv-library.html"><span class="sidebar-icon">📁</span> CV Library</a>
+
+      <div class="sidebar-section">Account</div>
+      <a class="sidebar-item" href="profile.html"><span class="sidebar-icon">⊙</span> Profile</a>
+      <a class="sidebar-item" href="account-settings.html"><span class="sidebar-icon">⚙</span> Account Settings</a>
+      <button class="sidebar-item" id="logoutBtn"><span class="sidebar-icon">→</span> Log out</button>
+    </div>
+    <div class="sidebar-bottom">
+      <a class="pro-pill" id="proPill" href="pricing.html">✦ Upgrade to Pro</a>
+      <div class="sidebar-user" role="button" tabindex="0" aria-label="Go to profile">
+        <div class="user-av" id="userAvatar">?</div>
+        <div>
+          <div class="user-name" id="userName">Loading...</div>
+          <div class="user-plan" id="userPlan">Free</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="app-main">
+    <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Open menu" style="margin-bottom:1rem">☰ Menu</button>
+
+    <div class="page-head" data-enter style="--enter-delay:0ms">
+      <h1>My CV Library</h1>
+      <p>All your tailored CVs, ready to download.</p>
+    </div>
+
+    <!-- On File -->
+    <div class="card" data-reveal="up" style="--reveal-delay:0ms">
+      <div class="card-head">
+        <h3>On File</h3>
+      </div>
+      <div id="onFileBody">
+        <div style="padding:1.25rem 1.5rem"><p style="font-size:.86rem;color:var(--soft);margin:0">Loading…</p></div>
+      </div>
+    </div>
+
+    <!-- Generated CVs -->
+    <div class="card" data-reveal="up" style="--reveal-delay:80ms">
+      <div class="card-head">
+        <h3>Generated CVs</h3>
+        <span class="card-head-count" id="versionsCount"></span>
+      </div>
+      <div id="versionsBody">
+        <div style="padding:1.75rem 1.5rem;text-align:center"><p style="font-size:.86rem;color:var(--soft);margin:0">Loading…</p></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/auth.js"></script>
+<script src="assets/shared.js?v=2"></script>
+<script>
+'use strict'
+
+let allVersions = []
+
+// ════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════
+;(async () => {
+  const ok = await AUTH.guard()
+  if (!ok) return
+
+  const user = AUTH.getUser()
+  if (!user?.id) return
+
+  const [profile, versionsRes, uploadRes] = await Promise.all([
+    AUTH.loadProfile(),
+    window.SB.from('cv_versions')
+      .select('id, job_title, company, score, template_id, created_at')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false }),
+    window.SB.from('cv_uploads')
+      .select('id, file_name, words_extracted, created_at')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle()
+  ])
+
+  AUTH.initUI()
+
+  if (AUTH.isPro()) {
+    document.getElementById('proPill')?.remove()
+  }
+
+  if (versionsRes?.error) {
+    console.error('[cv-library] versions:', versionsRes.error.message)
+  }
+  allVersions = versionsRes?.data || []
+
+  renderOnFile(uploadRes?.data || null)
+  renderVersions(allVersions)
+})()
+
+// ════════════════════════════════════════
+//  RENDER: ON FILE
+// ════════════════════════════════════════
+function renderOnFile(upload) {
+  const body = document.getElementById('onFileBody')
+  if (!body) return
+
+  if (upload) {
+    const date  = new Date(upload.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+    const words = upload.words_extracted ? ` · ${upload.words_extracted.toLocaleString()} words` : ''
+    const name  = upload.file_name || 'CV on file'
+    body.innerHTML = `<div class="cv-upload-row onfile-enter">
+      <span class="cv-icon">📄</span>
+      <div class="cv-upload-info">
+        <div class="cv-upload-name" title="${xss(name)}">${xss(name)}</div>
+        <div class="cv-upload-meta">${xss(date)}${xss(words)}</div>
+      </div>
+      <a class="cv-replace-link" href="profile.html">Replace</a>
+    </div>`
+    // trigger entrance on next frame
+    requestAnimationFrame(() => {
+      const el = body.querySelector('.onfile-enter')
+      if (el) requestAnimationFrame(() => el.classList.add('onfile-visible'))
+    })
+  } else {
+    body.innerHTML = `<p class="cv-no-upload">No CV uploaded yet.</p>`
+  }
+}
+
+// ════════════════════════════════════════
+//  RENDER: GENERATED CVs
+// ════════════════════════════════════════
+function renderVersions(versions) {
+  const body    = document.getElementById('versionsBody')
+  const countEl = document.getElementById('versionsCount')
+  if (!body) return
+
+  if (countEl) {
+    countEl.textContent = versions.length
+      ? `${versions.length} version${versions.length !== 1 ? 's' : ''}`
+      : ''
+  }
+
+  if (!versions.length) {
+    body.innerHTML = `<div class="empty-state empty-state-enter">
+      <div class="e-emoji">🗂️</div>
+      <h4>No generated CVs yet</h4>
+      <p>No generated CVs yet. Run a CV check to create your first.</p>
+      <a href="ATS.html" class="empty-cta">Run a CV check →</a>
+    </div>`
+    // trigger entrance on next frame
+    requestAnimationFrame(() => {
+      const el = body.querySelector('.empty-state-enter')
+      if (el) requestAnimationFrame(() => el.classList.add('empty-state-visible'))
+    })
+    return
+  }
+
+  body.innerHTML = `<div id="versionsWrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Role Applied For</th>
+          <th>Company</th>
+          <th>Date</th>
+          <th>Match Score</th>
+          <th>Download Word</th>
+          <th>Download PDF</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${versions.map(v => {
+          const score    = v.score
+          const pill     = score >= 80 ? 'hi' : score >= 60 ? 'md' : score ? 'lo' : 'none'
+          const pillText = score ? `${score}%` : '-'
+          const date     = new Date(v.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+          const role     = v.job_title || 'Untitled CV'
+          const company  = v.company   || '-'
+          return `<tr class="row-enter">
+            <td>${xss(role)}</td>
+            <td>${xss(company)}</td>
+            <td>${xss(date)}</td>
+            <td><span class="match-pill ${pill}">${pillText}</span></td>
+            <td><button class="btn-dl" onclick="downloadCV('${xss(v.id)}','docx')">↓ Word</button></td>
+            <td><button class="btn-dl" onclick="downloadCV('${xss(v.id)}','pdf')">↓ PDF</button></td>
+          </tr>`
+        }).join('')}
+      </tbody>
+    </table>
+  </div>`
+
+  // Cascade rows in with staggered delay — signature scroll moment
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const rows = body.querySelectorAll('tbody tr.row-enter')
+  rows.forEach((row, i) => {
+    if (reducedMotion) {
+      row.classList.add('row-visible')
+      return
+    }
+    const delay = Math.min(i, 11) * 60  // 60ms steps, cap at 12 rows
+    setTimeout(() => {
+      requestAnimationFrame(() => row.classList.add('row-visible'))
+    }, delay)
+  })
+}
+
+// ════════════════════════════════════════
+//  DOWNLOAD CV
+// ════════════════════════════════════════
+async function downloadCV(id, format) {
+  const btn = document.querySelector(`button[onclick="downloadCV('${id}','${format}')"]`)
+  const orig = btn?.innerHTML
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="mini-spinner"></span>' }
+
+  try {
+    const { data: ver, error } = await window.SB
+      .from('cv_versions')
+      .select('content, template_id, job_title, company')
+      .eq('id', id)
+      .single()
+
+    if (error || !ver?.content) {
+      window.showToast('Could not load this CV. Please try again.', 'error')
+      return
+    }
+
+    const token = await AUTH.getValidToken()
+    if (!token) { window.showToast('Session expired. Please log in again.', 'error'); return }
+
+    const res = await fetch(`${window.EDGE_BASE}/export/cv`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({
+        cvText:        ver.content,
+        templateId:    ver.template_id || 'meridian',
+        format,
+        candidateName: ''
+      })
+    })
+
+    if (!res.ok) { window.showToast('Download failed. Please try again.', 'error'); return }
+
+    const blob     = await res.blob()
+    const url      = URL.createObjectURL(blob)
+    const a        = document.createElement('a')
+    const filename = [ver.job_title, ver.company].filter(Boolean).join('-').replace(/\s+/g, '-').toLowerCase() || 'cv'
+    a.href         = url
+    a.download     = `${filename}.${format}`
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    setTimeout(() => URL.revokeObjectURL(url), 100)
+
+  } catch (err) {
+    console.error('[downloadCV]', err)
+    window.showToast('Download failed. Please try again.', 'error')
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = orig || (format === 'pdf' ? '↓ PDF' : '↓ Word') }
+  }
+}
+
+// ════════════════════════════════════════
+//  UTILS
+// ════════════════════════════════════════
+function xss(s) {
+  if (!s) return ''
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+</script>
+</body>
+</html>

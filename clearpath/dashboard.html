@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | ClearedPath | AI CV Tools for UK Jobs</title>
+<meta name="description" content="Your ClearedPath dashboard. Track applications, upgrade your CV, check match scores and write cover letters.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://clearedpath.co.uk/dashboard.html">
+<meta property="og:title" content="Dashboard | ClearedPath">
+<meta property="og:site_name" content="ClearedPath">
+<meta name="theme-color" content="#0e2d52">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://ivcnlmrnkvphcdwnplyx.supabase.co" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css?v=2">
+
+<script src="env.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+
+<style>
+/* ── BASE ── */
+body { background: var(--bg); }
+.app-sidebar .pro-pill { background: linear-gradient(135deg, var(--blue), var(--sky)); }
+.app-sidebar .pro-pill:hover { box-shadow: 0 6px 18px rgba(74,144,217,.4); }
+
+/* ── HERO ACTION ── */
+.hero-action {
+  border-radius: 20px; padding: 1.85rem 2rem; margin-bottom: 1.75rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 2rem; flex-wrap: wrap; position: relative; overflow: hidden;
+}
+.hero-action::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.06) 1.5px, transparent 1.5px);
+  background-size: 22px 22px; pointer-events: none;
+}
+.hero-action.setup  { background: linear-gradient(135deg, var(--dark), #1a3f72); }
+.hero-action.check  { background: linear-gradient(135deg, #1a5c1a, #2a8a2a); }
+.hero-action.active { background: linear-gradient(135deg, #5c2a00, var(--orange)); }
+.hero-action-text { position: relative; z-index: 1; flex: 1; min-width: 200px; }
+.hero-tag { display: inline-flex; align-items: center; gap: .4rem; font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.6); margin-bottom: .65rem; font-family: 'Sora', sans-serif; }
+.hero-action h2 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: white; margin-bottom: .42rem; line-height: 1.25; }
+.hero-action p { font-size: .92rem; color: rgba(255,255,255,.65); max-width: 440px; line-height: 1.72; }
+.hero-action-cta { position: relative; z-index: 1; flex-shrink: 0; }
+.hero-btn {
+  display: inline-flex; align-items: center; gap: .55rem;
+  font-family: 'Sora', sans-serif; font-size: .94rem; font-weight: 800;
+  padding: .88rem 1.8rem; border-radius: 12px; background: white;
+  border: none; cursor: pointer; text-decoration: none;
+  transition: transform .2s, box-shadow .2s; white-space: nowrap;
+}
+.hero-action.setup  .hero-btn { color: var(--dark); }
+.hero-action.check  .hero-btn { color: #1a5c1a; }
+.hero-action.active .hero-btn { color: #5c2a00; }
+.hero-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.22); }
+
+/* ── PROFILE BANNER ── */
+.profile-banner {
+  background: white; border: 1.5px solid var(--border); border-radius: 14px;
+  padding: 1.1rem 1.5rem; margin-bottom: 1.75rem;
+  display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;
+}
+.profile-banner.hidden { display: none; }
+.profile-banner-icon { font-size: 1.5rem; flex-shrink: 0; }
+.profile-banner-text { flex: 1; min-width: 180px; }
+.profile-banner-title { font-size: .9rem; font-weight: 700; color: var(--dark); margin-bottom: .2rem; }
+.profile-banner-sub { font-size: .8rem; color: var(--soft); }
+.profile-prog-wrap { flex: 1; min-width: 140px; }
+.profile-prog-bar { background: var(--bg); border-radius: 4px; height: 7px; margin-bottom: .3rem; }
+.profile-prog-fill { height: 7px; border-radius: 4px; background: linear-gradient(90deg, var(--dark), var(--blue)); width: 100% !important; transform: scaleX(0); transform-origin: left center; transition: transform .7s var(--ease-out-quint, cubic-bezier(.22,1,.36,1)); }
+.profile-prog-label { font-size: .73rem; color: var(--soft); display: flex; justify-content: space-between; }
+.btn-complete-profile {
+  font-family: 'DM Sans', sans-serif; font-size: .84rem; font-weight: 700;
+  padding: .52rem 1.15rem; border-radius: 8px; background: var(--orange);
+  color: white; border: none; cursor: pointer; text-decoration: none;
+  transition: background .2s, transform .2s; white-space: nowrap; flex-shrink: 0;
+}
+.btn-complete-profile:hover { background: #e07540; transform: translateY(-1px); }
+
+/* ── STATS ── */
+.stats-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; margin-bottom: 1.75rem; }
+.stat-card { background: white; border-radius: 14px; padding: 1.3rem 1.5rem; border: 1.5px solid var(--border); box-shadow: 0 2px 12px rgba(27,79,138,.04); }
+.stat-label { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); margin-bottom: .5rem; font-family: 'Sora', sans-serif; }
+.stat-value { font-family: 'DM Serif Display', serif; font-size: 2.2rem; color: var(--dark); line-height: 1; }
+.stat-delta { font-size: .76rem; color: var(--soft); font-weight: 600; margin-top: .35rem; }
+.stat-delta.up { color: var(--green); }
+.stat-empty { font-family: 'DM Serif Display', serif; font-size: 2.2rem; color: var(--border); line-height: 1; }
+
+/* ── QUICK ACTIONS ── */
+.quick-actions { display: none; margin-bottom: 1.75rem; }
+.quick-actions.show { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.qa-card { background: white; border-radius: 14px; border: 1.5px solid var(--border); padding: 1.25rem; cursor: pointer; transition: border-color .2s, box-shadow .2s, transform .2s; text-decoration: none; display: block; }
+.qa-card:hover { border-color: var(--blue); box-shadow: 0 4px 20px rgba(74,144,217,.12); transform: translateY(-2px); }
+.qa-icon { font-size: 1.5rem; margin-bottom: .6rem; }
+.qa-label { font-size: .9rem; font-weight: 700; color: var(--dark); margin-bottom: .2rem; font-family: 'Sora', sans-serif; }
+.qa-sub { font-size: .8rem; color: var(--soft); line-height: 1.55; }
+
+/* ── CONTENT GRID ── */
+.content-grid { display: grid; grid-template-columns: 1fr 300px; gap: 1.5rem; align-items: start; }
+.card { background: white; border-radius: 16px; border: 1.5px solid rgba(74,144,217,.12); overflow: hidden; box-shadow: 0 3px 16px rgba(27,79,138,.05); }
+.card-head { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 1.5rem; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: .75rem; }
+.card-head h3 { font-size: .97rem; font-weight: 700; color: var(--dark); font-family: 'Sora', sans-serif; }
+.card-head-link { font-size: .82rem; font-weight: 700; color: var(--blue); text-decoration: none; transition: color .2s; }
+.card-head-link:hover { color: var(--dark); }
+.search-input {
+  padding: .45rem .9rem; border-radius: 8px; border: 1.5px solid var(--border);
+  font-family: 'DM Sans', sans-serif; font-size: .85rem; color: var(--dark);
+  background: var(--bg); outline: none; width: 180px; transition: border-color .2s;
+}
+.search-input:focus { border-color: var(--blue); }
+
+/* ── TABLE ── */
+table { width: 100%; border-collapse: collapse; }
+thead th { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); padding: .72rem 1.5rem; text-align: left; background: var(--bg); border-bottom: 1px solid var(--border); border-top: none; font-family: 'Sora', sans-serif; }
+tbody tr { border-bottom: 1px solid var(--border); transition: background .15s; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: rgba(74,144,217,.04); }
+tbody td { padding: .9rem 1.5rem; font-size: .9rem; color: var(--mid); vertical-align: middle; }
+tbody td:first-child { color: var(--dark); font-weight: 600; }
+
+/* ── STATUS + MATCH CHIPS ── */
+.status-chip { display: inline-flex; align-items: center; gap: .3rem; padding: .25rem .75rem; border-radius: 20px; font-size: .74rem; font-weight: 700; }
+.status-chip.applied   { background: rgba(74,144,217,.12);  color: var(--dark); }
+.status-chip.interview { background: rgba(93,187,99,.15);   color: #2a6e2e; }
+.status-chip.offer     { background: rgba(249,208,86,.2);   color: #7a5c00; }
+.status-chip.rejected  { background: rgba(224,90,90,.12);   color: #a03030; }
+.status-chip.saved     { background: rgba(74,144,217,.08);  color: var(--mid); }
+.match-pill { display: inline-block; padding: .25rem .7rem; border-radius: 20px; font-size: .74rem; font-weight: 800; }
+.match-pill.hi   { background: rgba(93,187,99,.15);  color: #2a6e2e; }
+.match-pill.md   { background: rgba(74,144,217,.12); color: var(--dark); }
+.match-pill.lo   { background: rgba(244,135,75,.15); color: #c0522a; }
+.match-pill.none { background: var(--bg); color: var(--soft); }
+
+/* ── EMPTY STATE ── */
+.empty-state { text-align: center; padding: 3rem 2rem; }
+.empty-state .e-emoji { font-size: 2.2rem; margin-bottom: .85rem; }
+.empty-state h4 { font-size: .97rem; color: var(--dark); margin-bottom: .38rem; font-family: 'Sora', sans-serif; font-weight: 700; }
+.empty-state p { font-size: .88rem; color: var(--soft); max-width: 280px; margin: 0 auto 1.25rem; line-height: 1.68; }
+.empty-cta { display: inline-flex; align-items: center; gap: .4rem; font-size: .87rem; font-weight: 700; color: white; background: var(--orange); padding: .65rem 1.25rem; border-radius: 9px; text-decoration: none; border: none; cursor: pointer; transition: background .2s, transform .2s; font-family: 'DM Sans', sans-serif; }
+.empty-cta:hover { background: #e07540; transform: translateY(-1px); }
+
+/* ── ADD APP BUTTON ── */
+.btn-add-app {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-size: .84rem; font-weight: 700; color: white;
+  background: var(--orange); padding: .45rem 1rem; border-radius: 8px;
+  border: none; cursor: pointer; transition: background .2s, transform .2s;
+  font-family: 'DM Sans', sans-serif; text-decoration: none; white-space: nowrap;
+}
+.btn-add-app:hover { background: #e07540; transform: translateY(-1px); }
+
+/* ── SKILL CHIPS (profile card) ── */
+.skill-chip { font-size: .74rem; font-weight: 700; padding: .22rem .65rem; border-radius: 20px; background: rgba(74,144,217,.1); color: var(--dark); }
+
+/* ── MY CVs CARD (full-width) ── */
+.cv-card-full { margin-top: 1.5rem; }
+.cv-section-label {
+  font-size: .7rem; font-weight: 800; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--soft);
+  font-family: 'Sora', sans-serif; padding: .9rem 1.5rem .4rem;
+}
+.cv-upload-block { border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+.cv-upload-row { display: flex; align-items: center; gap: .6rem; padding: 0 1.5rem .2rem; }
+.cv-upload-row .cv-icon { font-size: 1.2rem; flex-shrink: 0; }
+.cv-upload-info { flex: 1; min-width: 0; }
+.cv-upload-name { font-size: .85rem; font-weight: 700; color: var(--dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cv-upload-meta { font-size: .73rem; color: var(--soft); margin-top: .08rem; }
+.cv-replace-link { font-size: .75rem; font-weight: 700; color: var(--blue); text-decoration: none; flex-shrink: 0; transition: color .18s; }
+.cv-replace-link:hover { color: var(--dark); }
+.cv-no-upload { font-size: .84rem; color: var(--soft); padding: 0 1.5rem; margin-bottom: .65rem; }
+.btn-dl {
+  background: none; border: 1.5px solid var(--border); border-radius: 6px;
+  padding: .22rem .6rem; font-size: .8rem; color: var(--mid); cursor: pointer;
+  flex-shrink: 0; transition: border-color .18s, color .18s; line-height: 1.5;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-dl:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+.btn-dl:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ── MODAL ── */
+.modal-backdrop {
+  display: flex; position: fixed; inset: 0;
+  background: rgba(14,45,82,.5); z-index: 1000;
+  align-items: center; justify-content: center; padding: 1rem;
+  visibility: hidden; pointer-events: none;
+}
+.modal-backdrop.open { visibility: visible; pointer-events: auto; }
+.modal {
+  background: white; border-radius: 18px; width: 100%; max-width: 480px;
+  box-shadow: 0 24px 60px rgba(14,45,82,.2); overflow: hidden;
+}
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border);
+}
+.modal-head h3 { font-size: 1rem; font-weight: 700; color: var(--dark); font-family: 'Sora', sans-serif; }
+.modal-close { background: none; border: none; font-size: 1.25rem; color: var(--soft); cursor: pointer; padding: .25rem; line-height: 1; }
+.modal-close:hover { color: var(--dark); }
+.modal-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.field-group { display: flex; flex-direction: column; gap: .35rem; }
+.field-label { font-size: .8rem; font-weight: 700; color: var(--dark); font-family: 'Sora', sans-serif; }
+.field-label .req { color: var(--orange); margin-left: .15rem; }
+.field-input, .field-select, .field-textarea {
+  padding: .6rem .9rem; border-radius: 9px; border: 1.5px solid var(--border);
+  font-family: 'DM Sans', sans-serif; font-size: .9rem; color: var(--dark);
+  background: var(--bg); outline: none; transition: border-color .2s; width: 100%;
+}
+.field-input:focus, .field-select:focus, .field-textarea:focus { border-color: var(--blue); background: white; }
+.field-textarea { resize: vertical; min-height: 80px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.modal-foot {
+  display: flex; justify-content: flex-end; gap: .75rem;
+  padding: 1rem 1.5rem; border-top: 1px solid var(--border); background: var(--bg);
+}
+.btn-cancel { background: none; border: 1.5px solid var(--border); color: var(--mid); font-family: 'DM Sans', sans-serif; font-size: .9rem; font-weight: 600; padding: .55rem 1.1rem; border-radius: 9px; cursor: pointer; transition: border-color .2s; }
+.btn-cancel:hover { border-color: var(--dark); color: var(--dark); }
+.btn-submit { background: var(--orange); color: white; border: none; font-family: 'DM Sans', sans-serif; font-size: .9rem; font-weight: 700; padding: .55rem 1.4rem; border-radius: 9px; cursor: pointer; transition: background .2s, transform .2s; display: flex; align-items: center; gap: .5rem; }
+.btn-submit:hover:not(:disabled) { background: #e07540; transform: translateY(-1px); }
+.btn-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+/* ── SPINNER ── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.mini-spinner { width: 13px; height: 13px; border: 2px solid rgba(255,255,255,.35); border-top-color: white; border-radius: 50%; animation: spin .7s linear infinite; display: inline-block; }
+
+/* ── PROFILE PROGRESS BAR (scaleX, not width) — base rule in .profile-prog-fill above ── */
+
+/* ── STATS COUNT-UP: tabular nums so digits don't jitter ── */
+.stat-value, .stat-empty {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── MODAL SPRING MOTION ── */
+.modal-backdrop {
+  opacity: 0;
+  transition: opacity var(--dur-slow, 420ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1));
+}
+.modal-backdrop.open {
+  opacity: 1;
+}
+.modal {
+  transform: scale(.94) translateY(10px);
+  opacity: 0;
+  transition:
+    transform var(--dur-slow, 420ms) var(--ease-spring, cubic-bezier(.34,1.56,.64,1)),
+    opacity   var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1));
+  will-change: transform, opacity;
+}
+.modal-backdrop.open .modal {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+/* Close: collapse faster */
+.modal-backdrop.closing .modal {
+  transform: scale(.94) translateY(6px);
+  opacity: 0;
+  transition:
+    transform var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1)),
+    opacity   var(--dur-fast, 140ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1));
+}
+.modal-backdrop.closing {
+  opacity: 0;
+  transition: opacity var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop {
+    transition: none !important;
+    opacity: 1 !important;
+  }
+  .modal-backdrop:not(.open):not(.closing) {
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+  .modal {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .profile-prog-fill {
+    transition: none !important;
+  }
+}
+
+/* ── TABLE ROW HOVER (background only, no transform) ── */
+tbody tr {
+  transition: background var(--dur-fast, 140ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1));
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  .content-grid { grid-template-columns: 1fr; }
+  .quick-actions.show { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) {
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .stat-card { padding: 1rem 1.1rem; }
+  .stat-value, .stat-empty { font-size: 1.75rem; }
+  .quick-actions.show { grid-template-columns: 1fr; }
+  .hero-action { flex-direction: column; }
+  .hero-action-cta { width: 100%; }
+  .hero-btn { width: 100%; justify-content: center; }
+  .field-row { grid-template-columns: 1fr; }
+  thead th:nth-child(2), tbody td:nth-child(2) { display: none; }
+  thead th:nth-child(5), tbody td:nth-child(5) { display: none; }
+  #applicationsWrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .card-head { flex-wrap: wrap; }
+  .search-input { width: 100%; flex: 1 1 auto; }
+  /* Hide company column in CV history on mobile */
+  .cv-history-table th:nth-child(2),
+  .cv-history-table td:nth-child(2) { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="app-sidebar">
+    <div class="sidebar-logo">
+      <a href="/">Cleared<span style="color:var(--orange)">Path</span></a>
+    </div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section">Main</div>
+      <a class="sidebar-item active" href="dashboard.html"><span class="sidebar-icon">⊞</span> Dashboard</a>
+
+      <div class="sidebar-section">Tools</div>
+      <a class="sidebar-item" href="ATS.html"><span class="sidebar-icon">◎</span> CV Match</a>
+      <a class="sidebar-item" href="tailor.html"><span class="sidebar-icon">✉</span> Cover Letter</a>
+      <a class="sidebar-item" href="cv-library.html"><span class="sidebar-icon">📁</span> CV Library</a>
+
+      <div class="sidebar-section">Account</div>
+      <a class="sidebar-item" href="profile.html"><span class="sidebar-icon">⊙</span> Profile</a>
+      <a class="sidebar-item" href="account-settings.html"><span class="sidebar-icon">⚙</span> Account Settings</a>
+      <button class="sidebar-item" id="logoutBtn"><span class="sidebar-icon">→</span> Log out</button>
+    </div>
+    <div class="sidebar-bottom">
+      <a class="pro-pill" id="proPill" href="pricing.html">✦ Upgrade to Pro</a>
+      <div class="sidebar-user" role="button" tabindex="0" aria-label="Go to profile">
+        <div class="user-av" id="userAvatar">?</div>
+        <div>
+          <div class="user-name" id="userName">Loading...</div>
+          <div class="user-plan" id="userPlan">Free</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="app-main">
+    <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Open menu" style="margin-bottom:1rem">☰ Menu</button>
+
+    <!-- Hero -->
+    <div class="hero-action setup" id="heroAction" data-enter>
+      <div class="hero-action-text">
+        <div class="hero-tag" id="heroTag">👋 Get started</div>
+        <h2 id="heroTitle">Upload your CV to power every tool</h2>
+        <p id="heroSub">Your career profile powers your CV upgrades, cover letters and job match checks. Upload once, use everywhere.</p>
+      </div>
+      <div class="hero-action-cta">
+        <a class="hero-btn" id="heroBtn" href="profile.html">Upload my CV →</a>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row" data-reveal-group>
+      <div class="stat-card card" data-reveal="up" data-tilt>
+        <div class="stat-label">Total Applications</div>
+        <div id="statTotal" class="stat-empty">...</div>
+        <div class="stat-delta" id="deltaTotal">No applications yet</div>
+      </div>
+      <div class="stat-card card" data-reveal="up" data-tilt>
+        <div class="stat-label">Interviews</div>
+        <div id="statInterview" class="stat-empty">...</div>
+        <div class="stat-delta" id="deltaInterview">None yet</div>
+      </div>
+      <div class="stat-card card" data-reveal="up" data-tilt>
+        <div class="stat-label">Interview Rate</div>
+        <div id="statRate" class="stat-empty">...</div>
+        <div class="stat-delta" id="deltaRate">Track applications to see</div>
+      </div>
+      <div class="stat-card card" data-reveal="up" data-tilt>
+        <div class="stat-label">Avg. CV Match</div>
+        <div id="statMatch" class="stat-empty">...</div>
+        <div class="stat-delta" id="deltaMatch">Run a match to see</div>
+      </div>
+      <div class="stat-card card" data-reveal="up" data-tilt>
+        <div class="stat-label">Saved CVs</div>
+        <div id="statSavedCVs" class="stat-empty">...</div>
+        <a class="stat-delta" href="cv-library.html" style="text-decoration:none;color:var(--blue)">View your CV library →</a>
+      </div>
+    </div>
+
+    <!-- Content grid: applications + profile card -->
+    <div class="content-grid">
+
+      <!-- Applications tracker -->
+      <div class="card" data-reveal="up">
+        <div class="card-head">
+          <h3>Your Applications</h3>
+          <div style="display:flex;gap:.65rem;align-items:center">
+            <input class="search-input" type="text" placeholder="Search..." id="searchInput" style="display:none" aria-label="Search applications">
+            <button class="btn-add-app" id="btnAddApp" onclick="openModal()">+ Add application</button>
+          </div>
+        </div>
+
+        <!-- Empty state -->
+        <div id="emptyApplications">
+          <div class="empty-state">
+            <div class="e-emoji">📋</div>
+            <h4>No applications yet</h4>
+            <p>Add your first application to start tracking your job search progress.</p>
+            <a href="#" style="font-size:.87rem;font-weight:700;color:var(--blue)" onclick="openModal();return false">+ Add your first application</a>
+          </div>
+        </div>
+
+        <!-- Applications table -->
+        <div id="applicationsWrap" style="display:none">
+          <table id="applicationsTable">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Company</th>
+                <th>Match</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="applicationsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right column: profile card only -->
+      <div style="display:flex;flex-direction:column;gap:1.25rem" data-reveal="right">
+        <div class="card" id="profileCard" style="display:none">
+          <div class="card-head">
+            <h3>Your CV Profile</h3>
+            <a class="card-head-link" href="profile.html">Edit</a>
+          </div>
+          <div style="padding:1.1rem 1.5rem" id="profileCardBody">
+            <p style="font-size:.88rem;color:var(--soft)">Loading...</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content-grid -->
+
+  </main>
+</div>
+
+<!-- ── ADD APPLICATION MODAL ── -->
+<div class="modal-backdrop" id="addAppModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Add Application</h3>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label" for="fRole">Job title <span class="req">*</span></label>
+          <input class="field-input" id="fRole" type="text" placeholder="e.g. Product Manager" maxlength="200" autocomplete="off">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="fCompany">Company <span class="req">*</span></label>
+          <input class="field-input" id="fCompany" type="text" placeholder="e.g. Monzo" maxlength="200" autocomplete="off">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label" for="fStatus">Status</label>
+          <select class="field-select" id="fStatus">
+            <option value="saved">Saved</option>
+            <option value="applied" selected>Applied</option>
+            <option value="interview">Interview</option>
+            <option value="offer">Offer</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="fUrl">Job URL <span style="font-weight:400;color:var(--soft)">(optional)</span></label>
+          <input class="field-input" id="fUrl" type="url" placeholder="https://..." maxlength="2048" autocomplete="off">
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="fNotes">Notes <span style="font-weight:400;color:var(--soft)">(optional)</span></label>
+        <textarea class="field-textarea" id="fNotes" placeholder="Salary, recruiter name, anything useful..." maxlength="5000"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-submit" id="btnSubmitApp" onclick="submitApp()">
+        <span id="submitLabel">Save application</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/auth.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/shared.js?v=2"></script>
+<script>
+'use strict'
+
+const API = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+  ? 'http://localhost:5000/api'
+  : 'https://clearedpath.co.uk/api'
+
+let allApps = []
+
+// ════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════
+;(async () => {
+  const ok = await AUTH.guard()
+  if (!ok) return
+
+  const user = AUTH.getUser()
+  if (!user?.id) return
+
+  const [profile, statsRes, appsRes, careerRes, cvCountRes] = await Promise.all([
+    AUTH.loadProfile(),
+    window.SB.rpc('get_tracker_stats'),
+    window.SB.from('job_applications')
+      .select('id, role, company, status, match_score, applied_at')
+      .order('applied_at', { ascending: false }),
+    window.SB.from('career_profiles')
+      .select('summary, skills')
+      .eq('user_id', user.id)
+      .maybeSingle(),
+    window.SB.from('cv_versions')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', user.id)
+  ])
+
+  AUTH.initUI()
+
+  if (AUTH.isPro()) {
+    document.getElementById('proPill')?.remove()
+  }
+
+  const firstName = profile?.full_name?.split(' ')[0]
+    || user?.email?.split('@')[0]
+    || 'there'
+
+  // ── Stats ──
+  if (statsRes.error) {
+    console.error('[dashboard] stats:', statsRes.error.message)
+  } else {
+    renderStats(statsRes.data)
+  }
+
+  // ── Applications ──
+  if (appsRes.error) {
+    window.showToast('Could not load applications. Please refresh.', 'error')
+    console.error('[dashboard] apps:', appsRes.error.message)
+  } else {
+    allApps = appsRes.data || []
+    if (allApps.length > 0) {
+      renderApps(allApps)
+      document.getElementById('searchInput').style.display = 'block'
+      const scored = allApps.filter(a => a.match_score)
+      if (scored.length > 0) {
+        const avg = Math.round(scored.reduce((s, a) => s + a.match_score, 0) / scored.length)
+        setStat('statMatch', avg + '%', scored.length === 1 ? 'From 1 scored role' : `Across ${scored.length} scored roles`)
+      }
+    }
+  }
+
+  // ── Career profile ──
+  const career = careerRes?.data || null
+  if (career?.summary) {
+    renderProfileCard(career)
+    document.getElementById('profileCard').style.display = 'block'
+  }
+
+  // ── Saved CVs count ──
+  const cvCount = cvCountRes?.count || 0
+  const savedEl = document.getElementById('statSavedCVs')
+  if (savedEl) {
+    savedEl.className   = 'stat-value'
+    savedEl.textContent = cvCount
+    if (window._countUpWatch) window._countUpWatch('statSavedCVs')
+  }
+
+  // ── Hero ──
+  const hasMatchScore = allApps.some(a => a.match_score)
+  updateHero(firstName, career, allApps.length > 0, hasMatchScore)
+})()
+
+// ════════════════════════════════════════
+//  RENDER: STATS
+// ════════════════════════════════════════
+function renderStats(stats) {
+  if (!stats) return
+  const total     = stats.total || 0
+  const interview = stats.interview || 0
+  const rate      = stats.interviewRate || 0
+
+  if (total > 0) {
+    setStat('statTotal',     total,      'In your tracker')
+    setStat('statInterview', interview,  interview > 0 ? 'Active' : 'None yet', interview > 0)
+    setStat('statRate',      `${rate}%`, total > 0 ? 'Interview conversion' : 'Track applications to see')
+  }
+}
+
+function setStat(id, value, delta, isUp = false) {
+  const el = document.getElementById(id)
+  if (!el) return
+  el.className   = 'stat-value'
+  el.textContent = value
+  const dEl = document.getElementById(id.replace('stat', 'delta'))
+  if (dEl) {
+    dEl.textContent = delta
+    if (isUp) dEl.classList.add('up')
+  }
+  // re-register count-up watcher now that the value is real
+  if (window._countUpWatch) window._countUpWatch(id)
+}
+
+// ════════════════════════════════════════
+//  RENDER: APPLICATIONS
+// ════════════════════════════════════════
+function renderApps(apps) {
+  document.getElementById('emptyApplications').style.display = apps.length ? 'none' : 'block'
+  document.getElementById('applicationsWrap').style.display  = apps.length ? 'block' : 'none'
+
+  document.getElementById('applicationsBody').innerHTML = apps.map(app => {
+    const score      = app.match_score
+    const badgeClass = score >= 80 ? 'hi' : score >= 60 ? 'md' : score ? 'lo' : 'none'
+    const badgeText  = score ? `${score}%` : 'N/A'
+    const date       = app.applied_at
+      ? new Date(app.applied_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+      : '-'
+    return `<tr>
+      <td>${xss(app.role)}</td>
+      <td>${xss(app.company)}</td>
+      <td><span class="match-pill ${badgeClass}">${badgeText}</span></td>
+      <td><span class="status-chip ${app.status}">● ${cap(app.status)}</span></td>
+      <td>${date}</td>
+    </tr>`
+  }).join('')
+}
+
+// ════════════════════════════════════════
+//  RENDER: PROFILE CARD
+// ════════════════════════════════════════
+function renderProfileCard(career) {
+  if (!career?.summary) return
+  const skills    = career.skills || []
+  const topSkills = skills.slice(0, 5)
+  const moreCount = skills.length - 5
+
+  document.getElementById('profileCardBody').innerHTML = `
+    <p style="font-size:.88rem;color:var(--mid);line-height:1.68;margin-bottom:.75rem">
+      ${xss(career.summary.slice(0, 120))}${career.summary.length > 120 ? '…' : ''}
+    </p>
+    <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.5rem">
+      ${topSkills.map(s => `<span class="skill-chip">${xss(s)}</span>`).join('')}
+      ${moreCount > 0 ? `<span style="font-size:.74rem;color:var(--soft);align-self:center">+${moreCount} more</span>` : ''}
+    </div>`
+}
+
+// ════════════════════════════════════════
+//  HERO: PERSONALISED STATE
+// ════════════════════════════════════════
+function updateHero(name, career, hasApps, hasMatchScore) {
+  const hero  = document.getElementById('heroAction')
+  const tag   = document.getElementById('heroTag')
+  const title = document.getElementById('heroTitle')
+  const sub   = document.getElementById('heroSub')
+  const btn   = document.getElementById('heroBtn')
+
+  if (!career?.summary) {
+    hero.className    = 'hero-action setup'
+    tag.textContent   = '👋 Get started'
+    title.textContent = `${name}, upload your CV to get started`
+    sub.textContent   = 'Your career profile powers every tool. Upload once and use it for every CV, cover letter and job match check.'
+    btn.textContent   = 'Upload my CV →'
+    btn.href          = 'profile.html'
+  } else if (!hasMatchScore) {
+    hero.className    = 'hero-action check'
+    tag.textContent   = '✦ Next step'
+    title.textContent = 'Your profile is ready. Check your first job match.'
+    sub.textContent   = 'Paste any job description and see your match score, keyword gaps and exactly what to fix before you apply.'
+    btn.textContent   = 'Check a job match →'
+    btn.href          = 'ATS.html'
+  } else {
+    hero.className    = 'hero-action active'
+    tag.textContent   = '🚀 Keep going'
+    title.textContent = 'Upgrade your CV for your next application'
+    sub.textContent   = 'Pick a job and get a fully tailored CV in minutes, built from your profile and optimised for the role.'
+    btn.textContent   = 'Upgrade my CV →'
+    btn.href          = 'ATS.html'
+  }
+}
+
+// ════════════════════════════════════════
+//  SEARCH FILTER
+// ════════════════════════════════════════
+document.getElementById('searchInput')?.addEventListener('input', function () {
+  const q    = this.value.toLowerCase()
+  const rows = document.querySelectorAll('#applicationsTable tbody tr')
+  rows.forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none'
+  })
+})
+
+// ════════════════════════════════════════
+//  ADD APPLICATION MODAL (spring animation)
+// ════════════════════════════════════════
+let _modalCloseTimer = null
+
+function openModal() {
+  const backdrop = document.getElementById('addAppModal')
+  // cancel any in-flight close
+  if (_modalCloseTimer) { clearTimeout(_modalCloseTimer); _modalCloseTimer = null }
+  backdrop.classList.remove('closing')
+  backdrop.classList.add('open')
+  document.getElementById('fRole').focus()
+}
+
+function closeModal() {
+  const backdrop = document.getElementById('addAppModal')
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  if (reducedMotion) {
+    backdrop.classList.remove('open', 'closing')
+    _resetModalFields()
+    return
+  }
+
+  // play closing animation then hide
+  backdrop.classList.add('closing')
+  backdrop.classList.remove('open')
+  _modalCloseTimer = setTimeout(() => {
+    backdrop.classList.remove('closing')
+    _resetModalFields()
+    _modalCloseTimer = null
+  }, 260)
+}
+
+function _resetModalFields() {
+  ;['fRole','fCompany','fUrl','fNotes'].forEach(id => {
+    const el = document.getElementById(id)
+    if (el) el.value = ''
+  })
+  document.getElementById('fStatus').value = 'applied'
+  setSubmitLoading(false)
+}
+
+document.getElementById('addAppModal').addEventListener('click', function (e) {
+  if (e.target === this) closeModal()
+})
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal()
+})
+
+function setSubmitLoading(loading) {
+  const btn   = document.getElementById('btnSubmitApp')
+  const label = document.getElementById('submitLabel')
+  btn.disabled    = loading
+  label.innerHTML = loading
+    ? '<span class="mini-spinner"></span> Saving...'
+    : 'Save application'
+}
+
+async function submitApp() {
+  const role    = document.getElementById('fRole').value.trim()
+  const company = document.getElementById('fCompany').value.trim()
+  const status  = document.getElementById('fStatus').value
+  const jobUrl  = document.getElementById('fUrl').value.trim()
+  const notes   = document.getElementById('fNotes').value.trim()
+
+  if (!role)    { window.showToast('Job title is required.', 'error'); return }
+  if (!company) { window.showToast('Company name is required.', 'error'); return }
+
+  if (jobUrl && !jobUrl.startsWith('http')) {
+    window.showToast('Job URL must start with http:// or https://', 'error')
+    return
+  }
+
+  setSubmitLoading(true)
+
+  const { data, error } = await window.SB
+    .from('job_applications')
+    .insert({
+      role,
+      company,
+      status,
+      job_url:    jobUrl || null,
+      notes:      notes  || null,
+      applied_at: new Date().toISOString()
+    })
+    .select('id, role, company, status, match_score, applied_at')
+    .single()
+
+  setSubmitLoading(false)
+
+  if (error) {
+    if (error.code === '42501' || error.message?.includes('row-level security')) {
+      window.showToast('Free plan limit reached (5 applications). Upgrade to Pro for unlimited tracking.', 'error')
+      AUTH.showUpgradePrompt()
+    } else {
+      window.showToast('Could not save application. Please try again.', 'error')
+      console.error('[dashboard] insert error:', error.message)
+    }
+    return
+  }
+
+  allApps.unshift(data)
+  renderApps(allApps)
+  document.getElementById('searchInput').style.display = 'block'
+
+  const { data: stats } = await window.SB.rpc('get_tracker_stats')
+  renderStats(stats)
+
+  window.showToast('Application saved!')
+  closeModal()
+}
+
+// ════════════════════════════════════════
+//  STAT COUNT-UP
+// ════════════════════════════════════════
+// Parses a display value like "42", "38%", "–" and animates from 0 to final.
+// Uses IntersectionObserver so it fires when the card scrolls into view.
+// Reduced-motion: sets the final value instantly.
+
+;(function initCountUps() {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const DUR = 900 // ms
+  const EASE = t => 1 - Math.pow(1 - t, 4) // ease-out-quart
+
+  function parseValue(text) {
+    const trimmed = (text || '').trim()
+    if (trimmed === '...' || trimmed === '–' || trimmed === '') return null
+    const suffix = trimmed.replace(/[\d,]/g, '')
+    const num    = parseFloat(trimmed.replace(/[^0-9.]/g, ''))
+    return isNaN(num) ? null : { num, suffix: suffix || '' }
+  }
+
+  function animateCount(el, num, suffix) {
+    if (reducedMotion) {
+      el.textContent = Number.isInteger(num) ? num + suffix : num.toFixed(0) + suffix
+      return
+    }
+    const start = performance.now()
+    function tick(now) {
+      const elapsed  = now - start
+      const progress = Math.min(elapsed / DUR, 1)
+      const current  = EASE(progress) * num
+      el.textContent = (Number.isInteger(num) ? Math.round(current) : current.toFixed(0)) + suffix
+      if (progress < 1) requestAnimationFrame(tick)
+      else el.textContent = (Number.isInteger(num) ? num : num.toFixed(0)) + suffix
+    }
+    requestAnimationFrame(tick)
+  }
+
+  // Watch stat value elements; fire once when visible
+  const statIds = ['statTotal', 'statInterview', 'statRate', 'statMatch', 'statSavedCVs']
+  const observed = new Map() // el -> { fired, mutObs }
+
+  // Register or re-register an element for count-up.
+  // If already fired (previous value), skip. If pending IO, cancel and re-attach.
+  function watchEl(el) {
+    const existing = observed.get(el)
+    if (existing) {
+      if (existing.fired) return // already played, don't replay
+      // pending — disconnect old IO (if any) and re-attach with new value
+      existing.mutObs.disconnect()
+      if (existing.io) existing.io.disconnect()
+      observed.delete(el)
+    }
+
+    const mutObs = new MutationObserver(() => {
+      const s = observed.get(el)
+      if (s && !s.fired) tryAttach(el)
+    })
+    mutObs.observe(el, { childList: true, characterData: true, subtree: true })
+    observed.set(el, { fired: false, mutObs, io: null })
+    tryAttach(el)
+  }
+
+  function tryAttach(el) {
+    const parsed = parseValue(el.textContent)
+    if (!parsed) return // still dash/empty — MutationObserver will retry
+    const state = observed.get(el)
+    if (!state || state.fired) return
+    state.mutObs.disconnect()
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return
+        state.fired = true
+        io.disconnect()
+        animateCount(el, parsed.num, parsed.suffix)
+      })
+    }, { threshold: 0.3 })
+    state.io = io
+    io.observe(el)
+  }
+
+  statIds.forEach(id => {
+    const el = document.getElementById(id)
+    if (el) watchEl(el)
+  })
+
+  // Exposed so setStat/cvCount path can register after async data arrives
+  window._countUpWatch = id => {
+    const el = document.getElementById(id)
+    if (el) watchEl(el)
+  }
+})()
+
+// ════════════════════════════════════════
+//  PROFILE PROGRESS BAR (scaleX)
+// ════════════════════════════════════════
+function setProgressBar(pct) {
+  const fill = document.querySelector('.profile-prog-fill')
+  if (!fill) return
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const scale = Math.min(Math.max(pct / 100, 0), 1)
+  if (reducedMotion) {
+    fill.style.transition = 'none'
+    fill.style.transform  = `scaleX(${scale})`
+  } else {
+    // small rAF to ensure initial scaleX(0) paint has flushed
+    requestAnimationFrame(() => {
+      fill.style.transform = `scaleX(${scale})`
+    })
+  }
+}
+
+// ════════════════════════════════════════
+//  UTILS
+// ════════════════════════════════════════
+function xss(s) {
+  if (!s) return ''
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
+function cap(s) {
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''
+}
+</script>
+</body>
+</html>

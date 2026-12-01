@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy - ClearedPath | UK GDPR Compliant Data Protection</title>
+<meta name="description" content="ClearedPath's privacy policy. How we collect, use and protect your data, and your full rights under UK GDPR.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0e2d52">
+<link rel="canonical" href="https://clearedpath.co.uk/privacy.html">
+<meta property="og:type"        content="website">
+<meta property="og:title"       content="Privacy Policy - ClearedPath">
+<meta property="og:description" content="UK GDPR compliant privacy policy for the ClearedPath CV tailoring platform.">
+<meta property="og:site_name"   content="ClearedPath">
+<meta property="og:url"         content="https://clearedpath.co.uk/privacy.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css?v=2">
+<style>
+nav { background: rgba(239,247,255,.95); }
+
+/* ── HERO ── */
+.hero { margin-top: 66px; background: linear-gradient(135deg, var(--dark) 0%, #1a3f72 60%, #0e2d52 100%); padding: 5rem 5vw 4rem; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255,255,255,.06) 1.5px, transparent 1.5px); background-size: 28px 28px; }
+.hero::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 60px; background: var(--bg); clip-path: ellipse(55% 100% at 50% 100%); }
+.hero-inner { max-width: 800px; margin: 0 auto; position: relative; z-index: 1; }
+.hero-badge { display: inline-flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 20px; padding: .3rem .9rem; font-size: .72rem; font-weight: 700; letter-spacing: .1em; color: rgba(255,255,255,.8); text-transform: uppercase; margin-bottom: 1.25rem; font-family: 'Sora', sans-serif; }
+.hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2.2rem, 4vw, 3.2rem); color: white; line-height: 1.15; margin-bottom: 1rem; }
+.hero h1 em { font-style: italic; color: var(--sky); }
+.hero > .hero-inner > p { color: rgba(255,255,255,.65); font-size: .97rem; max-width: 560px; line-height: 1.75; margin-bottom: 1.5rem; }
+.hero-meta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.meta-pill { display: inline-flex; align-items: center; gap: .4rem; background: rgba(255,255,255,.1); border-radius: 20px; padding: .28rem .85rem; font-size: .75rem; font-weight: 600; color: rgba(255,255,255,.72); }
+.meta-pill.green { background: rgba(93,187,99,.22); color: #a8f0ae; }
+
+/* ── PAGE BODY ── */
+.page-body { max-width: 1100px; margin: 0 auto; padding: 3.5rem 5vw 6rem; display: grid; grid-template-columns: 220px 1fr; gap: 4rem; align-items: start; }
+
+/* ── STICKY TOC ── */
+.toc { position: sticky; top: 86px; }
+.toc-label { font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); margin-bottom: .9rem; padding-left: .75rem; font-family: 'Sora', sans-serif; }
+.toc a { display: flex; align-items: center; gap: .55rem; font-size: .82rem; color: var(--soft); text-decoration: none; padding: .42rem .75rem; border-radius: 7px; border-left: 2px solid transparent; transition: color .2s, background .2s, border-color .2s; margin-bottom: .1rem; line-height: 1.4; }
+.toc a:hover { color: var(--dark); background: rgba(74,144,217,.06); border-color: rgba(74,144,217,.28); }
+.toc a.active { color: var(--dark); font-weight: 600; background: rgba(74,144,217,.1); border-color: var(--blue); }
+.toc-num { font-size: .68rem; font-weight: 800; color: var(--soft); min-width: 16px; }
+.toc a.active .toc-num { color: var(--blue); }
+
+/* ── CONTENT ── */
+.content section { margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid var(--border); }
+.content section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.section-num { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, var(--dark), var(--blue)); color: white; font-family: 'Sora', sans-serif; font-size: .78rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.section-header h2 { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--dark); font-weight: 400; }
+.content h3 { font-family: 'Sora', sans-serif; font-size: .9rem; font-weight: 700; color: var(--dark); margin: 1.5rem 0 .65rem; display: flex; align-items: center; gap: .5rem; }
+.content h3::before { content: ''; width: 3px; height: 14px; background: var(--blue); border-radius: 2px; flex-shrink: 0; }
+.content p { font-size: .9rem; color: var(--mid); line-height: 1.82; margin-bottom: .85rem; }
+.content p:last-child { margin-bottom: 0; }
+.content a { color: var(--blue); }
+.content a:hover { color: var(--dark); }
+.content ul { list-style: none; margin: .75rem 0 1rem; display: flex; flex-direction: column; gap: .6rem; }
+.content ul li { font-size: .89rem; color: var(--mid); line-height: 1.7; display: flex; align-items: flex-start; gap: .75rem; padding: .6rem .9rem; background: rgba(74,144,217,.04); border-radius: 8px; border-left: 2px solid rgba(74,144,217,.2); }
+.content ul li::before { content: '→'; color: var(--blue); font-weight: 700; flex-shrink: 0; margin-top: .05rem; }
+.content ul li strong { color: var(--dark); }
+
+.callout { border-radius: 12px; padding: 1.1rem 1.4rem; margin: 1.25rem 0; font-size: .87rem; line-height: 1.75; }
+.callout.blue   { background: rgba(74,144,217,.08); border: 1px solid rgba(74,144,217,.22); color: var(--mid); }
+.callout.blue strong { color: var(--dark); }
+.callout.green  { background: rgba(93,187,99,.08); border: 1px solid rgba(93,187,99,.25); color: #2d6e31; }
+.callout.green strong { color: #1e4f23; }
+.callout.orange { background: rgba(244,135,75,.08); border: 1px solid rgba(244,135,75,.25); color: #8a4a20; }
+
+.rights-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; margin-top: .75rem; }
+.right-card { background: white; border: 1.5px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; transition: border-color .2s, box-shadow .2s; }
+.right-card:hover { border-color: rgba(74,144,217,.35); box-shadow: 0 4px 16px rgba(74,144,217,.08); }
+.right-card .rc-icon { font-size: 1.2rem; margin-bottom: .4rem; }
+.right-card h4 { font-family: 'Sora', sans-serif; font-size: .82rem; font-weight: 700; color: var(--dark); margin-bottom: .35rem; }
+.right-card p { font-size: .8rem; color: var(--soft); line-height: 1.6; margin: 0; }
+
+.provider-table { width: 100%; border-collapse: collapse; margin-top: .75rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.provider-table th { background: var(--dark); color: white; padding: .75rem 1rem; font-family: 'Sora', sans-serif; font-size: .72rem; font-weight: 700; text-align: left; letter-spacing: .06em; }
+.provider-table td { padding: .8rem 1rem; font-size: .85rem; color: var(--mid); border-bottom: 1px solid var(--border); background: white; }
+.provider-table tr:last-child td { border-bottom: none; }
+.provider-table tr:hover td { background: #f6faff; }
+.provider-table td:first-child { font-weight: 600; color: var(--dark); }
+
+.contact-card { background: linear-gradient(135deg, var(--dark) 0%, #1a3f72 100%); border-radius: 16px; padding: 2rem 2.25rem; color: white; margin-top: 1rem; position: relative; overflow: hidden; }
+.contact-card::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255,255,255,.05) 1.5px, transparent 1.5px); background-size: 22px 22px; }
+.contact-card-inner { position: relative; z-index: 1; }
+.contact-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.25rem; color: white; margin-bottom: .6rem; font-weight: 400; }
+.contact-card h3::before { display: none; }
+.contact-card > .contact-card-inner > p { color: rgba(255,255,255,.68); font-size: .88rem; margin-bottom: 1.25rem; }
+.contact-email-btn { display: inline-flex; align-items: center; gap: .5rem; background: var(--orange); color: white; font-weight: 700; font-size: .88rem; padding: .65rem 1.4rem; border-radius: 8px; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.contact-email-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(244,135,75,.45); color: white; }
+.contact-details { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.25rem; }
+.contact-detail { font-size: .82rem; color: rgba(255,255,255,.6); }
+.contact-detail strong { color: rgba(255,255,255,.88); display: block; margin-bottom: .15rem; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; font-family: 'Sora', sans-serif; }
+
+/* ── FOOTER ── */
+footer { background: var(--navy); padding: 4rem 5vw 2rem; }
+.footer-grid { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+.footer-brand p { font-size: .85rem; color: rgba(232,244,255,.45); line-height: 1.75; max-width: 240px; }
+.footer-col h4 { font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: rgba(232,244,255,.35); margin-bottom: 1rem; font-family: 'Sora', sans-serif; }
+.footer-col a { display: block; font-size: .85rem; color: rgba(232,244,255,.5); margin-bottom: .6rem; text-decoration: none; transition: color .2s; }
+.footer-col a:hover { color: #e8f4ff; }
+.footer-bottom { max-width: 1160px; margin: 0 auto; border-top: 1px solid rgba(232,244,255,.08); padding-top: 1.75rem; display: flex; align-items: center; justify-content: space-between; }
+.footer-bottom small { color: rgba(232,244,255,.25); font-size: .78rem; }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a { font-size: .78rem; color: rgba(232,244,255,.3); text-decoration: none; transition: color .2s; }
+.footer-bottom-links a:hover { color: rgba(232,244,255,.6); }
+
+@media (max-width: 980px) { .nav-links li:nth-child(2), .nav-links li:nth-child(3), .nav-links li:nth-child(4) { display: none; } }
+@media (max-width: 860px) { .page-body { grid-template-columns: 1fr; gap: 2rem; } .toc { display: none; } .rights-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .nav-links { display: none; } .hero { padding: 4rem 5vw 3rem; } .footer-grid { grid-template-columns: 1fr; gap: 2rem; } .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; } }
+
+/* ── MOTION ENHANCEMENTS ── */
+html { scroll-behavior: smooth; }
+.content section { scroll-margin-top: 90px; }
+
+/* ── HERO DECORATIVE GLOW LAYER ── */
+.hero-glow {
+  position: absolute; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+}
+.hero-glow-orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(70px);
+  animation: heroGlowDrift 12s ease-in-out infinite alternate;
+}
+.hero-glow-orb:nth-child(1) {
+  width: 440px; height: 440px;
+  background: radial-gradient(circle, rgba(74,144,217,.26) 0%, transparent 70%);
+  top: -100px; right: 6%;
+  animation-duration: 15s;
+  opacity: .52;
+}
+.hero-glow-orb:nth-child(2) {
+  width: 260px; height: 260px;
+  background: radial-gradient(circle, rgba(93,187,99,.2) 0%, transparent 70%);
+  bottom: 10px; left: 4%;
+  animation-duration: 19s;
+  animation-delay: -7s;
+  opacity: .38;
+}
+@keyframes heroGlowDrift {
+  0%   { transform: translateY(0px) scale(1); }
+  100% { transform: translateY(20px) scale(1.07); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow-orb { animation: none !important; }
+}
+
+/* ── TOC ACTIVE INDICATOR ── */
+.toc a { position: relative; }
+.toc a.active::after {
+  content: '';
+  position: absolute;
+  left: -2px; top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 3px; height: 70%;
+  background: var(--blue);
+  border-radius: 2px;
+  transition: transform var(--dur-base, 240ms) var(--ease-spring, cubic-bezier(.34,1.56,.64,1));
+}
+.toc a.active::after { transform: translateY(-50%) scaleY(1); }
+
+/* ── SECTION CARD FEEL (hover lift) ── */
+.content section {
+  transition: box-shadow var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1));
+  border-radius: 4px;
+}
+.content section:hover {
+  box-shadow: 0 4px 24px rgba(74,144,217,.07);
+}
+
+/* ── BACK-TO-TOP BUTTON ── */
+#backToTop {
+  position: fixed;
+  bottom: 2rem; right: 1.75rem;
+  z-index: 180;
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  background: var(--dark, #0e2d52);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 18px rgba(14,45,82,.3);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1)),
+              transform var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1)),
+              box-shadow var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1));
+  pointer-events: none;
+}
+#backToTop.visible {
+  opacity: 1; transform: translateY(0);
+  pointer-events: auto;
+}
+#backToTop:hover {
+  box-shadow: 0 8px 28px rgba(14,45,82,.45);
+  transform: translateY(-2px);
+}
+#backToTop:active { transform: scale(.93); }
+#backToTop svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">Cleared<span style="color:var(--orange)">Path</span></a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+  </ul>
+  <div class="nav-cta" id="navCta">
+    <a class="btn btn-md btn-outline" href="login.html"><span>Log in</span></a>
+    <a class="btn btn-md btn-orange" href="ats-check.html"><span>Check my score free</span></a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-glow" aria-hidden="true">
+    <div class="hero-glow-orb"></div>
+    <div class="hero-glow-orb"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-badge" data-enter="fade" style="--enter-delay:0ms">🔒 Privacy Policy</div>
+    <h1 data-enter style="--enter-delay:80ms">Your data, your <em>rights</em></h1>
+    <p data-enter style="--enter-delay:180ms">We believe privacy is a right, not a feature. This page explains clearly and honestly what data we collect, how we use it, and the full control you have over it.</p>
+    <div class="hero-meta" data-enter="fade" style="--enter-delay:280ms">
+      <span class="meta-pill green">✓ UK GDPR Compliant</span>
+      <span class="meta-pill">📅 Last updated: 10 April 2026</span>
+      <span class="meta-pill">🏢 ClearedPath Ltd, England &amp; Wales</span>
+    </div>
+  </div>
+</div>
+
+<div class="page-body">
+
+  <aside class="toc" data-enter="fade" style="--enter-delay:340ms">
+    <div class="toc-label">Contents</div>
+    <a href="#s1"><span class="toc-num">01</span> Who we are</a>
+    <a href="#s2"><span class="toc-num">02</span> What we collect</a>
+    <a href="#s3"><span class="toc-num">03</span> How we use it</a>
+    <a href="#s4"><span class="toc-num">04</span> Legal basis</a>
+    <a href="#s5"><span class="toc-num">05</span> Sharing your data</a>
+    <a href="#s6"><span class="toc-num">06</span> Data retention</a>
+    <a href="#s7"><span class="toc-num">07</span> Your rights</a>
+    <a href="#s8"><span class="toc-num">08</span> Cookies</a>
+    <a href="#s9"><span class="toc-num">09</span> Security</a>
+    <a href="#s10"><span class="toc-num">10</span> International transfers</a>
+    <a href="#s11"><span class="toc-num">11</span> Children</a>
+    <a href="#s12"><span class="toc-num">12</span> Changes</a>
+    <a href="#s13"><span class="toc-num">13</span> Contact us</a>
+  </aside>
+
+  <div class="content">
+
+    <section id="s1">
+      <div class="section-header" data-reveal="fade"><div class="section-num">01</div><h2>Who we are</h2></div>
+      <p>ClearedPath Ltd ("ClearedPath", "we", "us") is a company registered in England and Wales. We operate the ClearedPath platform at clearedpath.co.uk, a CV tailoring and job application tool built for the UK job market.</p>
+      <p>For the purposes of UK GDPR and the Data Protection Act 2018, ClearedPath Ltd is the <strong>data controller</strong> of your personal data.</p>
+      <div class="callout blue"><strong>Registered details:</strong> ClearedPath Ltd · England &amp; Wales · ICO Registration: [Number] · Data queries: <a href="mailto:privacy@clearedpath.co.uk">privacy@clearedpath.co.uk</a></div>
+    </section>
+
+    <section id="s2">
+      <div class="section-header" data-reveal="fade"><div class="section-num">02</div><h2>What we collect</h2></div>
+      <h3>Data you give us directly</h3>
+      <ul>
+        <li><strong>Account details</strong>: your name, email address, and password when you register.</li>
+        <li><strong>Career &amp; professional data</strong>: your work history, education, skills, and achievements that you add to your profile.</li>
+        <li><strong>CV files</strong>: PDFs or documents you upload for profile extraction or match analysis.</li>
+        <li><strong>Job descriptions</strong>: postings you submit for match scoring and CV generation.</li>
+        <li><strong>Support messages</strong>: any communications you send to our team.</li>
+        <li><strong>Billing name &amp; address</strong>: payment card details are handled directly by Stripe and never stored on our servers.</li>
+      </ul>
+      <h3>Data collected automatically</h3>
+      <ul>
+        <li><strong>Usage data</strong>: pages visited, features used, and session duration.</li>
+        <li><strong>Technical data</strong>: IP address, browser type, operating system, and device identifiers.</li>
+        <li><strong>Cookies</strong>: see Section 8 for full details.</li>
+      </ul>
+      <div class="callout blue"><strong>Note on Google Sign-In:</strong> ClearedPath does not currently offer Google Sign-In. If we introduce it in future, this policy will be updated and you will be notified before it takes effect.</div>
+    </section>
+
+    <section id="s3">
+      <div class="section-header" data-reveal="fade"><div class="section-num">03</div><h2>How we use your data</h2></div>
+      <ul>
+        <li><strong>To provide the service</strong>: generate tailored CVs, run match analyses, and power all ClearedPath features.</li>
+        <li><strong>To manage your account</strong>: create and maintain your profile, authenticate your identity, and process payments.</li>
+        <li><strong>To improve the product</strong>: analyse anonymised, aggregated usage patterns. We do not use your personal career data to train models without your explicit consent.</li>
+        <li><strong>To communicate with you</strong>: send service updates, security alerts, and respond to support requests. Marketing emails only if you opt in. Unsubscribe any time.</li>
+        <li><strong>To meet legal obligations</strong>: maintain records as required by law and respond to lawful authority requests.</li>
+      </ul>
+      <div class="callout green">✅ <strong>We will never</strong> sell your personal data, use your career history to serve you third-party ads, or share your data with recruiters or employers without your explicit instruction.</div>
+    </section>
+
+    <section id="s4">
+      <div class="section-header" data-reveal="fade"><div class="section-num">04</div><h2>Legal basis for processing</h2></div>
+      <p>Under UK GDPR we rely on the following legal bases:</p>
+      <ul>
+        <li><strong>Contract (Art. 6(1)(b))</strong>: processing needed to deliver the ClearedPath service you have signed up for.</li>
+        <li><strong>Legitimate interests (Art. 6(1)(f))</strong>: improving our product, preventing fraud, and maintaining platform security where these do not override your rights.</li>
+        <li><strong>Legal obligation (Art. 6(1)(c))</strong>: where law requires us to process or retain data.</li>
+        <li><strong>Consent (Art. 6(1)(a))</strong>: for optional communications such as marketing emails or non-essential cookies. You may withdraw consent at any time.</li>
+      </ul>
+    </section>
+
+    <section id="s5">
+      <div class="section-header" data-reveal="fade"><div class="section-num">05</div><h2>Sharing your data</h2></div>
+      <p>We do not sell or rent your data. We only share it with the trusted providers below, each bound by strict data processing agreements:</p>
+      <table class="provider-table">
+        <thead><tr><th>Provider</th><th>Purpose</th><th>Data location</th></tr></thead>
+        <tbody>
+          <tr><td>Stripe</td><td>Payment processing</td><td>UK / EU</td></tr>
+          <tr><td>Supabase</td><td>Database &amp; authentication</td><td>EU (eu-central-1)</td></tr>
+          <tr><td>Anthropic</td><td>Model inference for CV generation</td><td>US (IDTA)</td></tr>
+          <tr><td>Postmark / SendGrid</td><td>Transactional email delivery</td><td>EU</td></tr>
+          <tr><td>Analytics provider</td><td>Anonymised usage analytics only</td><td>EU</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1rem">We may also disclose data if required by law, court order, or a competent regulatory authority.</p>
+    </section>
+
+    <section id="s6">
+      <div class="section-header" data-reveal="fade"><div class="section-num">06</div><h2>Data retention</h2></div>
+      <ul>
+        <li><strong>Account data</strong>: kept while your account is active, plus 30 days after deletion to allow recovery.</li>
+        <li><strong>Career &amp; CV data</strong>: deleted immediately on your request or within 30 days of account closure.</li>
+        <li><strong>Payment records</strong>: retained 7 years as required by HMRC regulations.</li>
+        <li><strong>Support communications</strong>: kept for 2 years from the date of last contact.</li>
+        <li><strong>Anonymised analytics</strong>: may be retained indefinitely as they cannot identify you.</li>
+      </ul>
+      <div class="callout blue">You can request deletion of all your data at any time in <strong>Account → Settings → Delete my data</strong>, or by emailing <a href="mailto:privacy@clearedpath.co.uk">privacy@clearedpath.co.uk</a>.</div>
+    </section>
+
+    <span id="gdpr" style="display:block;height:0;visibility:hidden"></span>
+    <section id="s7">
+      <div class="section-header" data-reveal="fade"><div class="section-num">07</div><h2>Your rights under UK GDPR</h2></div>
+      <p>As a UK resident you have the following rights. To exercise any of them, email <a href="mailto:privacy@clearedpath.co.uk">privacy@clearedpath.co.uk</a>. We respond within 30 days.</p>
+      <div class="rights-grid" data-reveal-group>
+        <div class="right-card" data-reveal="up" data-tilt><div class="rc-icon">📋</div><h4>Right of access</h4><p>Request a copy of all personal data we hold about you.</p></div>
+        <div class="right-card" data-reveal="up" data-tilt><div class="rc-icon">✏️</div><h4>Right to rectification</h4><p>Ask us to correct inaccurate or incomplete data.</p></div>
+        <div class="right-card" data-reveal="up" data-tilt><div class="rc-icon">🗑️</div><h4>Right to erasure</h4><p>Request deletion of your data where there is no compelling reason to keep it.</p></div>
+        <div class="right-card" data-reveal="up" data-tilt><div class="rc-icon">⏸️</div><h4>Right to restrict</h4><p>Ask us to pause processing of your data in certain circumstances.</p></div>
+        <div class="right-card" data-reveal="up" data-tilt><div class="rc-icon">📦</div><h4>Right to portability</h4><p>Receive your data in a structured, machine-readable format.</p></div>
+        <div class="right-card" data-reveal="up" data-tilt><div class="rc-icon">🚫</div><h4>Right to object</h4><p>Object to processing based on legitimate interests or for direct marketing.</p></div>
+      </div>
+      <div class="callout orange" style="margin-top:1.25rem">⚠️ If you are unhappy with how we handle your data, you have the right to complain to the <strong>Information Commissioner's Office (ICO)</strong> at <a href="https://ico.org.uk" target="_blank" rel="noopener" style="color:inherit;font-weight:700">ico.org.uk</a> or on <strong>0303 123 1113</strong>.</div>
+    </section>
+
+    <section id="s8">
+      <div class="section-header" data-reveal="fade"><div class="section-num">08</div><h2>Cookies</h2></div>
+      <h3>Essential cookies</h3>
+      <p>Required for the platform to function: session authentication, security tokens, and your cookie preferences. These cannot be disabled.</p>
+      <h3>Analytics cookies</h3>
+      <p>With your consent, we use anonymised analytics to understand how users interact with ClearedPath. We do not use these to identify individuals.</p>
+      <h3>Managing cookies</h3>
+      <p>Control non-essential cookies via the banner when you first visit, or update preferences any time in <strong>Account → Settings → Cookie preferences</strong> or your browser settings. Our full <a href="cookies.html">Cookie Policy</a> is available separately.</p>
+    </section>
+
+    <section id="s9">
+      <div class="section-header" data-reveal="fade"><div class="section-num">09</div><h2>Security</h2></div>
+      <p>We take the security of your data seriously and implement appropriate technical and organisational measures:</p>
+      <ul>
+        <li><strong>TLS encryption</strong>: for all data in transit.</li>
+        <li><strong>AES-256 encryption</strong>: for sensitive data at rest.</li>
+        <li><strong>Row-level security</strong>: database policies ensure users can only access their own data.</li>
+        <li><strong>Role-based access controls</strong>: only authorised staff can access personal data.</li>
+        <li><strong>Regular security audits</strong> and automated vulnerability scanning.</li>
+        <li><strong>Automated backups</strong>: on secure, monitored cloud infrastructure.</li>
+      </ul>
+      <div class="callout blue">In the event of a data breach that poses a risk to your rights and freedoms, we will notify you and the ICO within <strong>72 hours</strong> as required by UK GDPR.</div>
+    </section>
+
+    <section id="s10">
+      <div class="section-header" data-reveal="fade"><div class="section-num">10</div><h2>International data transfers</h2></div>
+      <p>Some of our third-party providers may process your data outside the UK or EEA. For example, Anthropic (model inference) is based in the US. Where this occurs, we ensure appropriate safeguards are in place, such as the UK International Data Transfer Agreement (IDTA), to protect your data to UK GDPR standards.</p>
+    </section>
+
+    <section id="s11">
+      <div class="section-header" data-reveal="fade"><div class="section-num">11</div><h2>Children's data</h2></div>
+      <p>ClearedPath is not intended for anyone under the age of 16. We do not knowingly collect personal data from children. If you believe a child has provided us with personal data, please contact us immediately at <a href="mailto:privacy@clearedpath.co.uk">privacy@clearedpath.co.uk</a> and we will delete it promptly.</p>
+    </section>
+
+    <section id="s12">
+      <div class="section-header" data-reveal="fade"><div class="section-num">12</div><h2>Changes to this policy</h2></div>
+      <p>We may update this Privacy Policy from time to time to reflect changes in our practices, legal requirements, or new features. We will notify you of any material changes by email or a prominent in-app notice at least <strong>14 days</strong> before the change takes effect.</p>
+      <p>The "Last updated" date at the top of this page shows when it was last revised. Continued use of ClearedPath after the effective date constitutes acceptance of the updated policy.</p>
+    </section>
+
+    <section id="s13">
+      <div class="section-header" data-reveal="fade"><div class="section-num">13</div><h2>Contact us</h2></div>
+      <p>Questions, concerns, or requests about this policy or your personal data? We aim to respond within <strong>5 working days</strong>.</p>
+      <div class="contact-card">
+        <div class="contact-card-inner">
+          <h3>Get in touch with our privacy team</h3>
+          <p>We take every data request seriously and will always give you a clear, helpful response.</p>
+          <a class="contact-email-btn" href="mailto:privacy@clearedpath.co.uk">✉ privacy@clearedpath.co.uk</a>
+          <div class="contact-details">
+            <div class="contact-detail"><strong>Post</strong>ClearedPath Ltd · England, United Kingdom</div>
+            <div class="contact-detail"><strong>Response time</strong>5 working days</div>
+            <div class="contact-detail"><strong>ICO complaints</strong><a href="https://ico.org.uk" target="_blank" rel="noopener" style="color:rgba(255,255,255,.7)">ico.org.uk</a><br>0303 123 1113</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="/" style="color:#e8f4ff;font-family:'DM Serif Display',serif;font-size:1.65rem;letter-spacing:-.01em;display:block;margin-bottom:1rem;text-decoration:none">Cleared<span style="color:var(--orange)">Path</span></a>
+      <p>CV tailoring and application tools built for the UK job market.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="ats-check.html">CV Match Score</a>
+      <a href="ats-check.html">CV Upgrade</a>
+      <a href="tailor.html">Cover Letter</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="login.html#signup">Sign up free</a>
+      <a href="login.html">Log in</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="careers.html">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="cookies.html">Cookie Policy</a>
+      <a href="privacy.html#gdpr">GDPR Rights</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <small>© 2026 ClearedPath Ltd. Registered in England &amp; Wales. All rights reserved.</small>
+    <div class="footer-bottom-links">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="cookies.html">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<script src="assets/shared.js?v=2"></script>
+<script>
+(function () {
+  'use strict';
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── TOC scroll-spy via IntersectionObserver ──────────────────────
+  var sections = document.querySelectorAll('.content section[id]');
+  var tocLinks = document.querySelectorAll('.toc a');
+
+  if (sections.length && tocLinks.length) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, {
+      rootMargin: '-10% 0px -80% 0px',
+      threshold: 0
+    });
+
+    sections.forEach(function (s) { observer.observe(s); });
+
+    // Set first section active on load
+    if (sections[0]) {
+      tocLinks.forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + sections[0].id);
+      });
+    }
+  }
+
+  // ── Back-to-top button ───────────────────────────────────────────
+  var btn = document.getElementById('backToTop');
+  if (btn) {
+    var rafPending = false;
+    window.addEventListener('scroll', function () {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(function () {
+        rafPending = false;
+        btn.classList.toggle('visible', window.scrollY > 400);
+      });
+    }, { passive: true });
+
+    btn.addEventListener('click', function () {
+      if (prefersReduced) {
+        window.scrollTo(0, 0);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  }
+
+  // ── Auth nav swap ────────────────────────────────────────────────
+  try {
+    var raw = localStorage.getItem('clearpath_session');
+    if (raw) {
+      var session = JSON.parse(raw);
+      if (session && session.access_token) {
+        var exp = session.expires_at || 0;
+        if (!exp || Math.floor(Date.now() / 1000) <= exp) {
+          var navCta = document.getElementById('navCta');
+          if (navCta) {
+            navCta.innerHTML = '<a class="btn btn-md btn-orange" href="dashboard.html"><span>Dashboard</span><span class="arrow">→</span></a>';
+          }
+        }
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

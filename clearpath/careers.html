@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careers - ClearedPath | Come Help Us Level the Playing Field</title>
+<meta name="description" content="Work at ClearedPath. We're building tools that give every UK job seeker a fair shot against automated screening. Not currently hiring, but we'd love to hear from you.">
+<meta name="author" content="ClearedPath Ltd">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0e2d52">
+<link rel="canonical" href="https://clearedpath.co.uk/careers.html">
+<meta property="og:type"        content="website">
+<meta property="og:title"       content="Careers - ClearedPath">
+<meta property="og:description" content="We're building tools that give every UK job seeker a fair shot against automated screening. Leave your email and we'll reach out when we have roles.">
+<meta property="og:url"         content="https://clearedpath.co.uk/careers.html">
+<meta property="og:site_name"   content="ClearedPath">
+<meta property="og:locale"      content="en_GB">
+<meta property="og:image"       content="https://clearedpath.co.uk/assets/og-image.jpg">
+<meta name="twitter:card"        content="summary">
+<meta name="twitter:title"       content="Careers - ClearedPath">
+<meta name="twitter:description" content="Not currently hiring but we'd love to hear from you. Leave your email for when we're ready to grow the team.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css?v=2">
+
+<style>
+body { background: var(--bg); }
+
+/* ── HERO ──────────────────────────────────────────────────────────── */
+.careers-hero {
+  background: linear-gradient(135deg, #0a1e3c 0%, var(--dark) 55%, #0e2d52 100%);
+  padding: 5.5rem 5vw 6rem;
+  margin-top: 68px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.careers-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.05) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+.careers-hero::after {
+  content: '';
+  position: absolute; bottom: -2px; left: 0; right: 0;
+  height: 64px;
+  background: var(--bg);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+.hero-glow {
+  position: absolute; top: -20%; right: -10%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(74,144,217,.18) 0%, transparent 65%);
+  pointer-events: none;
+}
+.careers-hero-inner {
+  position: relative; z-index: 1;
+  max-width: 620px; margin: 0 auto;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: .45rem;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 20px; padding: .3rem .9rem;
+  font-size: .7rem; font-weight: 700; letter-spacing: .12em;
+  color: rgba(255,255,255,.75); text-transform: uppercase;
+  margin-bottom: 1.25rem; font-family: 'Sora', sans-serif;
+  display: inline-block;
+}
+.careers-hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1.12; margin-bottom: .85rem;
+}
+/* Line 1: white */
+.hero-line-1 { color: white; display: block; }
+/* Line 2: orange per Concept 1 */
+.hero-line-2 { color: var(--orange); display: block; }
+.careers-hero .hero-sub {
+  color: rgba(255,255,255,.62);
+  font-size: .97rem; line-height: 1.78;
+  max-width: 480px; margin: 0 auto 2.25rem;
+}
+
+/* Embedded email capture card */
+.hero-capture-card {
+  background: white;
+  border-radius: 18px;
+  padding: 2rem 2.25rem;
+  max-width: 480px;
+  margin: 0 auto;
+  box-shadow: 0 16px 48px rgba(0,0,0,.25);
+  text-align: left;
+}
+.capture-card-label {
+  font-family: 'Sora', sans-serif;
+  font-size: .82rem; font-weight: 700;
+  color: var(--dark); margin-bottom: 1rem;
+  line-height: 1.5;
+}
+.notify-row {
+  display: flex; gap: .65rem;
+}
+.notify-input {
+  flex: 1; min-width: 0;
+  padding: .78rem 1rem; border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif; font-size: .9rem; color: var(--dark);
+  outline: none; transition: border-color .18s, box-shadow .18s;
+}
+.notify-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(74,144,217,.12);
+  background: white;
+}
+.notify-input.err { border-color: var(--red); box-shadow: 0 0 0 3px rgba(224,90,90,.1); }
+.btn-notify {
+  font-family: 'Sora', sans-serif; font-size: .88rem; font-weight: 700;
+  padding: .78rem 1.35rem; border-radius: 10px; border: none;
+  background: var(--orange); color: white; cursor: pointer;
+  white-space: nowrap; transition: background .18s, transform .15s, box-shadow .18s;
+  flex-shrink: 0;
+}
+.btn-notify:hover { background: #e07540; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(244,135,75,.38); }
+.btn-notify:disabled { opacity: .58; cursor: not-allowed; transform: none; box-shadow: none; }
+.capture-note {
+  font-size: .74rem; color: var(--soft);
+  margin-top: .65rem; display: flex; align-items: center; gap: .35rem;
+}
+.notify-success {
+  display: none; font-size: .88rem; color: var(--green);
+  font-weight: 600; margin-top: .75rem;
+}
+.notify-err-msg {
+  display: none; font-size: .78rem; color: #a03030; margin-top: .45rem;
+}
+
+/* ── VALUES ────────────────────────────────────────────────────────── */
+.values-section { padding: 5.5rem 5vw; background: white; }
+.values-inner { max-width: 900px; margin: 0 auto; }
+.values-header { text-align: center; margin-bottom: 3.5rem; }
+.values-eyebrow {
+  font-size: .7rem; font-weight: 800; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--blue);
+  font-family: 'Sora', sans-serif; margin-bottom: .7rem; display: block;
+}
+.values-header h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.85rem; color: var(--dark); margin-bottom: .75rem;
+}
+.values-header p {
+  font-size: .93rem; color: var(--mid);
+  max-width: 420px; margin: 0 auto; line-height: 1.72;
+}
+.values-accent {
+  width: 48px; height: 3px;
+  background: var(--orange); border-radius: 2px;
+  margin: .85rem auto 0;
+}
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.value-item {
+  text-align: center;
+  padding: 1.85rem 1.25rem;
+  border-radius: 18px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  transition: transform .2s, box-shadow .2s;
+}
+.value-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(27,79,138,.1);
+}
+.value-icon-circle {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: white; border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin: 0 auto 1.1rem;
+  box-shadow: 0 2px 10px rgba(27,79,138,.06);
+  transition: border-color .18s;
+}
+.value-item:hover .value-icon-circle { border-color: rgba(74,144,217,.35); }
+.value-item h4 {
+  font-family: 'Sora', sans-serif;
+  font-size: .88rem; font-weight: 800;
+  color: var(--dark); margin-bottom: .55rem;
+}
+.value-item p { font-size: .82rem; color: var(--mid); line-height: 1.68; }
+
+/* ── HERO GLOW PARALLAX ──────────────────────────────────────────── */
+.hero-glow { will-change: transform; }
+
+/* ── CAPTURE CARD ENTRANCE ────────────────────────────────────────── */
+/* The card uses data-enter="scale" — base scale reset handled by shared.css */
+
+/* ── VALUE CARD HOVER ─────────────────────────────────────────────── */
+/* .card from shared.css handles lift + border glow; keep local hover rules
+   only for the icon circle colour shift */
+.value-item:hover .value-icon-circle {
+  border-color: rgba(74,144,217,.45);
+  box-shadow: 0 4px 16px rgba(74,144,217,.15);
+}
+
+/* ── FOOTER ────────────────────────────────────────────────────────── */
+footer { background: var(--navy); padding: 4rem 5vw 2rem; }
+.footer-grid { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+.footer-brand p { font-size: .85rem; color: rgba(232,244,255,.45); line-height: 1.75; max-width: 240px; }
+.footer-col h4 { font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: rgba(232,244,255,.35); margin-bottom: 1rem; font-family: 'Sora', sans-serif; }
+.footer-col a { display: block; font-size: .85rem; color: rgba(232,244,255,.5); margin-bottom: .6rem; text-decoration: none; transition: color .2s; }
+.footer-col a:hover { color: #e8f4ff; }
+.footer-bottom { max-width: 1160px; margin: 0 auto; border-top: 1px solid rgba(232,244,255,.08); padding-top: 1.75rem; display: flex; align-items: center; justify-content: space-between; }
+.footer-bottom small { color: rgba(232,244,255,.25); font-size: .78rem; }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a { font-size: .78rem; color: rgba(232,244,255,.3); text-decoration: none; transition: color .2s; }
+.footer-bottom-links a:hover { color: rgba(232,244,255,.6); }
+
+/* ── RESPONSIVE ────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .values-grid { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+}
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .values-grid { grid-template-columns: 1fr; }
+  .notify-row { flex-direction: column; }
+  .hero-capture-card { padding: 1.5rem; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+  .footer-bottom-links { justify-content: center; }
+}
+@media (max-width: 980px) { .nav-links li:nth-child(n+4) { display: none; } }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">Cleared<span style="color:var(--orange)">Path</span></a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="careers.html" class="active">Careers</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+  </ul>
+  <div class="nav-cta" id="navCta">
+    <a class="btn btn-md btn-outline" href="login.html"><span>Log in</span></a>
+    <a class="btn btn-md btn-orange" href="ats-check.html"><span>Check my CV score</span></a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="careers-hero">
+  <div class="hero-glow parallax-slow" aria-hidden="true"></div>
+  <div class="careers-hero-inner">
+    <div class="hero-badge" data-enter style="--enter-delay:0ms">We're hiring&hellip; soon</div>
+    <h1>
+      <span class="hero-line-1" data-enter style="--enter-delay:100ms">We're not hiring right now.</span>
+      <span class="hero-line-2" data-enter style="--enter-delay:190ms">But we'd love to hear from you.</span>
+    </h1>
+    <p class="hero-sub" data-enter style="--enter-delay:300ms">We're building tools that give every UK job seeker a fair shot against automated screening. When we grow the team, we want people who care about that mission.</p>
+
+    <!-- Embedded capture card (Concept 1) -->
+    <div class="hero-capture-card" data-enter="scale" style="--enter-delay:420ms">
+      <p class="capture-card-label">Join the waitlist and we'll reach out when we have opportunities.</p>
+      <div class="notify-row">
+        <input class="notify-input" id="notifyEmail" type="email"
+          placeholder="Enter your email address" autocomplete="email"
+          aria-label="Email address">
+        <button class="btn-notify" id="notifyBtn" onclick="notifyMe()">Keep Me Updated</button>
+      </div>
+      <p class="capture-note">
+        <span aria-hidden="true">&#128274;</span>
+        No spam. Unsubscribe anytime.
+      </p>
+      <p class="notify-success" id="notifySuccess" role="status">
+        &#10003; We'll be in touch when roles open up!
+      </p>
+      <p class="notify-err-msg" id="notifyErr" role="alert">
+        Please enter a valid email address.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ── VALUES ── -->
+<section class="values-section">
+  <div class="values-inner">
+    <div class="values-header" data-reveal="fade">
+      <span class="values-eyebrow">What we stand for</span>
+      <h2>What We Care About</h2>
+      <p>When we do hire, these are the things that matter. If they resonate, you'll probably fit right in.</p>
+      <div class="values-accent" aria-hidden="true"></div>
+    </div>
+    <div class="values-grid" data-reveal-group>
+      <div class="value-item card" data-reveal="up">
+        <div class="value-icon-circle" aria-hidden="true">&#128101;</div>
+        <h4>People First</h4>
+        <p>We build for job seekers because we've been in their shoes. Their success is our north star.</p>
+      </div>
+      <div class="value-item card" data-reveal="up">
+        <div class="value-icon-circle" aria-hidden="true">&#9878;&#65039;</div>
+        <h4>Fairness</h4>
+        <p>We level the playing field against broken, outdated systems. Everyone deserves a fair shot.</p>
+      </div>
+      <div class="value-item card" data-reveal="up">
+        <div class="value-icon-circle" aria-hidden="true">&#127919;</div>
+        <h4>Impact</h4>
+        <p>Every feature we build has one goal: better outcomes. We measure ourselves by how much we actually help.</p>
+      </div>
+      <div class="value-item card" data-reveal="up">
+        <div class="value-icon-circle" aria-hidden="true">&#128274;</div>
+        <h4>Integrity</h4>
+        <p>We do the right thing with your data and your trust. No hidden agendas, no hype. Just the truth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="/" style="font-family:'DM Serif Display',serif;font-size:1.65rem;letter-spacing:-.01em;color:#e8f4ff;text-decoration:none;display:block;margin-bottom:1rem">Cleared<span style="color:var(--orange)">Path</span></a>
+      <p>CV tailoring and application tools built for the UK job market.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="ats-check.html">CV Match Score</a>
+      <a href="tailor.html">Cover Letter</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="login.html#signup">Sign up free</a>
+      <a href="login.html">Log in</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="careers.html">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="cookies.html">Cookie Policy</a>
+      <a href="privacy.html#gdpr">GDPR Rights</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <small>&copy; 2026 ClearedPath Ltd. Registered in England &amp; Wales. All rights reserved.</small>
+    <div class="footer-bottom-links">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="cookies.html">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/shared.js?v=2"></script>
+<script>
+'use strict'
+
+function notifyMe() {
+  const input  = document.getElementById('notifyEmail')
+  const errEl  = document.getElementById('notifyErr')
+  const okEl   = document.getElementById('notifySuccess')
+  const email  = input.value.trim()
+
+  errEl.style.display = 'none'
+  input.classList.remove('err')
+
+  if (!email || !/\S+@\S+\.\S+/.test(email)) {
+    input.classList.add('err')
+    errEl.style.display = 'block'
+    input.focus()
+    return
+  }
+
+  // TODO: wire to email capture endpoint (Mailchimp, Resend, etc.)
+  okEl.style.display = 'block'
+  input.value = ''
+  const btn = document.getElementById('notifyBtn')
+  btn.disabled = true
+  btn.textContent = 'Done ✓'
+}
+
+document.getElementById('notifyEmail').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') notifyMe()
+})
+</script>
+
+<script src="env.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script src="assets/auth.js"></script>
+<script>
+;(async () => {
+  if (!window.AUTH) return
+  const token = await AUTH.getValidToken()
+  if (!token) return
+  const navCta = document.getElementById('navCta')
+  if (navCta) {
+    navCta.innerHTML =
+      '<a class="btn btn-md btn-orange" href="dashboard.html"><span>Dashboard</span><span class="arrow">→</span></a>'
+  }
+})()
+</script>
+<script src="assets/nav.js"></script>
+<script>ClearNav.init({ active: 'careers' })</script>
+</body>
+</html>

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cover Letter | ClearedPath | Write a Personalised Cover Letter for Any UK Job</title>
+<meta name="description" content="Write a personalised cover letter for any UK job using your real experience. Targeted to the company and role. Sounds like you, not a template.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://clearedpath.co.uk/tailor.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cover Letter | ClearedPath">
+<meta property="og:description" content="Personalised cover letters for any UK job. Powered by your career profile.">
+<meta property="og:site_name" content="ClearedPath">
+<meta property="og:url" content="https://clearedpath.co.uk/tailor.html">
+<meta name="theme-color" content="#0e2d52">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://ivcnlmrnkvphcdwnplyx.supabase.co" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css?v=2">
+
+<script src="env.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+
+<style>
+body { background: var(--bg); }
+.app-sidebar .pro-pill { background: linear-gradient(135deg, var(--blue), var(--sky)); }
+.app-sidebar .pro-pill:hover { box-shadow: 0 6px 18px rgba(74,144,217,.4); }
+
+/* ── PAGE HEADER ── */
+.page-header { margin-bottom: 1.75rem; }
+.page-eyebrow {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: rgba(123,82,171,.1); border: 1px solid rgba(123,82,171,.22);
+  border-radius: 20px; padding: .32rem .9rem; margin-bottom: .85rem;
+}
+.page-eyebrow span { font-size: .7rem; font-weight: 700; color: #7b52ab; letter-spacing: .08em; text-transform: uppercase; font-family: 'Sora', sans-serif; }
+.page-header h1 { font-family: 'DM Serif Display', serif; font-size: 1.85rem; color: var(--dark); margin-bottom: .45rem; line-height: 1.2; }
+.page-header h1 em { color: #9b72cb; font-style: italic; }
+.page-header p { font-size: .95rem; color: var(--soft); max-width: 500px; line-height: 1.72; }
+
+/* ── LAYOUT ── */
+.tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+
+/* ── CARDS ── */
+.card { background: white; border-radius: 16px; border: 1.5px solid rgba(74,144,217,.14); overflow: hidden; box-shadow: 0 4px 20px rgba(27,79,138,.05); margin-bottom: 1.25rem; }
+.card:last-child { margin-bottom: 0; }
+.card-head { padding: 1.1rem 1.5rem; border-bottom: 1.5px solid rgba(74,144,217,.1); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.card-head-left { display: flex; align-items: center; gap: .75rem; }
+.card-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(74,144,217,.1); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+.card-head h2 { font-size: .96rem; font-family: 'Sora', sans-serif; font-weight: 700; color: var(--dark); }
+.card-head p { font-size: .76rem; color: var(--soft); margin-top: .1rem; }
+.card-body { padding: 1.5rem; }
+
+/* Section numbering */
+.section-num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #7b52ab; color: white; font-family: 'Sora', sans-serif; font-size: .68rem; font-weight: 800; flex-shrink: 0; }
+
+/* ── FORMS ── */
+label.field-label { display: block; font-size: .73rem; font-weight: 700; color: var(--mid); margin-bottom: .42rem; letter-spacing: .06em; text-transform: uppercase; font-family: 'Sora', sans-serif; }
+.form-input, .form-textarea {
+  width: 100%; padding: .78rem 1rem; border-radius: 9px;
+  border: 1.5px solid rgba(74,144,217,.2); background: var(--bg);
+  font-family: 'DM Sans', sans-serif; font-size: .95rem; color: var(--dark);
+  outline: none; transition: border-color .2s, box-shadow .2s, background .2s;
+  box-sizing: border-box; -webkit-appearance: none; appearance: none;
+}
+.form-input:focus, .form-textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(74,144,217,.1); background: white; }
+.form-textarea { resize: vertical; line-height: 1.72; }
+.form-group { margin-bottom: 1.1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.1rem; }
+.char-count { font-size: .76rem; color: var(--soft); text-align: right; margin-top: .35rem; }
+
+/* ── PROFILE PREVIEW ── */
+.profile-preview { background: var(--bg); border-radius: 10px; border: 1px solid var(--border); padding: 1rem 1.25rem; font-size: .9rem; color: var(--mid); line-height: 1.65; }
+.profile-preview h4 { font-size: .69rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); margin-bottom: .45rem; font-family: 'Sora', sans-serif; }
+.skill-chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .4rem; }
+.skill-chip { font-size: .76rem; font-weight: 700; padding: .22rem .68rem; border-radius: 20px; background: rgba(74,144,217,.1); color: var(--dark); }
+.no-profile-warn {
+  background: rgba(244,135,75,.07); border: 1px solid rgba(244,135,75,.28);
+  border-radius: 10px; padding: .9rem 1.1rem; font-size: .88rem; color: #8a4a20;
+  display: flex; align-items: flex-start; gap: .65rem; flex-wrap: wrap; line-height: 1.6;
+}
+.no-profile-warn a { color: var(--orange); font-weight: 700; text-decoration: none; }
+
+/* ── GENERATE BUTTON ── */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shine-once { 0% { left: -100%; opacity: 0; } 5% { opacity: 1; } 60%, 100% { left: 160%; opacity: 0; } }
+
+.btn-generate {
+  width: 100%; padding: .98rem; border-radius: 12px; border: none; cursor: pointer;
+  font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 800; color: white;
+  position: relative; overflow: hidden;
+  transition: transform var(--dur-base) var(--ease-spring),
+              box-shadow var(--dur-base) var(--ease-smooth),
+              background-position var(--dur-slow) var(--ease-smooth),
+              opacity var(--dur-base) var(--ease-smooth);
+  display: flex; align-items: center; justify-content: center; gap: .6rem;
+  margin-top: 1.25rem;
+  background: linear-gradient(90deg, #7b52ab 0%, #9b72cb 50%, #7b52ab 100%);
+  background-size: 200% auto;
+  touch-action: manipulation;
+  box-shadow: 0 4px 16px rgba(123,82,171,.22);
+}
+/* shine fires only on hover, once per hover entry */
+.btn-generate::after {
+  content: ''; position: absolute; top: -50%; left: -100%; width: 38%; height: 200%;
+  background: rgba(255,255,255,.22); transform: skewX(-20deg);
+  opacity: 0; pointer-events: none;
+}
+.btn-generate:not(:disabled):hover::after { animation: shine-once .65s var(--ease-out-expo) forwards; }
+.btn-generate:not(:disabled):hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 14px 32px rgba(123,82,171,.42);
+  background-position: right center;
+}
+.btn-generate:not(:disabled):active { transform: translateY(0) scale(.97); box-shadow: 0 4px 12px rgba(123,82,171,.28); }
+.btn-generate:disabled { opacity: .6; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* loading pulse on the button bg while generating */
+.btn-generate.is-loading {
+  background: linear-gradient(90deg, #6a3f9a 0%, #9b72cb 50%, #6a3f9a 100%);
+  background-size: 200% auto;
+  animation: btn-loading-shift 1.4s var(--ease-smooth) infinite alternate;
+}
+@keyframes btn-loading-shift { from { background-position: 0% center; } to { background-position: 100% center; } }
+
+/* done flash: brief scale pop when result arrives */
+.btn-generate.is-done {
+  animation: btn-done-pop .38s var(--ease-spring) forwards;
+}
+@keyframes btn-done-pop { 0% { transform: scale(1); } 45% { transform: scale(1.04); } 100% { transform: scale(1); } }
+
+.spinner { width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,.3); border-top-color: white; border-radius: 50%; animation: spin .7s linear infinite; }
+.privacy-note { font-size: .76rem; color: var(--soft); text-align: center; margin-top: .75rem; }
+
+/* ── OUTPUT ── */
+.output-area { background: var(--bg); border-radius: 12px; border: 1px solid var(--border); padding: 1.5rem; font-size: .93rem; line-height: 1.85; color: var(--dark); white-space: pre-wrap; font-family: 'DM Sans', sans-serif; max-height: 580px; overflow-y: auto; }
+.output-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: .75rem; }
+.output-header h3 { font-size: .96rem; font-weight: 700; color: var(--dark); font-family: 'Sora', sans-serif; }
+.output-tag { background: rgba(93,187,99,.12); color: #2a6e2e; font-size: .7rem; font-weight: 800; padding: .22rem .65rem; border-radius: 20px; font-family: 'Sora', sans-serif; }
+.output-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.btn-action { display: inline-flex; align-items: center; gap: .35rem; font-size: .83rem; font-weight: 700; padding: .5rem .9rem; border-radius: 8px; cursor: pointer; border: 1.5px solid var(--border); background: white; color: var(--mid); transition: border-color var(--dur-base) var(--ease-smooth), color var(--dur-base) var(--ease-smooth), transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-base) var(--ease-smooth); font-family: 'DM Sans', sans-serif; text-decoration: none; }
+.btn-action:hover { border-color: var(--blue); color: var(--dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(74,144,217,.13); }
+.btn-action:active { transform: translateY(0) scale(.97); box-shadow: none; }
+.btn-action.primary { background: var(--dark); color: white; border-color: var(--dark); }
+.btn-action.primary:hover { background: #0e2d52; box-shadow: 0 6px 18px rgba(14,45,82,.22); }
+
+/* ── OUTPUT REVEAL — signature fade+rise moment ── */
+/* Injected by JS: the output-result div gets this class so it enters smoothly */
+.output-result {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: output-arrive var(--dur-slow) var(--ease-out-quint) forwards;
+}
+@keyframes output-arrive {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* output-tag pops in with slight spring after content settles */
+.output-result .output-tag {
+  opacity: 0;
+  transform: scale(.8);
+  animation: tag-pop .32s var(--ease-spring) .28s forwards;
+}
+@keyframes tag-pop {
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* action buttons stagger in */
+.output-result .btn-action {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.output-result .btn-action:nth-child(1) { animation: btn-fade-up var(--dur-base) var(--ease-out-quint) .32s forwards; }
+.output-result .btn-action:nth-child(2) { animation: btn-fade-up var(--dur-base) var(--ease-out-quint) .40s forwards; }
+.output-result .btn-action:nth-child(3) { animation: btn-fade-up var(--dur-base) var(--ease-out-quint) .48s forwards; }
+@keyframes btn-fade-up {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* output-area text fades in slightly after header */
+.output-result .output-area {
+  opacity: 0;
+  animation: output-text-fade var(--dur-slower) var(--ease-out-quint) .18s forwards;
+}
+@keyframes output-text-fade {
+  to { opacity: 1; }
+}
+
+/* ── EMPTY STATE ── */
+.empty-state { text-align: center; padding: 3.5rem 1.5rem; }
+.empty-state .e-icon {
+  font-size: 2.4rem; margin-bottom: .85rem;
+  display: block;
+  animation: empty-icon-enter .6s var(--ease-spring) .1s both;
+}
+@keyframes empty-icon-enter {
+  from { opacity: 0; transform: translateY(10px) scale(.8); }
+  to   { opacity: 1; transform: translateY(0)   scale(1);  }
+}
+.empty-state h3 {
+  font-size: 1rem; color: var(--dark); margin-bottom: .42rem; font-family: 'Sora', sans-serif; font-weight: 700;
+  opacity: 0;
+  animation: empty-text-enter .5s var(--ease-out-quint) .25s forwards;
+}
+.empty-state p {
+  font-size: .9rem; color: var(--soft); max-width: 280px; margin: 0 auto; line-height: 1.68;
+  opacity: 0;
+  animation: empty-text-enter .5s var(--ease-out-quint) .37s forwards;
+}
+@keyframes empty-text-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── NEXT STRIP ── */
+/* Use visibility+opacity+transform so transition works (avoid display:none abrupt cut) */
+.next-strip {
+  background: rgba(74,144,217,.06); border: 1.5px solid rgba(74,144,217,.2);
+  border-radius: 12px; padding: 1rem 1.25rem; margin-top: 1rem;
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  /* hidden until .show */
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease-out-quint),
+              transform var(--dur-slow) var(--ease-out-quint);
+  /* keep it in flow but invisible so layout is stable */
+  visibility: hidden;
+}
+.next-strip.show {
+  opacity: 1; transform: translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+}
+.next-strip p { font-size: .9rem; color: var(--mid); flex: 1; line-height: 1.55; }
+.next-strip p strong { color: var(--dark); }
+.next-links { display: flex; gap: .5rem; flex-wrap: wrap; }
+.next-link { font-size: .84rem; font-weight: 700; padding: .5rem .95rem; border-radius: 8px; border: 1.5px solid var(--border); background: white; color: var(--dark); text-decoration: none; transition: border-color var(--dur-base) var(--ease-smooth), color var(--dur-base) var(--ease-smooth), transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-base) var(--ease-smooth); }
+.next-link:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); box-shadow: 0 4px 10px rgba(74,144,217,.13); }
+.next-link:active { transform: translateY(0) scale(.97); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) { .tool-grid { grid-template-columns: 1fr; } }
+@media (max-width: 768px)  { .form-row { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .output-actions { flex-direction: column; }
+  .btn-action { justify-content: center; }
+  .next-strip { flex-direction: column; }
+  .next-links { flex-wrap: nowrap; }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="app-sidebar">
+    <div class="sidebar-logo">
+      <a href="dashboard.html">Cleared<span style="color:var(--orange)">Path</span></a>
+    </div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section">Main</div>
+      <a class="sidebar-item" href="dashboard.html"><span class="sidebar-icon">&#8862;</span> Dashboard</a>
+      <div class="sidebar-section">Tools</div>
+      <a class="sidebar-item" href="ATS.html"><span class="sidebar-icon">&#9676;</span> CV Match</a>
+      <a class="sidebar-item active" href="tailor.html"><span class="sidebar-icon">&#9993;</span> Cover Letter</a>
+      <a class="sidebar-item" href="cv-library.html"><span class="sidebar-icon">&#128193;</span> CV Library</a>
+      <div class="sidebar-section">Account</div>
+      <a class="sidebar-item" href="profile.html"><span class="sidebar-icon">&#8857;</span> Profile</a>
+      <a class="sidebar-item" href="account-settings.html"><span class="sidebar-icon">&#9881;</span> Account Settings</a>
+      <button class="sidebar-item" id="logoutBtn"><span class="sidebar-icon">&rarr;</span> Log out</button>
+    </div>
+    <div class="sidebar-bottom">
+      <a class="pro-pill" id="proPill" href="pricing.html">&#10022; Upgrade to Pro</a>
+      <div class="sidebar-user" role="button" tabindex="0" aria-label="Go to profile">
+        <div class="user-av" id="userAvatar">?</div>
+        <div>
+          <div class="user-name" id="userName">Loading...</div>
+          <div class="user-plan" id="userPlan">Free</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Open menu" style="margin-bottom:1rem">&#9776; Menu</button>
+
+    <div class="page-header">
+      <div class="page-eyebrow" data-enter style="--enter-delay:0ms"><span>&#9993; Cover Letter</span></div>
+      <h1 data-enter style="--enter-delay:80ms">Write a <em>cover letter</em> that actually fits</h1>
+      <p data-enter style="--enter-delay:180ms">Personalised to the company, role and your real experience. Sounds like you, not a template.</p>
+    </div>
+
+    <div class="tool-grid">
+
+      <!-- LEFT: Inputs -->
+      <div data-reveal-group>
+
+        <!-- 1. Job details -->
+        <div class="card" data-reveal="up">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span class="section-num">1</span>
+              <div><h2>Add job details</h2><p>Tell us about the role you're applying for</p></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="form-row">
+              <div class="form-group" style="margin:0">
+                <label class="field-label" for="cover_company">Company name</label>
+                <input class="form-input" id="cover_company" type="text" placeholder="e.g. Monzo" maxlength="200" autocomplete="off">
+              </div>
+              <div class="form-group" style="margin:0">
+                <label class="field-label" for="cover_role">Role title</label>
+                <input class="form-input" id="cover_role" type="text" placeholder="e.g. Product Manager" maxlength="200" autocomplete="off">
+              </div>
+            </div>
+            <div class="form-group" style="margin-top:.25rem">
+              <label class="field-label" for="cover_jd">
+                Job description <span style="color:var(--orange)">*</span>
+              </label>
+              <textarea class="form-textarea" id="cover_jd" rows="11"
+                placeholder="Paste the full job description here. The more detail, the better the letter."
+                aria-label="Job description"></textarea>
+              <div class="char-count"><span id="cover_chars">0</span> characters</div>
+            </div>
+            <div class="form-group" style="margin-top:.25rem;margin-bottom:0">
+              <label class="field-label" for="cover_about">
+                Company information <span style="color:var(--soft);font-weight:500;text-transform:none;letter-spacing:0">- optional</span>
+              </label>
+              <textarea class="form-textarea" id="cover_about" rows="4"
+                placeholder="Paste a short 'About us' section or any company context. Helps tailor the tone and references."
+                aria-label="Company information"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Profile -->
+        <div class="card" data-reveal="up">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span class="section-num">2</span>
+              <div><h2>Your career profile</h2><p>Used to personalise your letter</p></div>
+            </div>
+            <a href="profile.html" class="btn-action">Edit &rarr;</a>
+          </div>
+          <div class="card-body">
+            <div id="coverProfilePreview"></div>
+
+            <button class="btn-generate" id="coverBtn" onclick="runCoverLetter()" style="margin-top:1.5rem">
+              <span id="coverBtnText">&#10024; Write my cover letter</span>
+              <span id="coverBtnIcon"></span>
+            </button>
+            <p class="privacy-note">&#128274; Your data is secure and never shared.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Output -->
+      <div data-reveal="up" style="--reveal-delay:140ms">
+        <div class="card" style="margin-bottom:0">
+          <div class="card-body" id="coverOutputWrap">
+            <div class="empty-state">
+              <div class="e-icon">&#9993;&#65039;</div>
+              <h3>Your cover letter will appear here</h3>
+              <p>Personalised, natural-sounding and targeted to the role and company.</p>
+            </div>
+          </div>
+        </div>
+        <div class="next-strip" id="coverNextStrip">
+          <p><strong>Cover letter ready.</strong> Check your match score or upgrade your CV for the same role.</p>
+          <div class="next-links">
+            <a class="next-link" href="ATS.html">&#9676; Check CV Match</a>
+            <a class="next-link" href="ATS.html?upgrade=1">Upgrade CV</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="assets/auth.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/shared.js?v=2"></script>
+<script>
+'use strict'
+
+let careerProfile = null
+
+// ════════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════════
+;(async () => {
+  const ok = await AUTH.guard()
+  if (!ok) return
+
+  const user = AUTH.getUser()
+  if (!user?.id) return
+
+  // Load profile (name/plan) + career data in parallel
+  const [profile, careerRes, expRes, eduRes, miscRes] = await Promise.all([
+    AUTH.loadProfile(),
+    window.SB.from('career_profiles').select('summary, skills').eq('user_id', user.id).maybeSingle(),
+    window.SB.from('work_experience').select('job_title, company, description, bullet_points').eq('user_id', user.id).order('start_date', { ascending: false }),
+    window.SB.from('education').select('institution, degree, field_of_study').eq('user_id', user.id).limit(3),
+    window.SB.from('miscellaneous_sections')
+      .select('section_name, raw_text, content')
+      .eq('user_id', user.id)
+  ])
+
+  AUTH.initUI()
+
+  // Hide upgrade elements for Pro users
+  if (AUTH.isPro()) {
+    document.getElementById('sidebarUpgradeItem')?.remove()
+    document.getElementById('proPill')?.remove()
+  }
+
+  const career = careerRes?.data || null
+  const exp    = expRes?.data   || []
+  const edu    = eduRes?.data   || []
+  const misc   = miscRes?.data  || []
+
+  if (careerRes?.error && careerRes.error.code !== 'PGRST116') {
+    console.error('[tailor] career_profiles:', careerRes.error.message)
+  }
+
+  if (miscRes?.error) {
+    console.error('[tailor] miscellaneous_sections:', miscRes.error.message)
+  }
+
+  renderProfilePreview(career, exp, edu, misc)
+
+  // Pre-fill from sessionStorage (passed from ATS or dashboard pages)
+  const prefillJd      = sessionStorage.getItem('cp_prefill_jd')
+  const prefillCompany = sessionStorage.getItem('cp_prefill_company')
+  const prefillRole    = sessionStorage.getItem('cp_prefill_role')
+
+  if (prefillJd) {
+    document.getElementById('cover_jd').value = prefillJd
+    document.getElementById('cover_chars').textContent = prefillJd.length
+    sessionStorage.removeItem('cp_prefill_jd')
+  }
+  if (prefillCompany) { document.getElementById('cover_company').value = prefillCompany; sessionStorage.removeItem('cp_prefill_company') }
+  if (prefillRole)    { document.getElementById('cover_role').value    = prefillRole;    sessionStorage.removeItem('cp_prefill_role') }
+})()
+
+// ════════════════════════════════════════════════════
+//  PROFILE PREVIEW
+// ════════════════════════════════════════════════════
+function extractMiscItems(section) {
+  const out = []
+  const add = value => {
+    if (typeof value === 'string' && value.trim()) out.push(value.trim())
+  }
+  const readItem = item => {
+    if (!item) return
+    if (typeof item === 'string') return add(item)
+    add(item.text)
+    add(item.title)
+    add(item.description)
+    if (Array.isArray(item.bullets)) item.bullets.forEach(add)
+    if (Array.isArray(item.items))   item.items.forEach(readItem)
+  }
+  if (Array.isArray(section.content))                    section.content.forEach(readItem)
+  else if (section.content && typeof section.content === 'object') readItem(section.content)
+  add(section.raw_text)
+  return [...new Set(out)]
+}
+
+function renderProfilePreview(career, exp, edu, misc) {
+  const wrap = document.getElementById('coverProfilePreview')
+
+  const hasAnyProfileData =
+    career?.summary ||
+    (career?.skills || []).length ||
+    exp.length ||
+    edu.length ||
+    misc.length
+
+  if (!hasAnyProfileData) {
+    wrap.innerHTML = `
+      <div class="no-profile-warn">
+        <span>&#9888;&#65039;</span>
+        <div>No career profile found. Your letter will be much less
+          personalised without one.
+          <br><a href="profile.html">Set up your profile &rarr;</a>
+        </div>
+      </div>`
+    return
+  }
+
+  // Build career profile text for AI
+  const expText = exp.map(e =>
+    [e.job_title && e.company ? `${e.job_title} at ${e.company}` : '', e.description || '', (e.bullet_points || []).join('\n')].filter(Boolean).join('\n')
+  ).join('\n\n')
+
+  const eduText = edu.map(e =>
+    [e.degree, e.field_of_study, e.institution ? `at ${e.institution}` : ''].filter(Boolean).join(' ')
+  ).join('\n')
+
+  const miscText = (misc || []).flatMap(section => {
+    const items = extractMiscItems(section)
+    if (!items.length) return []
+    return [`Title: ${section.section_name}\nEvidence: ${items.join(' ')}`]
+  }).join('\n\n')
+
+  careerProfile = [
+    career.summary ? `PROFESSIONAL SUMMARY:\n${career.summary}` : '',
+    (career.skills || []).length ? `SKILLS:\n${career.skills.join(', ')}` : '',
+    expText ? `WORK EXPERIENCE:\n${expText}` : '',
+    eduText ? `EDUCATION:\n${eduText}` : '',
+    miscText ? `PROJECT / ACADEMIC EVIDENCE:\n${miscText}` : ''
+  ].filter(Boolean).join('\n\n')
+
+  const skillCount = (career.skills || []).length
+  const expCount   = exp.length
+  const eduCount   = edu.length
+
+  wrap.innerHTML = `
+    <div class="profile-preview">
+      ${career?.summary ? `
+        <h4>Summary</h4>
+        <p>${xss(career.summary.slice(0, 120))}${career.summary.length > 120 ? '\u2026' : ''}</p>
+      ` : `
+        <h4>Profile evidence loaded</h4>
+        <p>Using your experience, education and project evidence.</p>
+      `}
+      ${skillCount ? `
+        <h4 style="margin-top:.65rem">Skills (${skillCount})</h4>
+        <div class="skill-chips">
+          ${(career.skills || []).slice(0, 8).map(s => `<span class="skill-chip">${xss(s)}</span>`).join('')}
+          ${skillCount > 8 ? `<span class="skill-chip">+${skillCount - 8} more</span>` : ''}
+        </div>` : ''}
+      <h4 style="margin-top:.65rem">Experience &amp; education</h4>
+      <p>${expCount} role${expCount !== 1 ? 's' : ''} \u00b7 ${eduCount} education entr${eduCount !== 1 ? 'ies' : 'y'}</p>
+    </div>`
+}
+
+// ════════════════════════════════════════════════════
+//  CHARACTER COUNT
+// ════════════════════════════════════════════════════
+document.getElementById('cover_jd').addEventListener('input', function () {
+  document.getElementById('cover_chars').textContent = this.value.length
+})
+
+// ════════════════════════════════════════════════════
+//  GENERATE COVER LETTER
+//  FIX: was using AUTH.fetch (undefined); now uses
+//       AUTH.getValidToken() + standard fetch with
+//       correct Authorization and Content-Type headers.
+// ════════════════════════════════════════════════════
+async function runCoverLetter() {
+  const jd      = document.getElementById('cover_jd').value.trim()
+  const company = document.getElementById('cover_company').value.trim()
+  const role    = document.getElementById('cover_role').value.trim()
+
+  const MAX_JD_CHARS          = 12000
+  const MAX_COMPANY_ABOUT_CHARS = 3000
+
+  if (!jd) { window.showToast('Please paste a job description.', 'error'); return }
+
+  if (!careerProfile) {
+    window.showToast('Please set up your career profile first.', 'error')
+    return
+  }
+
+  const token = await AUTH.getValidToken()
+  if (!token) { window.showToast('Session expired. Please log in again.', 'error'); return }
+
+  setLoading(true)
+
+  // Save JD to sessionStorage so CV Match can pre-fill it
+  if (jd)      sessionStorage.setItem('cp_prefill_jd',      jd)
+  if (company) sessionStorage.setItem('cp_prefill_company', company)
+  if (role)    sessionStorage.setItem('cp_prefill_role',    role)
+
+  document.getElementById('coverOutputWrap').innerHTML = `
+    <div style="padding:3rem;text-align:center;color:var(--soft);font-size:.94rem;line-height:1.8">
+      Writing your cover letter\u2026<br>
+      <span style="font-size:.82rem;color:var(--soft)">This takes about 15 seconds</span>
+    </div>`
+  document.getElementById('coverNextStrip').classList.remove('show')
+
+  try {
+    const res = await fetch(`${window.EDGE_BASE}/ai/cover-letter`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        jobDescription: jd.slice(0, MAX_JD_CHARS),
+        careerProfile:  careerProfile || '',
+        companyName:    company || '',
+        companyAbout:   document.getElementById('cover_about').value.trim().slice(0, MAX_COMPANY_ABOUT_CHARS),
+        role:           role   || '',
+        clientPageVersion: 'cover-letter-v1.2'
+      })
+    })
+
+    const data = await res.json()
+
+    if (res.status === 429) {
+      window.showToast(data.error || 'Monthly limit reached. Upgrade to Pro for unlimited cover letters.', 'error')
+      AUTH.showUpgradePrompt?.()
+      restoreEmpty(); return
+    }
+    if (!res.ok) {
+      window.showToast(data.error || 'Something went wrong. Please try again.', 'error')
+      restoreEmpty(); return
+    }
+
+    const letter = data.coverLetter || ''
+    if (!letter.trim()) {
+      window.showToast('Received an empty response. Please try again.', 'error')
+      restoreEmpty(); return
+    }
+
+    // Wrap the whole output in .output-result so it gets the fade+rise entrance
+    document.getElementById('coverOutputWrap').innerHTML = `
+      <div class="output-result">
+        <div class="output-header">
+          <div style="display:flex;align-items:center;gap:.6rem">
+            <h3>Cover letter${company ? ` for ${xss(company)}` : ''}</h3>
+            <span class="output-tag">Ready</span>
+          </div>
+          <div class="output-actions">
+            <button class="btn-action" onclick="copyOutput()">Copy</button>
+            <button class="btn-action" onclick="runCoverLetter()">Regenerate</button>
+            <button class="btn-action primary" onclick="downloadOutput()">Download .txt</button>
+          </div>
+        </div>
+        <div class="output-area" id="coverOutput"></div>
+      </div>`
+
+    document.getElementById('coverOutput').innerText = letter
+    document.getElementById('coverNextStrip').classList.add('show')
+    const _cb = document.getElementById('coverBtn')
+    if (_cb) { _cb.classList.add('is-done'); _cb.addEventListener('animationend', () => _cb.classList.remove('is-done'), { once: true }) }
+    window.showToast('Cover letter ready!')
+
+    try {
+      await window.SB.from('cover_letters').insert({
+        role:    role    || null,
+        company: company || null,
+        content: letter
+      })
+    } catch (e) { console.error('[cover_letters save]', e) }
+
+    window.SB.from('usage_events').insert({
+      event_type: 'cover_letter',
+      metadata: {
+        role:    role    || null,
+        company: company || null
+      }
+    }).then(() => {}).catch(() => {})
+
+  } catch (err) {
+    console.error('[tailor/cover-letter]', err)
+    window.showToast('Could not connect. Check your internet and try again.', 'error')
+    restoreEmpty()
+  } finally {
+    setLoading(false)
+  }
+}
+
+// ════════════════════════════════════════════════════
+//  OUTPUT ACTIONS
+// ════════════════════════════════════════════════════
+function copyOutput() {
+  const el = document.getElementById('coverOutput')
+  if (!el) return
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(el.innerText).then(() => window.showToast('Copied to clipboard!'))
+  } else {
+    const ta = document.createElement('textarea')
+    ta.value = el.innerText
+    ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none'
+    document.body.appendChild(ta)
+    ta.select()
+    document.execCommand('copy')
+    document.body.removeChild(ta)
+    window.showToast('Copied!')
+  }
+}
+
+function downloadOutput() {
+  const el = document.getElementById('coverOutput')
+  if (!el) return
+  const company  = document.getElementById('cover_company').value.trim()
+  const filename = company
+    ? `cover-letter-${company.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/,'')}.txt`
+    : 'cover-letter.txt'
+  const blob = new Blob([el.innerText], { type: 'text/plain;charset=utf-8' })
+  const url  = URL.createObjectURL(blob)
+  const a    = document.createElement('a')
+  a.href = url; a.download = filename
+  document.body.appendChild(a); a.click(); document.body.removeChild(a)
+  setTimeout(() => URL.revokeObjectURL(url), 100)
+  window.showToast('Downloaded!')
+}
+
+// ════════════════════════════════════════════════════
+//  HELPERS
+// ════════════════════════════════════════════════════
+function setLoading(on) {
+  const btn = document.getElementById('coverBtn')
+  btn.disabled = on
+  btn.classList.toggle('is-loading', on)
+  document.getElementById('coverBtnText').textContent = on ? 'Writing\u2026' : '\u2728 Write my cover letter'
+  document.getElementById('coverBtnIcon').innerHTML   = on ? '<span class="spinner"></span>' : ''
+}
+
+function restoreEmpty() {
+  document.getElementById('coverOutputWrap').innerHTML = `
+    <div class="empty-state">
+      <div class="e-icon">&#9993;&#65039;</div>
+      <h3>Your cover letter will appear here</h3>
+      <p>Personalised, natural-sounding and targeted to the role and company.</p>
+    </div>`
+}
+
+function xss(s) {
+  if (!s) return ''
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+}
+</script>
+</body>
+</html>

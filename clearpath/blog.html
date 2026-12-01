@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog - ClearedPath | CV Tips, Guides &amp; Job Search Advice</title>
+<meta name="description" content="Practical guides on CV writing, ATS screening, cover letters and job search strategy from the ClearedPath team. Land more interviews with better applications.">
+<meta name="author" content="ClearedPath Ltd">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0e2d52">
+<link rel="canonical" href="https://clearedpath.co.uk/blog.html">
+<meta property="og:type"        content="website">
+<meta property="og:title"       content="Blog - ClearedPath | CV Tips &amp; Job Search Guides">
+<meta property="og:description" content="Practical guides on CV writing, screening systems, cover letters and job search strategy. Land more interviews with better applications.">
+<meta property="og:url"         content="https://clearedpath.co.uk/blog.html">
+<meta property="og:site_name"   content="ClearedPath">
+<meta property="og:locale"      content="en_GB">
+<meta property="og:image"       content="https://clearedpath.co.uk/assets/og-image.jpg">
+<meta name="twitter:card"        content="summary_large_image">
+<meta name="twitter:title"       content="Blog - ClearedPath | CV Tips &amp; Job Search Guides">
+<meta name="twitter:description" content="Practical guides on CV writing, screening and job search strategy from the ClearedPath team.">
+<meta name="twitter:image"       content="https://clearedpath.co.uk/assets/og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css?v=2">
+
+<style>
+body { background: var(--bg); }
+
+/* ── PAGE HEADER (Concept 2: compact, not a full hero) ──────────── */
+.blog-header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 2.5rem 5vw 2rem;
+  margin-top: 68px;
+}
+.blog-header-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: flex-end;
+  justify-content: space-between; gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.blog-header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  color: var(--dark); line-height: 1.15; margin-bottom: .3rem;
+}
+.blog-header p {
+  font-size: .9rem; color: var(--mid); max-width: 480px; line-height: 1.65;
+}
+.blog-header-cta {
+  font-family: 'Sora', sans-serif; font-size: .84rem; font-weight: 700;
+  color: var(--orange); text-decoration: none;
+  white-space: nowrap; transition: color .18s;
+  display: inline-flex; align-items: center; gap: .35rem;
+}
+.blog-header-cta:hover { color: #e07540; }
+
+/* ── MAIN ──────────────────────────────────────────────────────────── */
+.blog-main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 5vw 6rem; }
+
+/* ── FILTERS ──────────────────────────────────────────────────────── */
+.blog-filters {
+  display: flex; gap: .45rem; margin-bottom: 2.5rem; flex-wrap: wrap;
+}
+.filter-btn {
+  font-family: 'Sora', sans-serif; font-size: .78rem; font-weight: 700;
+  padding: .45rem 1.05rem; border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: white; color: var(--mid);
+  cursor: pointer;
+  transition: background var(--dur-base) var(--ease-smooth),
+              border-color var(--dur-base) var(--ease-smooth),
+              color var(--dur-base) var(--ease-smooth),
+              transform var(--dur-base) var(--ease-spring),
+              box-shadow var(--dur-base) var(--ease-smooth);
+}
+.filter-btn:hover {
+  border-color: var(--blue); color: var(--dark);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(74,144,217,.12);
+}
+.filter-btn:active { transform: translateY(0); }
+.filter-btn.active {
+  background: var(--dark); color: white;
+  border-color: var(--dark);
+  box-shadow: 0 2px 8px rgba(14,45,82,.18);
+}
+
+/* ── FEATURED ARTICLE ─────────────────────────────────────────────── */
+.featured-wrap { margin-bottom: 2rem; }
+.featured-label {
+  font-family: 'Sora', sans-serif;
+  font-size: .68rem; font-weight: 800;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--soft); margin-bottom: .75rem; display: block;
+}
+.featured-article {
+  background: white; border-radius: 18px;
+  border: 1.5px solid var(--border); overflow: hidden;
+  display: grid; grid-template-columns: 2fr 3fr;
+  min-height: 280px;
+  text-decoration: none;
+  transition: box-shadow var(--dur-slow) var(--ease-smooth),
+              transform var(--dur-slow) var(--ease-out-quint),
+              border-color var(--dur-slow) var(--ease-smooth);
+}
+.featured-article:hover {
+  box-shadow: 0 16px 48px rgba(27,79,138,.14);
+  transform: translateY(-4px);
+  border-color: rgba(74,144,217,.3);
+}
+.featured-img {
+  background: linear-gradient(135deg, var(--dark) 0%, #1a3f72 100%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  transition: background var(--dur-slow) var(--ease-smooth);
+}
+.featured-article:hover .featured-img {
+  background: linear-gradient(135deg, #0e2d52 0%, #1e4f8a 100%);
+}
+.featured-img::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.06) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+.featured-icon-circle {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.85rem; position: relative; z-index: 1;
+  transition: transform var(--dur-base) var(--ease-spring),
+              background var(--dur-base) var(--ease-smooth);
+}
+.featured-article:hover .featured-icon-circle {
+  transform: scale(1.12);
+  background: rgba(255,255,255,.2);
+}
+.featured-content {
+  padding: 2rem; display: flex; flex-direction: column; justify-content: center;
+}
+.article-tag {
+  display: inline-block; font-size: .68rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .1em;
+  padding: .2rem .65rem; border-radius: 20px; margin-bottom: .75rem;
+}
+.tag-ats    { background: rgba(74,144,217,.12);  color: var(--dark); }
+.tag-cv     { background: rgba(93,187,99,.12);   color: #2a6e2e; }
+.tag-career { background: rgba(244,135,75,.12);  color: #c0522a; }
+.tag-guide  { background: rgba(249,208,86,.18);  color: #7a5c00; }
+.featured-content h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.35rem; color: var(--dark);
+  margin-bottom: .6rem; line-height: 1.3;
+}
+.featured-content p {
+  font-size: .88rem; color: var(--mid);
+  line-height: 1.75; margin-bottom: 1rem; flex: 1;
+}
+.article-meta {
+  font-size: .75rem; color: var(--soft);
+  display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+}
+.meta-sep { color: var(--border); }
+.read-more {
+  font-size: .82rem; font-weight: 700; color: var(--blue);
+  display: inline-flex; align-items: center; gap: .3rem;
+  margin-top: .65rem; transition: gap .18s;
+}
+.featured-article:hover .read-more { gap: .55rem; }
+
+/* ── ARTICLE GRID (Concept 2: cleaner cards) ──────────────────────── */
+.articles-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.article-card {
+  background: white; border-radius: 16px;
+  border: 1.5px solid var(--border); overflow: hidden;
+  text-decoration: none;
+  transition: box-shadow var(--dur-base) var(--ease-smooth),
+              transform var(--dur-base) var(--ease-out-quint),
+              border-color var(--dur-base) var(--ease-smooth);
+  display: flex; flex-direction: column;
+}
+.article-card:hover {
+  box-shadow: 0 10px 32px rgba(27,79,138,.12);
+  transform: translateY(-4px);
+  border-color: rgba(74,144,217,.25);
+}
+.article-card-img {
+  height: 140px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.card-img-blue   { background: linear-gradient(135deg, rgba(74,144,217,.12), rgba(74,144,217,.04)); }
+.card-img-green  { background: linear-gradient(135deg, rgba(93,187,99,.12),  rgba(93,187,99,.04));  }
+.card-img-orange { background: linear-gradient(135deg, rgba(244,135,75,.12), rgba(244,135,75,.04)); }
+.card-img-yellow { background: linear-gradient(135deg, rgba(249,208,86,.18), rgba(249,208,86,.04)); }
+.card-img-sky    { background: linear-gradient(135deg, rgba(126,200,227,.18),rgba(126,200,227,.04)); }
+.card-img-dark   { background: linear-gradient(135deg, rgba(27,79,138,.12),  rgba(27,79,138,.04));  }
+
+.card-icon-circle {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: white; border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 2px 8px rgba(27,79,138,.08);
+  transition: transform var(--dur-base) var(--ease-spring),
+              box-shadow var(--dur-base) var(--ease-smooth);
+}
+.article-card:hover .card-icon-circle {
+  transform: scale(1.1);
+  box-shadow: 0 4px 16px rgba(27,79,138,.14);
+}
+.article-card-body {
+  padding: 1.25rem 1.35rem 1.35rem;
+  flex: 1; display: flex; flex-direction: column;
+}
+.article-card-body h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1rem; color: var(--dark);
+  line-height: 1.4; margin-bottom: .5rem; margin-top: .5rem;
+}
+.article-card-body p {
+  font-size: .83rem; color: var(--mid);
+  line-height: 1.7; flex: 1; margin-bottom: .85rem;
+}
+.card-footer {
+  display: flex; align-items: center;
+  justify-content: space-between; padding-top: .75rem;
+  border-top: 1px solid var(--border);
+}
+.card-meta {
+  font-size: .72rem; color: var(--soft);
+  display: flex; align-items: center; gap: .35rem;
+}
+.read-link {
+  font-size: .76rem; font-weight: 700; color: var(--blue);
+  display: inline-flex; align-items: center; gap: .25rem;
+  transition: gap .18s;
+}
+.article-card:hover .read-link { gap: .45rem; }
+
+/* "View all articles" CTA */
+.view-all-wrap { text-align: center; margin-bottom: 3rem; }
+.btn-view-all {
+  display: inline-flex; align-items: center; gap: .55rem;
+  font-family: 'Sora', sans-serif; font-size: .9rem; font-weight: 700;
+  padding: .78rem 1.85rem; border-radius: 10px;
+  border: 1.5px solid var(--border); background: white;
+  color: var(--dark); text-decoration: none; cursor: pointer;
+  transition: border-color .18s, box-shadow .18s, transform .18s;
+}
+.btn-view-all:hover {
+  border-color: var(--blue); color: var(--blue);
+  box-shadow: 0 4px 16px rgba(74,144,217,.12);
+  transform: translateY(-1px);
+}
+
+/* ── NEWSLETTER ────────────────────────────────────────────────────── */
+.newsletter-strip {
+  background: var(--dark);
+  border-radius: 20px; padding: 2.5rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  align-items: center; position: relative; overflow: hidden;
+}
+.newsletter-strip::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.05) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+.newsletter-content { position: relative; z-index: 1; }
+.newsletter-content h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.35rem; color: white; margin-bottom: .45rem;
+}
+.newsletter-content p { font-size: .86rem; color: rgba(255,255,255,.62); line-height: 1.7; }
+.newsletter-form-wrap { position: relative; z-index: 1; }
+.newsletter-form { display: flex; gap: .6rem; }
+.newsletter-input {
+  flex: 1; padding: .78rem 1rem; border-radius: 10px; border: none;
+  background: rgba(255,255,255,.1);
+  font-family: 'DM Sans', sans-serif; font-size: .9rem; color: white;
+  outline: none; transition: background .2s;
+}
+.newsletter-input::placeholder { color: rgba(255,255,255,.42); }
+.newsletter-input:focus { background: rgba(255,255,255,.18); }
+.btn-subscribe {
+  font-family: 'Sora', sans-serif; font-size: .88rem; font-weight: 700;
+  padding: .78rem 1.35rem; border-radius: 10px; border: none;
+  background: var(--orange); color: white; cursor: pointer;
+  white-space: nowrap; transition: background .18s, transform .15s, box-shadow .18s;
+  flex-shrink: 0;
+}
+.btn-subscribe:hover { background: #e07540; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(244,135,75,.45); }
+.btn-subscribe:disabled { opacity: .65; cursor: not-allowed; transform: none; box-shadow: none; }
+.newsletter-success {
+  display: none; font-size: .86rem; color: rgba(255,255,255,.8);
+  font-weight: 600; margin-top: .6rem;
+}
+.newsletter-success.show { display: block; }
+
+/* ── FOOTER ────────────────────────────────────────────────────────── */
+footer { background: var(--navy); padding: 4rem 5vw 2rem; }
+.footer-grid { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+.footer-brand p { font-size: .85rem; color: rgba(232,244,255,.45); line-height: 1.75; max-width: 240px; }
+.footer-col h4 { font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: rgba(232,244,255,.35); margin-bottom: 1rem; font-family: 'Sora', sans-serif; }
+.footer-col a { display: block; font-size: .85rem; color: rgba(232,244,255,.5); margin-bottom: .6rem; text-decoration: none; transition: color .2s; }
+.footer-col a:hover { color: #e8f4ff; }
+.footer-bottom { max-width: 1160px; margin: 0 auto; border-top: 1px solid rgba(232,244,255,.08); padding-top: 1.75rem; display: flex; align-items: center; justify-content: space-between; }
+.footer-bottom small { color: rgba(232,244,255,.25); font-size: .78rem; }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a { font-size: .78rem; color: rgba(232,244,255,.3); text-decoration: none; transition: color .2s; }
+.footer-bottom-links a:hover { color: rgba(232,244,255,.6); }
+
+/* ── RESPONSIVE ────────────────────────────────────────────────────── */
+@media (max-width: 980px) {
+  .nav-links li:nth-child(n+4) { display: none; }
+  .featured-article { grid-template-columns: 1fr; }
+  .featured-img     { height: 200px; }
+  .articles-grid    { grid-template-columns: 1fr 1fr; }
+  .newsletter-strip { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .nav-links           { display: none; }
+  .articles-grid       { grid-template-columns: 1fr; }
+  .newsletter-form     { flex-direction: column; }
+  .blog-header-inner   { flex-direction: column; align-items: flex-start; }
+  .footer-grid         { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom       { flex-direction: column; gap: 1rem; text-align: center; }
+  .footer-bottom-links { justify-content: center; }
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">Cleared<span style="color:var(--orange)">Path</span></a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="blog.html" class="active">Blog</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+  </ul>
+  <div class="nav-cta" id="navCta">
+    <a class="btn btn-md btn-outline" href="login.html"><span>Log in</span></a>
+    <a class="btn btn-md btn-orange" href="ats-check.html"><span>Check my CV score</span></a>
+  </div>
+</nav>
+
+<!-- Concept 2: compact page header, no full hero -->
+<header class="blog-header">
+  <div class="blog-header-inner">
+    <div>
+      <h1 data-enter style="--enter-delay:0ms">The ClearedPath Blog</h1>
+      <p data-enter style="--enter-delay:100ms">Practical guides on CV writing, cover letters and everything that actually moves the needle in your job search.</p>
+    </div>
+    <a class="blog-header-cta" href="ats-check.html" data-enter style="--enter-delay:180ms">Check my CV score &rarr;</a>
+  </div>
+</header>
+
+<div class="blog-main">
+
+  <!-- Filters -->
+  <div class="blog-filters" role="group" aria-label="Filter articles by category" data-reveal="fade">
+    <button class="filter-btn active" onclick="filterPosts('all', this)">All posts</button>
+    <button class="filter-btn" onclick="filterPosts('ats', this)">Screening &amp; CV Systems</button>
+    <button class="filter-btn" onclick="filterPosts('cv', this)">CV Writing</button>
+    <button class="filter-btn" onclick="filterPosts('career', this)">Career Advice</button>
+    <button class="filter-btn" onclick="filterPosts('guide', this)">Guides</button>
+  </div>
+
+  <!-- Featured article -->
+  <div class="featured-wrap" data-reveal="up">
+    <span class="featured-label">Featured article</span>
+    <a class="featured-article" href="blogs/blog-what-is-cv-screening.html" data-category="ats">
+      <div class="featured-img" aria-hidden="true">
+        <div class="featured-icon-circle">&#129302;</div>
+      </div>
+      <div class="featured-content">
+        <span class="article-tag tag-ats">Screening &amp; CV Systems</span>
+        <h2>What is automated CV screening and why is it rejecting your application before a human reads it?</h2>
+        <p>Most CVs never reach a recruiter. Here's exactly how automated screening works, what it looks for and how to make sure your application gets through every time.</p>
+        <div class="article-meta">
+          <span>&#9201; 8 min read</span>
+          <span class="meta-sep">&middot;</span>
+          <span>ClearedPath Team</span>
+          <span class="meta-sep">&middot;</span>
+          <span>April 2026</span>
+        </div>
+        <span class="read-more">Read article &rarr;</span>
+      </div>
+    </a>
+  </div>
+
+  <!-- Articles grid -->
+  <div class="articles-grid" id="articlesGrid" data-reveal-group>
+
+    <a class="article-card card" href="blogs/blog-cv-bullet-points.html" data-category="cv" data-reveal="up">
+      <div class="article-card-img card-img-green" aria-hidden="true">
+        <div class="card-icon-circle">&#128196;</div>
+      </div>
+      <div class="article-card-body">
+        <span class="article-tag tag-cv">CV Writing</span>
+        <h3>How to write bullet points that actually get you interviews</h3>
+        <p>Weak bullet points are the number one reason strong candidates get overlooked. Here's how to write them with impact and the language hiring managers respond to.</p>
+        <div class="card-footer">
+          <span class="card-meta">&#9201; 5 min &middot; April 2026</span>
+          <span class="read-link">Read &rarr;</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="article-card card" href="blogs/blog-cv-keywords.html" data-category="ats" data-reveal="up">
+      <div class="article-card-img card-img-blue" aria-hidden="true">
+        <div class="card-icon-circle">&#128273;</div>
+      </div>
+      <div class="article-card-body">
+        <span class="article-tag tag-ats">Screening &amp; CV Systems</span>
+        <h3>The keywords your CV is missing, and how to find them</h3>
+        <p>Screening systems score your CV against keywords from the job description. Most candidates miss at least 30% of them. Here's how to find and add the right ones.</p>
+        <div class="card-footer">
+          <span class="card-meta">&#9201; 6 min &middot; April 2026</span>
+          <span class="read-link">Read &rarr;</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="article-card card" href="blogs/blog-quality-vs-quantity.html" data-category="career" data-reveal="up">
+      <div class="article-card-img card-img-orange" aria-hidden="true">
+        <div class="card-icon-circle">&#127919;</div>
+      </div>
+      <div class="article-card-body">
+        <span class="article-tag tag-career">Career Advice</span>
+        <h3>How many jobs should you apply for? Quality vs quantity in 2026</h3>
+        <p>The spray-and-pray approach to job hunting is dead. Here's what actually works and how to build an application strategy that consistently gets results.</p>
+        <div class="card-footer">
+          <span class="card-meta">&#9201; 4 min &middot; March 2026</span>
+          <span class="read-link">Read &rarr;</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="article-card card" href="blogs/blog-cv-summary.html" data-category="guide" data-reveal="up">
+      <div class="article-card-img card-img-yellow" aria-hidden="true">
+        <div class="card-icon-circle">&#128221;</div>
+      </div>
+      <div class="article-card-body">
+        <span class="article-tag tag-guide">Guide</span>
+        <h3>The complete guide to writing a professional CV summary in 2026</h3>
+        <p>Your professional summary is the first thing a recruiter reads. Get it wrong and they stop reading. Get it right and you've already won half the battle.</p>
+        <div class="card-footer">
+          <span class="card-meta">&#9201; 7 min &middot; March 2026</span>
+          <span class="read-link">Read &rarr;</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="article-card card" href="blogs/blog-cover-letters.html" data-category="cv" data-reveal="up">
+      <div class="article-card-img card-img-sky" aria-hidden="true">
+        <div class="card-icon-circle">&#128140;</div>
+      </div>
+      <div class="article-card-body">
+        <span class="article-tag tag-cv">CV Writing</span>
+        <h3>Cover letters in 2026: do they still matter?</h3>
+        <p>The short answer: yes, but not in the way you think. Here's when a cover letter actually makes a difference and how to write one that doesn't sound like everyone else's.</p>
+        <div class="card-footer">
+          <span class="card-meta">&#9201; 5 min &middot; March 2026</span>
+          <span class="read-link">Read &rarr;</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="article-card card" href="blogs/blog-no-response.html" data-category="career" data-reveal="up">
+      <div class="article-card-img card-img-dark" aria-hidden="true">
+        <div class="card-icon-circle">&#128188;</div>
+      </div>
+      <div class="article-card-body">
+        <span class="article-tag tag-career">Career Advice</span>
+        <h3>Why you're not hearing back, and what to do about it</h3>
+        <p>Silence after applying is one of the most demoralising parts of job hunting. Here are the most common reasons applications disappear and exactly how to fix each one.</p>
+        <div class="card-footer">
+          <span class="card-meta">&#9201; 6 min &middot; February 2026</span>
+          <span class="read-link">Read &rarr;</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- Newsletter strip -->
+  <div class="newsletter-strip" data-reveal="up">
+    <div class="newsletter-content">
+      <h3>Get job search tips in your inbox</h3>
+      <p>Weekly articles on CV writing, screening systems and landing more interviews. No filler, no fluff. Just the stuff that actually works.</p>
+    </div>
+    <div class="newsletter-form-wrap">
+      <div class="newsletter-form">
+        <input class="newsletter-input" id="newsletterEmail" type="email"
+          placeholder="your@email.com" autocomplete="email" aria-label="Email address">
+        <button class="btn-subscribe" id="subscribeBtn" onclick="subscribe()">Subscribe</button>
+      </div>
+      <div class="newsletter-success" id="newsletterSuccess">&#10003; You're in. First email coming soon.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="/" style="font-family:'DM Serif Display',serif;font-size:1.65rem;letter-spacing:-.01em;color:#e8f4ff;text-decoration:none;display:block;margin-bottom:1rem">Cleared<span style="color:var(--orange)">Path</span></a>
+      <p>CV tailoring and application tools built for the UK job market.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="ats-check.html">CV Match Score</a>
+      <a href="tailor.html">Cover Letter</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="login.html#signup">Sign up free</a>
+      <a href="login.html">Log in</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="careers.html">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="cookies.html">Cookie Policy</a>
+      <a href="privacy.html#gdpr">GDPR Rights</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <small>&copy; 2026 ClearedPath Ltd. Registered in England &amp; Wales. All rights reserved.</small>
+    <div class="footer-bottom-links">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="cookies.html">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/shared.js?v=2"></script>
+<script>
+'use strict'
+
+function filterPosts(category, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'))
+  btn.classList.add('active')
+  const featured = document.querySelector('.featured-article')
+  const featuredWrap = document.querySelector('.featured-wrap')
+  const cards = document.querySelectorAll('.article-card')
+  if (category === 'all') {
+    featuredWrap.style.display = 'block'
+    cards.forEach(c => c.style.display = 'flex')
+  } else {
+    featuredWrap.style.display =
+      featured.dataset.category === category ? 'block' : 'none'
+    cards.forEach(c => {
+      c.style.display = c.dataset.category === category ? 'flex' : 'none'
+    })
+  }
+}
+
+function subscribe() {
+  const input = document.getElementById('newsletterEmail')
+  const email = input.value.trim()
+  if (!email || !/\S+@\S+\.\S+/.test(email)) {
+    input.style.outline = '2px solid rgba(224,90,90,.7)'
+    setTimeout(() => { input.style.outline = '' }, 2000)
+    return
+  }
+  // TODO: wire to email provider (Mailchimp, Resend, etc.)
+  const btn = document.getElementById('subscribeBtn')
+  btn.textContent = 'Done ✓'
+  btn.disabled = true
+  btn.style.background = '#5DBB63'
+  input.value = ''
+  document.getElementById('newsletterSuccess').classList.add('show')
+}
+
+document.getElementById('newsletterEmail').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') subscribe()
+})
+</script>
+
+<script src="env.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script src="assets/auth.js"></script>
+<script>
+;(async () => {
+  if (!window.AUTH) return
+  const token = await AUTH.getValidToken()
+  if (!token) return
+  const navCta = document.getElementById('navCta')
+  if (navCta) {
+    navCta.innerHTML =
+      '<a class="btn btn-md btn-orange" href="dashboard.html"><span>Dashboard</span><span class="arrow">→</span></a>'
+  }
+})()
+</script>
+<script src="assets/nav.js"></script>
+<script>ClearNav.init({ active: 'blog' })</script>
+</body>
+</html>

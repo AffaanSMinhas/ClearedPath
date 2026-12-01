@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My CV Profile | ClearedPath | Career Profile Setup</title>
+<meta name="description" content="Build your career profile once. ClearedPath uses it to power CV upgrades, cover letters and match scoring. Upload your CV to auto-fill everything.">
+<meta name="author" content="ClearedPath Ltd">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0e2d52">
+<link rel="canonical" href="https://clearedpath.co.uk/profile.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="My CV Profile | ClearedPath">
+<meta property="og:description" content="Career profile setup for the ClearedPath UK CV platform.">
+<meta property="og:url" content="https://clearedpath.co.uk/profile.html">
+<meta property="og:site_name" content="ClearedPath">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="My CV Profile | ClearedPath">
+<meta name="twitter:description" content="Build your career profile once. Powers every ClearedPath tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://ivcnlmrnkvphcdwnplyx.supabase.co" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css?v=2">
+<script src="env.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<style>
+body { background: var(--bg); }
+.app-sidebar .pro-pill { background: linear-gradient(135deg, var(--blue), var(--sky)); }
+.app-sidebar .pro-pill:hover { box-shadow: 0 6px 18px rgba(74,144,217,.4); }
+.app-main { max-width: 960px; }
+
+.page-header { margin-bottom: 1.85rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.page-header-text h1 { font-family: 'DM Serif Display', serif; font-size: 1.85rem; color: var(--dark); margin-bottom: .3rem; line-height: 1.2; }
+.page-header-text p { font-size: .92rem; color: var(--mid); line-height: 1.65; max-width: 600px; }
+.btn-update-cv { display: inline-flex; align-items: center; gap: .5rem; font-size: .84rem; font-weight: 700; color: var(--blue); background: rgba(74,144,217,.08); border: 1.5px solid rgba(74,144,217,.2); padding: .55rem 1rem; border-radius: 8px; cursor: pointer; transition: all .2s; font-family: 'DM Sans', sans-serif; flex-shrink: 0; }
+.btn-update-cv:hover { background: rgba(74,144,217,.15); border-color: var(--blue); }
+
+.upload-card { background: white; border: 2px dashed rgba(74,144,217,.3); border-radius: 16px; padding: 2.5rem; margin-bottom: 1.5rem; text-align: center; transition: border-color var(--dur-base) var(--ease-smooth), box-shadow var(--dur-base) var(--ease-smooth), transform var(--dur-base) var(--ease-out-quint), background var(--dur-base) var(--ease-smooth); cursor: pointer; }
+.upload-card:hover { border-color: rgba(74,144,217,.5); background: rgba(74,144,217,.02); }
+.upload-card.drag-over { border-color: var(--blue); background: rgba(74,144,217,.05); box-shadow: 0 0 0 4px rgba(74,144,217,.12), 0 8px 32px rgba(74,144,217,.18); transform: scale(1.012); }
+.upload-icon { font-size: 2.2rem; margin-bottom: .85rem; }
+.upload-card h3 { font-size: 1.08rem; color: var(--dark); margin-bottom: .42rem; font-family: 'Sora', sans-serif; font-weight: 700; }
+.upload-card p { font-size: .89rem; color: var(--mid); margin-bottom: 1.1rem; line-height: 1.65; }
+.upload-formats { display: flex; gap: .42rem; justify-content: center; margin-bottom: 1.1rem; flex-wrap: wrap; }
+.fmt-pill { font-size: .73rem; font-weight: 700; padding: .22rem .65rem; border-radius: 20px; background: rgba(74,144,217,.1); color: var(--dark); }
+.upload-btn-row { display: flex; gap: .65rem; justify-content: center; flex-wrap: wrap; }
+.btn-upload { display: inline-flex; align-items: center; gap: .5rem; background: var(--dark); color: white; font-weight: 700; font-size: .9rem; padding: .72rem 1.4rem; border-radius: 9px; cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; transition: all .2s; }
+.btn-upload:hover { background: #0e2d52; transform: translateY(-1px); }
+.btn-manual-link { display: inline-flex; align-items: center; gap: .4rem; background: white; color: var(--mid); font-weight: 600; font-size: .9rem; padding: .72rem 1.4rem; border-radius: 9px; cursor: pointer; border: 1.5px solid var(--border); font-family: 'DM Sans', sans-serif; transition: all .2s; }
+.btn-manual-link:hover { border-color: var(--blue); color: var(--dark); }
+#fileInput { display: none; }
+.upload-progress { display: none; margin-top: 1.25rem; }
+.upload-progress.show { display: block; }
+.prog-track { background: rgba(74,144,217,.1); border-radius: 4px; height: 6px; margin-bottom: .48rem; overflow: hidden; }
+.prog-fill { height: 6px; border-radius: 4px; background: linear-gradient(90deg, var(--dark), var(--blue)); transition: transform var(--dur-slow) var(--ease-smooth); width: 100%; transform: scaleX(0); transform-origin: left; }
+.prog-status { font-size: .82rem; color: var(--mid); font-weight: 500; }
+
+.completion-banner { background: white; border-radius: 14px; border: 1.5px solid rgba(74,144,217,.12); padding: 1.15rem 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 2px 10px rgba(27,79,138,.04); }
+.completion-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: .68rem; flex-wrap: wrap; gap: .5rem; }
+.completion-label { font-size: .86rem; font-weight: 700; color: var(--dark); font-family: 'Sora', sans-serif; }
+.completion-pct { font-size: .84rem; font-weight: 800; color: var(--blue); font-variant-numeric: tabular-nums; }
+.completion-bar-track { background: var(--bg); border-radius: 4px; height: 8px; margin-bottom: .65rem; overflow: hidden; }
+.completion-bar-fill { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--dark), var(--blue)); transition: transform var(--dur-slow) var(--ease-smooth); width: 100%; transform: scaleX(0); transform-origin: left; }
+.completion-msg { font-size: .85rem; line-height: 1.6; }
+.completion-msg.incomplete { color: var(--mid); }
+.completion-msg.complete { color: var(--green); font-weight: 700; }
+
+/* ── SECTIONS OVERVIEW (Concept 1) ─────────────────────────────────── */
+.sections-overview { background: white; border-radius: 16px; border: 1.5px solid rgba(74,144,217,.12); margin-bottom: 1.5rem; overflow: hidden; box-shadow: 0 2px 12px rgba(27,79,138,.04); }
+.sections-overview-head { padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); }
+.sections-overview-head h3 { font-family: 'Sora', sans-serif; font-size: .88rem; font-weight: 700; color: var(--dark); }
+.section-row-link { display: flex; align-items: center; gap: 1rem; padding: .92rem 1.5rem; border-bottom: 1px solid var(--border); cursor: pointer; transition: background .15s; text-decoration: none; }
+.section-row-link:last-child { border-bottom: none; }
+.section-row-link:hover { background: rgba(74,144,217,.04); }
+.section-row-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(74,144,217,.08); display: flex; align-items: center; justify-content: center; font-size: .95rem; flex-shrink: 0; }
+.section-row-content { flex: 1; min-width: 0; }
+.section-row-title { font-size: .88rem; font-weight: 700; color: var(--dark); margin-bottom: .07rem; }
+.section-row-sub { font-size: .76rem; color: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.section-status-badge { font-family: 'Sora', sans-serif; font-size: .7rem; font-weight: 800; padding: .22rem .65rem; border-radius: 20px; white-space: nowrap; flex-shrink: 0; letter-spacing: .04em; }
+.ssb-complete { background: rgba(93,187,99,.12); color: #2a6e2e; }
+.ssb-inprogress { background: rgba(244,135,75,.12); color: #c0522a; }
+.ssb-notstarted { background: var(--bg); color: var(--soft); border: 1px solid var(--border); }
+.section-row-arrow { color: rgba(74,144,217,.45); font-size: 1.1rem; flex-shrink: 0; font-weight: 600; }
+
+.card { background: white; border-radius: 16px; border: 1.5px solid rgba(74,144,217,.12); margin-bottom: 1.5rem; overflow: hidden; box-shadow: 0 2px 12px rgba(27,79,138,.04); }
+.card-head { display: flex; align-items: center; justify-content: space-between; padding: 1.15rem 1.5rem; border-bottom: 1px solid var(--border); }
+.card-head-left { display: flex; align-items: center; gap: .75rem; }
+.card-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(74,144,217,.1); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+.card-head h2 { font-size: .94rem; font-family: 'Sora', sans-serif; font-weight: 700; color: var(--dark); }
+.card-head p { font-size: .76rem; color: var(--soft); margin-top: .12rem; }
+.card-body { padding: 1.5rem; }
+
+.form-group { margin-bottom: 1.1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+label { display: block; font-size: .73rem; font-weight: 700; color: var(--mid); margin-bottom: .42rem; letter-spacing: .06em; text-transform: uppercase; font-family: 'Sora', sans-serif; }
+.form-input, .form-textarea { width: 100%; padding: .74rem 1rem; border-radius: 9px; border: 1.5px solid rgba(74,144,217,.2); background: var(--bg); font-family: 'DM Sans', sans-serif; font-size: .94rem; color: var(--dark); outline: none; transition: border-color .2s, box-shadow .2s; box-sizing: border-box; }
+.form-input:focus, .form-textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(74,144,217,.1); background: white; }
+.form-textarea { resize: vertical; min-height: 96px; line-height: 1.65; }
+.form-hint { font-size: .76rem; color: var(--soft); margin-top: .38rem; line-height: 1.55; }
+.checkbox-row { display: flex; align-items: center; gap: .6rem; margin-bottom: .9rem; }
+.checkbox-row input { width: 16px; height: 16px; accent-color: var(--blue); cursor: pointer; }
+.checkbox-row label { font-size: .89rem; color: var(--mid); text-transform: none; letter-spacing: 0; font-family: 'DM Sans', sans-serif; font-weight: 400; margin: 0; cursor: pointer; }
+
+.skill-input-row { display: flex; gap: .65rem; margin-bottom: .68rem; }
+.skill-input-row .form-input { flex: 1; }
+.skills-wrap { display: flex; flex-wrap: wrap; gap: .48rem; min-height: 20px; }
+.skill-tag { display: inline-flex; align-items: center; gap: .35rem; background: rgba(74,144,217,.1); border: 1px solid rgba(74,144,217,.22); color: var(--dark); font-size: .82rem; font-weight: 600; padding: .3rem .75rem; border-radius: 20px; cursor: pointer; transition: background var(--dur-base) var(--ease-smooth), border-color var(--dur-base) var(--ease-smooth), color var(--dur-base) var(--ease-smooth), transform var(--dur-base) var(--ease-spring), opacity var(--dur-fast) var(--ease-smooth); }
+.skill-tag:hover { background: rgba(224,90,90,.1); border-color: rgba(224,90,90,.28); color: #a03030; transform: scale(1.04); }
+.skill-tag:active { transform: scale(.94); }
+.skill-tag::after { content: 'x'; font-size: .8rem; line-height: 1; opacity: .5; }
+.skill-tag.skill-entering { animation: skillIn var(--dur-slow) var(--ease-spring) forwards; }
+.skill-tag.skill-leaving  { animation: skillOut var(--dur-fast) var(--ease-smooth) forwards; pointer-events: none; }
+@keyframes skillIn  { from { opacity: 0; transform: scale(.72); } to { opacity: 1; transform: scale(1); } }
+@keyframes skillOut { from { opacity: 1; transform: scale(1); }   to { opacity: 0; transform: scale(.72); } }
+
+.entry-list { display: flex; flex-direction: column; gap: .78rem; margin-bottom: .78rem; }
+.entry-card { background: var(--bg); border-radius: 12px; border: 1.5px solid var(--border); overflow: hidden; transition: border-color var(--dur-base) var(--ease-smooth), background var(--dur-base) var(--ease-smooth), box-shadow var(--dur-base) var(--ease-smooth), transform var(--dur-base) var(--ease-out-quint); }
+.entry-card:hover { border-color: rgba(74,144,217,.3); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(27,79,138,.07); }
+.entry-card.editing { border-color: var(--blue); background: rgba(74,144,217,.03); box-shadow: 0 0 0 3px rgba(74,144,217,.1); }
+.entry-card.pending { border-style: dashed; opacity: .8; }
+.entry-card.entry-entering { animation: entryIn var(--dur-slow) var(--ease-out-quint) forwards; }
+@keyframes entryIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.entry-header { padding: 1.05rem 1.25rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.entry-info h4 { font-size: .94rem; font-weight: 700; color: var(--dark); margin-bottom: .2rem; }
+.entry-info p { font-size: .84rem; color: var(--mid); margin-bottom: .15rem; line-height: 1.5; }
+.entry-info span { font-size: .76rem; color: var(--soft); }
+.entry-actions { display: flex; gap: .42rem; flex-shrink: 0; }
+.btn-icon { width: 30px; height: 30px; border-radius: 8px; border: 1.5px solid var(--border); background: white; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .85rem; transition: all .2s; }
+.btn-icon:hover { border-color: var(--blue); background: rgba(74,144,217,.05); }
+.btn-icon.del:hover { border-color: #e05a5a; background: rgba(224,90,90,.06); }
+.delete-confirm { display: none; padding: .78rem 1.25rem; background: rgba(224,90,90,.06); border-top: 1px solid rgba(224,90,90,.2); align-items: center; gap: .85rem; }
+.delete-confirm.show { display: flex; }
+.delete-confirm p { font-size: .84rem; color: #a03030; font-weight: 600; flex: 1; margin: 0; }
+.btn-confirm-del { font-size: .82rem; font-weight: 700; padding: .42rem .92rem; border-radius: 7px; background: #e05a5a; color: white; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .2s; }
+.btn-confirm-del:hover { background: #c04444; }
+.btn-cancel-del { font-size: .82rem; font-weight: 600; padding: .42rem .85rem; border-radius: 7px; background: white; color: var(--mid); border: 1.5px solid var(--border); cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.empty-hint { text-align: center; padding: 2rem 1rem; }
+.empty-hint-icon { font-size: 1.85rem; margin-bottom: .5rem; }
+.empty-hint h4 { font-size: .9rem; font-weight: 700; color: var(--dark); margin-bottom: .28rem; font-family: 'Sora', sans-serif; }
+.empty-hint p { font-size: .84rem; color: var(--soft); }
+
+.add-form { background: var(--bg); border-radius: 12px; border: 1.5px dashed var(--border); padding: 1.25rem; margin-bottom: .78rem; display: none; }
+.add-form.open { display: block; animation: fadeIn .2s ease; }
+.form-mode-label { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-family: 'Sora', sans-serif; color: var(--blue); margin-bottom: .85rem; display: flex; align-items: center; gap: .5rem; }
+.form-mode-label .mode-tag { background: rgba(74,144,217,.1); border: 1px solid rgba(74,144,217,.2); border-radius: 20px; padding: .15rem .65rem; }
+
+@keyframes fadeIn      { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes spin        { to { transform: rotate(360deg); } }
+@keyframes popIn       { from { opacity: 0; transform: scale(.88) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes nextCardIn  { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.next-card-entering { animation: nextCardIn var(--dur-slow) var(--ease-out-quint) forwards; }
+
+.btn-add { display: inline-flex; align-items: center; gap: .45rem; font-size: .85rem; font-weight: 700; color: var(--blue); background: rgba(74,144,217,.08); border: 1.5px solid rgba(74,144,217,.22); padding: .55rem 1rem; border-radius: 8px; cursor: pointer; transition: all .2s; font-family: 'DM Sans', sans-serif; }
+.btn-add:hover { background: rgba(74,144,217,.15); border-color: var(--blue); }
+.btn-save-entry { display: inline-flex; align-items: center; gap: .45rem; font-size: .85rem; font-weight: 700; color: white; background: var(--green); border: none; padding: .6rem 1.18rem; border-radius: 8px; cursor: pointer; transition: all .2s; font-family: 'DM Sans', sans-serif; }
+.btn-save-entry:hover { background: #4aaa52; transform: translateY(-1px); }
+.btn-cancel-entry { font-size: .85rem; font-weight: 600; color: var(--soft); background: white; border: 1.5px solid var(--border); padding: .6rem 1rem; border-radius: 8px; cursor: pointer; transition: all .2s; font-family: 'DM Sans', sans-serif; }
+.btn-cancel-entry:hover { color: var(--dark); border-color: var(--mid); }
+.btn-row { display: flex; gap: .65rem; margin-top: .88rem; flex-wrap: wrap; }
+
+.inline-save { display: flex; justify-content: flex-end; margin-top: 1rem; }
+.btn-save-section { display: inline-flex; align-items: center; gap: .5rem; font-family: 'Sora', sans-serif; font-size: .92rem; font-weight: 800; color: white; background: linear-gradient(90deg, var(--orange), var(--orlt), var(--orange)); background-size: 200% auto; padding: .75rem 1.78rem; border-radius: 10px; border: none; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.btn-save-section:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(244,135,75,.4); }
+.btn-save-section:disabled { opacity: .6; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.next-card { display: none; border-radius: 16px; padding: 1.78rem 2rem; margin-top: 1.5rem; position: relative; overflow: hidden; }
+.next-card.show { display: block; }
+.next-card.teaser { background: white; border: 1.5px solid var(--border); }
+.next-card.teaser::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--blue), var(--sky)); }
+.next-card.complete { background: linear-gradient(135deg, var(--dark), #1a3f72); }
+.next-card.complete::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.04) 1.5px, transparent 1.5px); background-size: 22px 22px; }
+.next-card-inner { position: relative; z-index: 1; }
+.next-card.teaser .next-card-inner h3 { color: var(--dark); font-family: 'Sora', sans-serif; font-size: .96rem; font-weight: 700; margin-bottom: .38rem; }
+.next-card.teaser .next-card-inner p { color: var(--mid); font-size: .85rem; margin-bottom: 1.15rem; line-height: 1.65; }
+.next-card.complete .next-card-inner h3 { color: white; font-family: 'Sora', sans-serif; font-size: .96rem; font-weight: 700; margin-bottom: .38rem; }
+.next-card.complete .next-card-inner p { color: rgba(255,255,255,.65); font-size: .85rem; margin-bottom: 1.15rem; line-height: 1.65; max-width: 560px; }
+.next-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+.next-btn { display: inline-flex; align-items: center; gap: .5rem; font-size: .86rem; font-weight: 700; padding: .65rem 1.28rem; border-radius: 9px; text-decoration: none; transition: all .2s; font-family: 'DM Sans', sans-serif; }
+.next-btn.primary { background: var(--orange); color: white; }
+.next-btn.primary:hover { background: #e07540; transform: translateY(-1px); }
+.next-btn.ghost { background: rgba(255,255,255,.12); color: white; border: 1px solid rgba(255,255,255,.22); }
+.next-btn.ghost:hover { background: rgba(255,255,255,.2); }
+.next-btn.ghost-dark { background: var(--bg); color: var(--dark); border: 1.5px solid var(--border); }
+.next-btn.ghost-dark:hover { border-color: var(--blue); color: var(--blue); }
+.tools-preview { display: flex; gap: .65rem; flex-wrap: wrap; }
+.tool-preview-chip { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem 1rem; border-radius: 24px; font-size: .84rem; font-weight: 700; border: 1.5px solid var(--border); color: var(--soft); background: var(--bg); }
+.tool-preview-chip.unlocked { background: rgba(74,144,217,.08); border-color: rgba(74,144,217,.25); color: var(--dark); }
+
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 300; display: none; align-items: center; justify-content: center; padding: 1.5rem; backdrop-filter: blur(4px); }
+.modal-overlay.open { display: flex; }
+.modal { background: white; border-radius: 20px; width: 100%; max-width: 460px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.25); animation: popIn var(--dur-slow) var(--ease-spring) both; }
+.modal-head { padding: 1.28rem 1.5rem; border-bottom: 1px solid var(--border); }
+.modal-head h3 { font-size: 1.02rem; color: var(--dark); margin-bottom: .22rem; font-family: 'Sora', sans-serif; font-weight: 700; }
+.modal-head p { font-size: .85rem; color: var(--mid); }
+.modal-body { padding: 1.28rem; display: flex; flex-direction: column; gap: .68rem; }
+.modal-opt { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem 1.1rem; border-radius: 12px; border: 2px solid var(--border); cursor: pointer; transition: all .2s; }
+.modal-opt:hover { border-color: var(--blue); background: rgba(74,144,217,.04); }
+.modal-opt.selected { border-color: var(--blue); background: rgba(74,144,217,.07); }
+.modal-opt-icon { font-size: 1.42rem; flex-shrink: 0; }
+.modal-opt strong { display: block; font-size: .9rem; color: var(--dark); margin-bottom: .2rem; font-family: 'Sora', sans-serif; }
+.modal-opt p { font-size: .82rem; color: var(--mid); line-height: 1.5; margin: 0; }
+.modal-actions { padding: 1rem 1.28rem; border-top: 1px solid var(--border); display: flex; gap: .65rem; }
+.btn-modal-ok { flex: 1; background: var(--orange); color: white; font-weight: 700; font-size: .92rem; padding: .75rem; border-radius: 8px; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background .2s; }
+.btn-modal-ok:hover { background: #e07540; }
+.btn-modal-cancel { background: white; color: var(--mid); font-weight: 600; font-size: .9rem; padding: .75rem 1.1rem; border-radius: 8px; border: 1.5px solid var(--border); cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.spinner-sm { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.3); border-top-color: white; border-radius: 50%; animation: spin .7s linear infinite; display: inline-block; vertical-align: middle; }
+
+@media (max-width: 768px) {
+  .app-main { max-width: none; }
+  .form-row { grid-template-columns: 1fr; }
+  .next-actions, .tools-preview { flex-direction: column; }
+  .next-btn { justify-content: center; }
+}
+@media (max-width: 600px) {
+  .upload-btn-row { flex-direction: column; }
+  .btn-upload, .btn-manual-link { width: 100%; justify-content: center; }
+  .page-header { flex-direction: column; }
+  .btn-row { flex-direction: column; }
+  .btn-save-entry, .btn-cancel-entry { width: 100%; justify-content: center; text-align: center; }
+  .sections-overview-head, .section-row-link { padding-left: 1rem; padding-right: 1rem; }
+  .card-body { padding: 1.1rem 1rem; }
+  .card-head { padding: .95rem 1rem; }
+  .entry-header { flex-direction: column; gap: .65rem; }
+  .entry-actions { align-self: flex-end; }
+  .section-row-sub { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+  <aside class="app-sidebar">
+    <div class="sidebar-logo">
+      <a href="dashboard.html">Cleared<span style="color:var(--orange)">Path</span></a>
+    </div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section">Main</div>
+      <a class="sidebar-item" href="dashboard.html"><span class="sidebar-icon">&#8862;</span> Dashboard</a>
+      <div class="sidebar-section">Tools</div>
+      <a class="sidebar-item" href="ATS.html"><span class="sidebar-icon">&#9676;</span> CV Match</a>
+      <a class="sidebar-item" href="tailor.html"><span class="sidebar-icon">&#9993;</span> Cover Letter</a>
+      <a class="sidebar-item" href="cv-library.html"><span class="sidebar-icon">&#128193;</span> CV Library</a>
+      <div class="sidebar-section">Account</div>
+      <a class="sidebar-item active" href="profile.html"><span class="sidebar-icon">&#8857;</span> Profile</a>
+      <a class="sidebar-item" href="account-settings.html"><span class="sidebar-icon">&#9881;</span> Account Settings</a>
+      <button class="sidebar-item" id="logoutBtn"><span class="sidebar-icon">&rarr;</span> Log out</button>
+    </div>
+    <div class="sidebar-bottom">
+      <a class="pro-pill" id="proPill" href="pricing.html">&#10022; Upgrade to Pro</a>
+      <div class="sidebar-user" role="button" tabindex="0" aria-label="Go to profile">
+        <div class="user-av" id="userAvatar">?</div>
+        <div>
+          <div class="user-name" id="userName">Loading...</div>
+          <div class="user-plan" id="userPlan">Free</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Open menu" style="margin-bottom:1rem">&#9776; Menu</button>
+
+    <div class="page-header">
+      <div class="page-header-text">
+        <h1 id="pageTitle" data-enter style="--enter-delay:0ms">My CV Profile</h1>
+        <p id="pageSubtitle" data-enter style="--enter-delay:100ms">Your career history powers every CV upgrade, cover letter and match score. Set it up once, use it everywhere.</p>
+      </div>
+      <button class="btn-update-cv" id="updateCvBtn" style="display:none" onclick="showUploadPanel()">&#128393; Update CV</button>
+    </div>
+
+    <div class="upload-card" id="uploadCard"
+      ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">
+      <div class="upload-icon">&#128206;</div>
+      <h3 id="uploadCardTitle">Upload your CV to auto-fill everything</h3>
+      <p id="uploadCardSub">We'll extract your experience, education and skills automatically. No manual entry needed.</p>
+      <div class="upload-formats">
+        <span class="fmt-pill">PDF</span>
+        <span class="fmt-pill">Word .docx</span>
+        <span class="fmt-pill">.rtf</span>
+        <span class="fmt-pill">.odt</span>
+        <span class="fmt-pill">.txt</span>
+      </div>
+      <div class="upload-btn-row">
+        <button class="btn-upload" onclick="document.getElementById('fileInput').click()">&#128196; Upload CV</button>
+        <button class="btn-manual-link" onclick="scrollToSummary()">Fill in manually</button>
+      </div>
+      <input type="file" id="fileInput" accept=".pdf,.docx,.rtf,.odt,.txt" onchange="handleFileSelect(event)">
+      <div class="upload-progress" id="uploadProgress">
+        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+        <div class="prog-status" id="progStatus"></div>
+      </div>
+    </div>
+
+    <div class="completion-banner" data-reveal="up">
+      <div class="completion-row">
+        <span class="completion-label">Profile completion</span>
+        <span class="completion-pct" id="completionPct">0%</span>
+      </div>
+      <div class="completion-bar-track">
+        <div class="completion-bar-fill" id="completionBar"></div>
+      </div>
+      <p class="completion-msg incomplete" id="completionMsg">Add your work experience to get started.</p>
+    </div>
+
+    <!-- SECTIONS OVERVIEW (Concept 1) -->
+    <div class="sections-overview" id="sectionsOverview" data-reveal="up">
+      <div class="sections-overview-head">
+        <h3>Your profile sections</h3>
+      </div>
+      <a class="section-row-link" onclick="document.getElementById('summaryCard').scrollIntoView({behavior:'smooth'});return false;" href="#summaryCard">
+        <div class="section-row-icon">&#128221;</div>
+        <div class="section-row-content">
+          <div class="section-row-title">Professional Summary</div>
+          <div class="section-row-sub">Appears at the top of every upgraded CV and cover letter</div>
+        </div>
+        <span class="section-status-badge ssb-notstarted" id="so-summary">Not started</span>
+        <span class="section-row-arrow">&#8250;</span>
+      </a>
+      <a class="section-row-link" onclick="document.getElementById('expCard').scrollIntoView({behavior:'smooth'});return false;" href="#expCard">
+        <div class="section-row-icon">&#128188;</div>
+        <div class="section-row-content">
+          <div class="section-row-title">Work Experience</div>
+          <div class="section-row-sub">Your roles, used to generate CV bullet points</div>
+        </div>
+        <span class="section-status-badge ssb-notstarted" id="so-experience">Not started</span>
+        <span class="section-row-arrow">&#8250;</span>
+      </a>
+      <a class="section-row-link" onclick="document.getElementById('skillsCard').scrollIntoView({behavior:'smooth'});return false;" href="#skillsCard">
+        <div class="section-row-icon">&#9889;</div>
+        <div class="section-row-content">
+          <div class="section-row-title">Skills</div>
+          <div class="section-row-sub">Key skills used for keyword matching against job descriptions</div>
+        </div>
+        <span class="section-status-badge ssb-notstarted" id="so-skills">Not started</span>
+        <span class="section-row-arrow">&#8250;</span>
+      </a>
+      <a class="section-row-link" onclick="document.getElementById('eduCard').scrollIntoView({behavior:'smooth'});return false;" href="#eduCard">
+        <div class="section-row-icon">&#127891;</div>
+        <div class="section-row-content">
+          <div class="section-row-title">Education</div>
+          <div class="section-row-sub">Degrees, qualifications and certifications</div>
+        </div>
+        <span class="section-status-badge ssb-notstarted" id="so-education">Not started</span>
+        <span class="section-row-arrow">&#8250;</span>
+      </a>
+    </div>
+
+    <div data-reveal-group>
+    <div class="card" id="summaryCard" data-reveal="up">
+      <div class="card-head">
+        <div class="card-head-left">
+          <div class="card-icon">&#128221;</div>
+          <div><h2>Professional Summary</h2><p>2 to 3 sentences used as the base for every generated CV</p></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="form-group">
+          <label for="summary">Summary</label>
+          <textarea class="form-textarea" id="summary" rows="4"
+            placeholder="e.g. Experienced Software Engineer with 4+ years building full-stack web applications at scale. Specialised in React, Node.js and cloud infrastructure. Passionate about developer experience and shipping at speed."></textarea>
+          <div class="form-hint">Used directly when upgrading CVs and writing cover letters. The more specific, the better.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="skillsCard" data-reveal="up">
+      <div class="card-head">
+        <div class="card-head-left">
+          <div class="card-icon">&#9889;</div>
+          <div><h2>Skills</h2><p>Key skills and tools used for keyword matching</p></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="skill-input-row">
+          <input class="form-input" id="skillInput" type="text" placeholder="e.g. React, Node.js, Product Strategy. Separate with commas" autocomplete="off">
+          <button class="btn-add" onclick="addSkill()">+ Add</button>
+        </div>
+        <div class="skills-wrap" id="skillsWrap">
+          <span style="font-size:.84rem;color:var(--soft)">No skills added yet</span>
+        </div>
+        <div class="form-hint" style="margin-top:.65rem">Press Enter or click Add. Click a skill to remove it.</div>
+      </div>
+    </div>
+
+    <div class="card" id="expCard" data-reveal="up" style="margin-top:1.5rem">
+      <div class="card-head">
+        <div class="card-head-left">
+          <div class="card-icon">&#128188;</div>
+          <div><h2>Work Experience</h2><p>Your roles, most recent first</p></div>
+        </div>
+        <button class="btn-add" onclick="openAddExp()">+ Add Role</button>
+      </div>
+      <div class="card-body">
+        <div class="add-form" id="expForm">
+          <div class="form-mode-label"><span id="expFormModeTag" class="mode-tag">New role</span></div>
+          <div class="form-row" style="margin-bottom:1rem">
+            <div class="form-group" style="margin:0">
+              <label>Job Title *</label>
+              <input class="form-input" id="exp_title" type="text" placeholder="Senior Product Manager" autocomplete="off">
+            </div>
+            <div class="form-group" style="margin:0">
+              <label>Company *</label>
+              <input class="form-input" id="exp_company" type="text" placeholder="Monzo" autocomplete="off">
+            </div>
+          </div>
+          <div class="form-row" style="margin-bottom:.78rem">
+            <div class="form-group" style="margin:0">
+              <label>Start Date</label>
+              <input class="form-input" id="exp_start" type="month">
+            </div>
+            <div class="form-group" style="margin:0">
+              <label>End Date</label>
+              <input class="form-input" id="exp_end" type="month">
+            </div>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="exp_current" onchange="toggleCurrent()">
+            <label for="exp_current">I currently work here</label>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea class="form-textarea" id="exp_desc" rows="2" placeholder="Brief overview of your responsibilities..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Key Achievements <span style="font-size:.7rem;font-weight:500;text-transform:none;letter-spacing:0;color:var(--soft)">(one per line)</span></label>
+            <textarea class="form-textarea" id="exp_bullets" rows="4"
+              placeholder="Grew MAU by 40% through targeted feature rollout&#10;Led a cross-functional team of 8 engineers&#10;Reduced churn by 18% in Q3&#10;&#10;Include numbers where possible."></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn-save-entry" id="expSaveBtn" onclick="saveExperience()">Save Role</button>
+            <button class="btn-cancel-entry" onclick="cancelExpForm()">Cancel</button>
+          </div>
+        </div>
+        <div class="entry-list" id="expList"></div>
+        <div class="empty-hint" id="expEmpty">
+          <div class="empty-hint-icon">&#128188;</div>
+          <h4>No roles added yet</h4>
+          <p>Add your most recent role first</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="eduCard" data-reveal="up">
+      <div class="card-head">
+        <div class="card-head-left">
+          <div class="card-icon">&#127891;</div>
+          <div><h2>Education</h2><p>Degrees, qualifications and certifications</p></div>
+        </div>
+        <button class="btn-add" onclick="openAddEdu()">+ Add Education</button>
+      </div>
+      <div class="card-body">
+        <div class="add-form" id="eduForm">
+          <div class="form-mode-label"><span id="eduFormModeTag" class="mode-tag">New qualification</span></div>
+          <div class="form-group">
+            <label>Institution *</label>
+            <input class="form-input" id="edu_institution" type="text" placeholder="University of Manchester" autocomplete="off">
+          </div>
+          <div class="form-row" style="margin-bottom:1rem">
+            <div class="form-group" style="margin:0">
+              <label>Degree</label>
+              <input class="form-input" id="edu_degree" type="text" placeholder="BSc">
+            </div>
+            <div class="form-group" style="margin:0">
+              <label>Field of Study</label>
+              <input class="form-input" id="edu_field" type="text" placeholder="Computer Science">
+            </div>
+          </div>
+          <div class="form-row" style="margin-bottom:.28rem">
+            <div class="form-group" style="margin:0">
+              <label>Start Date</label>
+              <input class="form-input" id="edu_start" type="month">
+            </div>
+            <div class="form-group" style="margin:0">
+              <label>End Date</label>
+              <input class="form-input" id="edu_end" type="month">
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn-save-entry" id="eduSaveBtn" onclick="saveEducation()">Save Education</button>
+            <button class="btn-cancel-entry" onclick="cancelEduForm()">Cancel</button>
+          </div>
+        </div>
+        <div class="entry-list" id="eduList"></div>
+        <div class="empty-hint" id="eduEmpty">
+          <div class="empty-hint-icon">&#127891;</div>
+          <h4>No education added yet</h4>
+          <p>Add your most recent qualification first</p>
+        </div>
+      </div>
+    </div>
+
+    </div><!-- /data-reveal-group -->
+
+    <div class="inline-save">
+      <button class="btn-save-section" id="saveSummaryBtn" onclick="saveSummaryAndSkills()">
+        <span id="saveBtnText">Save</span>
+        <span id="saveBtnArrow"> &rarr;</span>
+      </button>
+    </div>
+
+    <div class="next-card" id="nextCard">
+      <div class="next-card-inner">
+        <h3 id="nextCardTitle">Your profile is almost ready</h3>
+        <p id="nextCardSub">Complete the missing sections to unlock every tool.</p>
+        <div id="nextCardActions"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="modal-overlay" id="mergeModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>You already have a profile</h3>
+      <p>What would you like to do with data from your uploaded CV?</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-opt selected" id="opt-overwrite" onclick="selectMode('overwrite')">
+        <div class="modal-opt-icon">&#128260;</div>
+        <div><strong>Replace my profile</strong><p>Replace everything with data from the new CV.</p></div>
+      </div>
+      <div class="modal-opt" id="opt-merge" onclick="selectMode('merge')">
+        <div class="modal-opt-icon">&#128256;</div>
+        <div><strong>Merge with existing</strong><p>Keep your existing data and fill gaps from the new CV.</p></div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-modal-ok" onclick="confirmUpload()">Continue</button>
+      <button class="btn-modal-cancel" onclick="cancelUpload()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/auth.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/shared.js?v=2"></script>
+<script>
+'use strict'
+
+// ── STATE ──────────────────────────────────────────────────────────────────────────
+let skills             = []
+let experience         = []
+let education          = []
+let pendingFile        = null
+let uploadMode         = 'overwrite'
+let hasExistingProfile = false
+let editingExpId       = null
+let editingEduId       = null
+let currentUserId      = null
+let userName           = ''
+
+// ── INIT ─────────────────────────────────────────────────────────────────────────────
+;(async () => {
+  try {
+    const ok = await AUTH.guard()
+    if (!ok) return
+    const user = AUTH.getUser()
+    if (!user?.id) return
+    currentUserId = user.id
+    const profile = await AUTH.loadProfile()
+    AUTH.initUI()
+    if (AUTH.isPro()) {
+      document.getElementById('sidebarUpgradeItem')?.remove()
+      document.getElementById('proPill')?.remove()
+    }
+    const full = profile?.full_name || user?.user_metadata?.full_name || user?.email?.split('@')[0] || ''
+    userName = full.split(' ')[0]
+    await loadProfile()
+  } catch (err) {
+    console.error('[profile/init]', err)
+    window.showToast?.('Could not load your profile. Please refresh.', 'error')
+  }
+})()
+
+// ── LOAD PROFILE ───────────────────────────────────────────────────────────────
+async function loadProfile() {
+  try {
+    const [careerRes, expRes, eduRes] = await Promise.all([
+      window.SB.from('career_profiles').select('*').eq('user_id', currentUserId).maybeSingle(),
+      window.SB.from('work_experience').select('*').eq('user_id', currentUserId).order('start_date', { ascending: false }),
+      window.SB.from('education').select('*').eq('user_id', currentUserId).order('start_date', { ascending: false })
+    ])
+
+    if (careerRes.error && careerRes.error.code !== 'PGRST116') {
+      console.error('[profile] career_profiles:', careerRes.error.message, careerRes.error.code)
+      window.showToast('Could not load your profile. Try refreshing the page.', 'error')
+    }
+    if (expRes.error && expRes.error.code !== 'PGRST116') {
+      console.error('[profile] work_experience:', expRes.error.message, expRes.error.code)
+    }
+    if (eduRes.error && eduRes.error.code !== 'PGRST116') {
+      console.error('[profile] education:', eduRes.error.message, eduRes.error.code)
+    }
+
+    const career = careerRes.data
+    const exp    = expRes.data || []
+    const edu    = eduRes.data || []
+
+    if (career) {
+      hasExistingProfile = true
+      if (career.summary)        { document.getElementById('summary').value = career.summary }
+      if (career.skills?.length) { skills = career.skills; renderSkills() }
+    }
+    if (exp.length) { experience = exp; renderExperience() }
+    if (edu.length) { education  = edu; renderEducation() }
+
+    if (hasExistingProfile) {
+      document.getElementById('uploadCardTitle').textContent = 'Update your CV data'
+      document.getElementById('uploadCardSub').textContent   = 'Upload a new CV to replace or merge with your existing profile data.'
+      collapseUploadCard()
+    }
+
+    updateCompletion()
+  } catch (err) {
+    console.error('[loadProfile]', err)
+    window.showToast('Could not load your profile. Try refreshing the page.', 'error')
+    updateCompletion()
+  }
+}
+
+// ── HEADER ─────────────────────────────────────────────────────────────────────────
+function updateHeader(pct) {
+  const title = document.getElementById('pageTitle')
+  const sub   = document.getElementById('pageSubtitle')
+  if (!title || !sub) return
+  const name = userName || ''
+  if (pct === 0) {
+    title.textContent = name ? `Hi ${name}, let's build your profile` : "Let's build your profile"
+    sub.textContent   = 'Upload your CV or fill in each section manually. Once complete, every ClearedPath tool will use it.'
+  } else if (pct < 75) {
+    title.textContent = name ? `Hi ${name}, your profile is ${pct}% complete` : `Your profile is ${pct}% complete`
+    sub.textContent   = 'Keep going. Each section you add makes every tool more accurate.'
+  } else if (pct < 100) {
+    title.textContent = name ? `Almost there, ${name}` : 'Almost there'
+    sub.textContent   = 'Just a couple more sections to go. Finish your profile to unlock every tool in full.'
+  } else {
+    title.textContent = name ? `You're all set, ${name}` : 'Your profile is complete'
+    sub.textContent   = 'Your profile is powering every tool. Upgrade a CV, check a match score or write a cover letter.'
+    document.getElementById('updateCvBtn').style.display = 'inline-flex'
+  }
+}
+
+// ── UPLOAD ───────────────────────────────────────────────────────────────────────────
+function showUploadPanel() {
+  document.getElementById('uploadCard').style.display = 'block'
+  document.getElementById('uploadCard').scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+function scrollToSummary() {
+  document.getElementById('summaryCard').scrollIntoView({ behavior: 'smooth' })
+  document.getElementById('summary').focus()
+}
+function onDragOver(e)  { e.preventDefault(); document.getElementById('uploadCard').classList.add('drag-over') }
+function onDragLeave()  { document.getElementById('uploadCard').classList.remove('drag-over') }
+function onDrop(e) {
+  e.preventDefault()
+  document.getElementById('uploadCard').classList.remove('drag-over')
+  if (e.dataTransfer.files[0]) processUpload(e.dataTransfer.files[0])
+}
+function handleFileSelect(e) { if (e.target.files[0]) processUpload(e.target.files[0]) }
+
+function processUpload(file) {
+  if (!/\.(pdf|docx|rtf|odt|txt)$/i.test(file.name)) {
+    window.showToast('Please upload a PDF, .docx, .rtf, .odt or .txt file.', 'error')
+    return
+  }
+  if (file.size > 10 * 1024 * 1024) {
+    window.showToast('File too large. Maximum 10 MB.', 'error')
+    return
+  }
+  pendingFile = file
+  if (hasExistingProfile) {
+    document.getElementById('mergeModal').classList.add('open')
+  } else {
+    doUpload('overwrite')
+  }
+}
+function selectMode(m) {
+  uploadMode = m
+  document.getElementById('opt-overwrite').classList.toggle('selected', m === 'overwrite')
+  document.getElementById('opt-merge').classList.toggle('selected',     m === 'merge')
+}
+function confirmUpload() { document.getElementById('mergeModal').classList.remove('open'); doUpload(uploadMode) }
+function cancelUpload()  { document.getElementById('mergeModal').classList.remove('open'); pendingFile = null }
+
+async function doUpload(mode) {
+  if (!pendingFile || !currentUserId) return
+  const token = await AUTH.getValidToken()
+  if (!token) { window.showToast('Session expired. Please log in again.', 'error'); return }
+
+  const progWrap = document.getElementById('uploadProgress')
+  const fill     = document.getElementById('progFill')
+  const status   = document.getElementById('progStatus')
+  progWrap.classList.add('show')
+  setProgr(fill, status, 10, `Reading ${pendingFile.name}\u2026`)
+
+  try {
+    setProgr(fill, status, 30, 'Reading your CV\u2026')
+
+    const res = await API.uploadCv(pendingFile, mode)
+
+    if (!res.ok) {
+      window.showToast(res.error || 'Upload failed. Please try again.', 'error')
+      progWrap.classList.remove('show')
+      return
+    }
+
+    const p           = res.data.profile || {}
+    const parsedRoles = Array.isArray(p.work_experience) ? p.work_experience.filter(e => e.job_title && e.company) : []
+    const parsedSkills= Array.isArray(p.skills)          ? p.skills.filter(Boolean)          : []
+    const parsedEdu   = Array.isArray(p.education)       ? p.education.filter(e => e.institution) : []
+    const hasAnyData  = p.summary || parsedSkills.length || parsedRoles.length || parsedEdu.length
+
+    if (!hasAnyData) {
+      window.showToast('Could not read enough data from your CV. Try a different file format, or fill in manually.', 'error')
+      progWrap.classList.remove('show')
+      return
+    }
+
+    setProgr(fill, status, 50, 'Filling in your profile\u2026')
+
+    const sumToSave   = (p.summary || '').trim() || document.getElementById('summary').value.trim()
+    const finalSkills = mode === 'overwrite' ? parsedSkills : [...new Set([...skills, ...parsedSkills])]
+
+    if (sumToSave) document.getElementById('summary').value = sumToSave
+    if (finalSkills.length) { skills = finalSkills; renderSkills() }
+
+    if (parsedRoles.length) {
+      const tempExp = parsedRoles.map((e, i) => ({
+        id:            `pending-${Date.now()}-${i}`,
+        user_id:       currentUserId,
+        job_title:     String(e.job_title).trim(),
+        company:       String(e.company).trim(),
+        start_date:    e.start_date    ?? null,
+        end_date:      e.is_current    ? null : (e.end_date ?? null),
+        is_current:    !!e.is_current,
+        description:   e.description  ?? null,
+        bullet_points: Array.isArray(e.bullet_points) ? e.bullet_points.filter(Boolean) : []
+      }))
+      experience = mode === 'overwrite' ? tempExp : [...experience, ...tempExp]
+      renderExperience()
+    }
+
+    if (parsedEdu.length) {
+      const tempEdu = parsedEdu.map((e, i) => ({
+        id:             `pending-edu-${Date.now()}-${i}`,
+        user_id:        currentUserId,
+        institution:    String(e.institution).trim(),
+        degree:         e.degree         ?? null,
+        field_of_study: e.field_of_study ?? null,
+        start_date:     e.start_date     ?? null,
+        end_date:       e.end_date       ?? null
+      }))
+      education = mode === 'overwrite' ? tempEdu : [...education, ...tempEdu]
+      renderEducation()
+    }
+
+    const saveErrors = []
+    setProgr(fill, status, 65, 'Saving your data\u2026')
+
+    if (sumToSave || finalSkills.length) {
+      const { error } = await window.SB
+        .from('career_profiles')
+        .upsert(
+          { user_id: currentUserId, summary: sumToSave, skills: finalSkills, updated_at: new Date().toISOString() },
+          { onConflict: 'user_id' }
+        )
+      if (error) { console.error('[doUpload] upsert career_profiles:', error.message, error.code); saveErrors.push('summary and skills') }
+    }
+
+    setProgr(fill, status, 78, 'Saving experience\u2026')
+
+    const { data: freshRows, error: freshErr } = await window.SB
+      .from('work_experience')
+      .select('*')
+      .eq('user_id', currentUserId)
+      .order('start_date', { ascending: false })
+    if (!freshErr && Array.isArray(freshRows)) {
+      experience = freshRows
+      renderExperience()
+    }
+
+    setProgr(fill, status, 90, 'Saving education\u2026')
+
+    if (parsedEdu.length) {
+      if (mode === 'overwrite') { await window.SB.from('education').delete().eq('user_id', currentUserId) }
+      const eduRows = parsedEdu.map(e => ({
+        user_id:        currentUserId,
+        institution:    String(e.institution).trim(),
+        degree:         e.degree         ?? null,
+        field_of_study: e.field_of_study ?? null,
+        start_date:     sanitiseDate(toDateStr(e.start_date)),
+        end_date:       sanitiseDate(toDateStr(e.end_date))
+      }))
+      const { data: eduData, error } = await window.SB.from('education').insert(eduRows).select()
+      if (!error && eduData) {
+        const nonPending = education.filter(e => !String(e.id).startsWith('pending-edu-'))
+        education = mode === 'overwrite' ? eduData : [...nonPending, ...eduData]
+        renderEducation()
+      } else if (error) { console.error('[doUpload] insert education:', error.message, error.code); saveErrors.push('education') }
+    }
+
+    setProgr(fill, status, 100, 'Done!')
+    hasExistingProfile = true
+    updateCompletion()
+    collapseUploadCard()
+
+    if (saveErrors.length) {
+      window.showToast(`Profile loaded but ${saveErrors.join(' and ')} could not be saved. Check your connection, then use the Save button on each section.`, 'error')
+    } else {
+      const parts2 = []
+      if (parsedRoles.length)  parts2.push(`${parsedRoles.length} role${parsedRoles.length !== 1 ? 's' : ''}`)
+      if (parsedEdu.length)    parts2.push(`${parsedEdu.length} qualification${parsedEdu.length !== 1 ? 's' : ''}`)
+      if (finalSkills.length)  parts2.push(`${finalSkills.length} skills`)
+      window.showToast(`Profile imported${parts2.length ? ': ' + parts2.join(', ') : ''}.`)
+    }
+
+    setTimeout(() => { progWrap.classList.remove('show'); fill.style.transform = 'scaleX(0)' }, 2500)
+
+  } catch (err) {
+    console.error('[doUpload] unexpected:', err)
+    window.showToast('Something went wrong. Please try again.', 'error')
+    progWrap.classList.remove('show')
+  } finally {
+    pendingFile = null
+    document.getElementById('fileInput').value = ''
+  }
+}
+
+function setProgr(fill, status, pct, msg) { fill.style.transform = 'scaleX(' + (pct / 100) + ')'; status.textContent = msg }
+function collapseUploadCard() {
+  document.getElementById('uploadCard').style.display  = 'none'
+  document.getElementById('updateCvBtn').style.display = 'inline-flex'
+}
+function toDateStr(val) {
+  if (!val) return null
+  const s = String(val).trim()
+  return s.length === 7 ? s + '-01' : s
+}
+
+function sanitiseDate(val) {
+  if (!val) return null
+  const s = String(val).trim()
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s        // already ISO
+  if (/^\d{4}$/.test(s))             return s + '-01-01'  // year only
+  return null
+}
+
+// ── SKILLS ───────────────────────────────────────────────────────────────────────────
+function renderSkills(newlyAddedCount) {
+  const wrap = document.getElementById('skillsWrap')
+  if (!skills.length) { wrap.innerHTML = '<span style="font-size:.84rem;color:var(--soft)">No skills added yet</span>'; updateCompletion(); return }
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  wrap.innerHTML = skills.map((s, i) => `<span class="skill-tag" onclick="removeSkill(${i})">${esc(s)}</span>`).join('')
+  if (!reduced && newlyAddedCount > 0) {
+    const tags = wrap.querySelectorAll('.skill-tag')
+    const start = tags.length - newlyAddedCount
+    for (let i = start; i < tags.length; i++) {
+      tags[i].classList.add('skill-entering')
+      ;((tag) => { tag.addEventListener('animationend', () => tag.classList.remove('skill-entering'), { once: true }) })(tags[i])
+    }
+  }
+  updateCompletion()
+}
+function addSkill() {
+  const inp = document.getElementById('skillInput')
+  const val = inp.value.trim()
+  if (!val) return
+  const before = skills.length
+  val.split(',').forEach(s => { const t = s.trim(); if (t && !skills.includes(t)) skills.push(t) })
+  inp.value = ''
+  renderSkills(skills.length - before)
+}
+function removeSkill(i) { skills.splice(i, 1); renderSkills() }
+document.getElementById('skillInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addSkill() } })
+document.getElementById('summary').addEventListener('input', updateCompletion)
+
+// ── EXPERIENCE ───────────────────────────────────────────────────────────────────────────
+function openAddExp() {
+  editingExpId = null; clearExpForm()
+  document.getElementById('expFormModeTag').textContent = 'New role'
+  document.getElementById('expSaveBtn').textContent     = 'Save Role'
+  document.getElementById('expForm').classList.add('open')
+  document.getElementById('expForm').scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+}
+function editExperience(idx) {
+  const entry = experience[idx]
+  if (!entry) return
+  if (String(entry.id).startsWith('pending-')) { window.showToast('This role is still being saved. Please wait a moment then try again.', 'error'); return }
+  editingExpId = entry.id
+  document.getElementById('exp_title').value     = entry.job_title    || ''
+  document.getElementById('exp_company').value   = entry.company      || ''
+  document.getElementById('exp_start').value     = (entry.start_date  || '').slice(0, 7)
+  document.getElementById('exp_end').value       = (entry.end_date    || '').slice(0, 7)
+  document.getElementById('exp_current').checked = !!entry.is_current
+  document.getElementById('exp_desc').value      = entry.description  || ''
+  document.getElementById('exp_bullets').value   = (entry.bullet_points || []).join('\n')
+  toggleCurrent()
+  document.getElementById('expFormModeTag').textContent = 'Editing role'
+  document.getElementById('expSaveBtn').textContent     = 'Update Role'
+  document.getElementById('expForm').classList.add('open')
+  document.getElementById('expForm').scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  document.querySelectorAll('#expList .entry-card').forEach(c => c.classList.remove('editing'))
+  const card = document.getElementById(`exp-${idx}`)
+  if (card) card.classList.add('editing')
+}
+function cancelExpForm() {
+  editingExpId = null; clearExpForm()
+  document.getElementById('expForm').classList.remove('open')
+  document.getElementById('expFormModeTag').textContent = 'New role'
+  document.getElementById('expSaveBtn').textContent     = 'Save Role'
+  document.querySelectorAll('#expList .entry-card').forEach(c => c.classList.remove('editing'))
+}
+function toggleCurrent() {
+  const current = document.getElementById('exp_current').checked
+  const endEl   = document.getElementById('exp_end')
+  endEl.disabled = current
+  if (current) endEl.value = ''
+}
+async function saveExperience() {
+  const job_title  = document.getElementById('exp_title').value.trim()
+  const company    = document.getElementById('exp_company').value.trim()
+  const is_current = document.getElementById('exp_current').checked
+  if (!job_title) { window.showToast('Job title is required.', 'error'); return }
+  if (!company)   { window.showToast('Company is required.', 'error');   return }
+  const payload = {
+    job_title, company,
+    start_date:    toDateStr(document.getElementById('exp_start').value),
+    end_date:      is_current ? null : toDateStr(document.getElementById('exp_end').value),
+    is_current,
+    description:   document.getElementById('exp_desc').value.trim() || null,
+    bullet_points: document.getElementById('exp_bullets').value.trim().split('\n').map(b => b.replace(/^[\u2022\-*]\s*/, '').trim()).filter(Boolean)
+  }
+  try {
+    if (editingExpId) {
+      const { data, error } = await window.SB.from('work_experience').update(payload).eq('id', editingExpId).select().single()
+      if (error) { window.showToast(error.message || 'Failed to update.', 'error'); return }
+      const idx = experience.findIndex(e => e.id === editingExpId)
+      if (idx !== -1) experience[idx] = data
+      window.showToast('Role updated!')
+    } else {
+      const { data, error } = await window.SB.from('work_experience').insert({ user_id: currentUserId, ...payload }).select().single()
+      if (error) { window.showToast(error.message || 'Failed to save.', 'error'); return }
+      experience.push(data); hasExistingProfile = true
+      window.showToast('Role saved!')
+    }
+    renderExperience(editingExpId ? 0 : 1); cancelExpForm()
+  } catch (err) { console.error('[saveExperience]', err); window.showToast('Could not save. Please try again.', 'error') }
+}
+function confirmDeleteExp(id, idx) { document.getElementById(`exp-${idx}`)?.querySelector('.delete-confirm')?.classList.add('show') }
+function cancelDeleteExp(idx)      { document.getElementById(`exp-${idx}`)?.querySelector('.delete-confirm')?.classList.remove('show') }
+async function deleteExperience(id, idx) {
+  if (String(id).startsWith('pending-')) { experience.splice(idx, 1); renderExperience(); window.showToast('Role removed.'); return }
+  try {
+    const { error } = await window.SB.from('work_experience').delete().eq('id', id)
+    if (error) { window.showToast('Failed to delete.', 'error'); return }
+    experience.splice(idx, 1); renderExperience(); window.showToast('Role removed.')
+  } catch (err) { console.error('[deleteExperience]', err); window.showToast('Could not delete. Please try again.', 'error') }
+}
+function clearExpForm() {
+  ;['exp_title','exp_company','exp_start','exp_end','exp_desc','exp_bullets'].forEach(id => { document.getElementById(id).value = '' })
+  document.getElementById('exp_current').checked = false
+  document.getElementById('exp_end').disabled    = false
+}
+function renderExperience(animateLastN) {
+  const list  = document.getElementById('expList')
+  const empty = document.getElementById('expEmpty')
+  empty.style.display = experience.length ? 'none' : 'block'
+  list.innerHTML = experience.map((e, i) => {
+    const isPending = String(e.id).startsWith('pending-')
+    return `<div class="entry-card${isPending ? ' pending' : ''}" id="exp-${i}">
+      <div class="entry-header">
+        <div class="entry-info">
+          <h4>${esc(e.job_title)} at ${esc(e.company)}${isPending ? ' <span style="font-size:.72rem;color:var(--soft);font-weight:400">(saving\u2026)</span>' : ''}</h4>
+          ${e.description ? `<p>${esc(e.description.slice(0, 90))}${e.description.length > 90 ? '\u2026' : ''}</p>` : ''}
+          <span>${fmtDate(e.start_date)} to ${e.is_current ? 'Present' : fmtDate(e.end_date)}</span>
+        </div>
+        <div class="entry-actions">
+          <button class="btn-icon" onclick="editExperience(${i})" title="Edit" aria-label="Edit role">\u270e</button>
+          <button class="btn-icon del" onclick="confirmDeleteExp('${e.id}',${i})" title="Remove" aria-label="Remove role">&#128465;</button>
+        </div>
+      </div>
+      <div class="delete-confirm">
+        <p>Remove this role? This cannot be undone.</p>
+        <button class="btn-confirm-del" onclick="deleteExperience('${e.id}',${i})">Yes, remove</button>
+        <button class="btn-cancel-del" onclick="cancelDeleteExp(${i})">Cancel</button>
+      </div>
+    </div>`
+  }).join('')
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && animateLastN > 0) {
+    const cards = list.querySelectorAll('.entry-card')
+    const start = Math.max(0, cards.length - animateLastN)
+    for (let i = start; i < cards.length; i++) {
+      cards[i].classList.add('entry-entering')
+      ;((c) => { c.addEventListener('animationend', () => c.classList.remove('entry-entering'), { once: true }) })(cards[i])
+    }
+  }
+  updateCompletion()
+}
+
+// ── EDUCATION ───────────────────────────────────────────────────────────────────────────
+function openAddEdu() {
+  editingEduId = null; clearEduForm()
+  document.getElementById('eduFormModeTag').textContent = 'New qualification'
+  document.getElementById('eduSaveBtn').textContent     = 'Save Education'
+  document.getElementById('eduForm').classList.add('open')
+  document.getElementById('eduForm').scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+}
+function editEducation(idx) {
+  const entry = education[idx]
+  if (!entry) return
+  if (String(entry.id).startsWith('pending-edu-')) { window.showToast('This entry is still being saved. Please wait a moment then try again.', 'error'); return }
+  editingEduId = entry.id
+  document.getElementById('edu_institution').value = entry.institution    || ''
+  document.getElementById('edu_degree').value      = entry.degree         || ''
+  document.getElementById('edu_field').value       = entry.field_of_study || ''
+  document.getElementById('edu_start').value       = (entry.start_date   || '').slice(0, 7)
+  document.getElementById('edu_end').value         = (entry.end_date     || '').slice(0, 7)
+  document.getElementById('eduFormModeTag').textContent = 'Editing qualification'
+  document.getElementById('eduSaveBtn').textContent     = 'Update Education'
+  document.getElementById('eduForm').classList.add('open')
+  document.getElementById('eduForm').scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  document.querySelectorAll('#eduList .entry-card').forEach(c => c.classList.remove('editing'))
+  const card = document.getElementById(`edu-${idx}`)
+  if (card) card.classList.add('editing')
+}
+function cancelEduForm() {
+  editingEduId = null; clearEduForm()
+  document.getElementById('eduForm').classList.remove('open')
+  document.getElementById('eduFormModeTag').textContent = 'New qualification'
+  document.getElementById('eduSaveBtn').textContent     = 'Save Education'
+  document.querySelectorAll('#eduList .entry-card').forEach(c => c.classList.remove('editing'))
+}
+async function saveEducation() {
+  const institution = document.getElementById('edu_institution').value.trim()
+  if (!institution) { window.showToast('Institution is required.', 'error'); return }
+  const payload = {
+    institution,
+    degree:         document.getElementById('edu_degree').value.trim() || null,
+    field_of_study: document.getElementById('edu_field').value.trim()  || null,
+    start_date:     sanitiseDate(toDateStr(document.getElementById('edu_start').value)),
+    end_date:       sanitiseDate(toDateStr(document.getElementById('edu_end').value))
+  }
+  try {
+    if (editingEduId) {
+      const { data, error } = await window.SB.from('education').update(payload).eq('id', editingEduId).select().single()
+      if (error) { window.showToast(error.message || 'Failed to update.', 'error'); return }
+      const idx = education.findIndex(e => e.id === editingEduId)
+      if (idx !== -1) education[idx] = data
+      window.showToast('Education updated!')
+    } else {
+      const { data, error } = await window.SB.from('education').insert({ user_id: currentUserId, ...payload }).select().single()
+      if (error) { window.showToast(error.message || 'Failed to save.', 'error'); return }
+      education.push(data); window.showToast('Education saved!')
+    }
+    renderEducation(editingEduId ? 0 : 1); cancelEduForm()
+  } catch (err) { console.error('[saveEducation]', err); window.showToast('Could not save. Please try again.', 'error') }
+}
+function confirmDeleteEdu(id, idx) { document.getElementById(`edu-${idx}`)?.querySelector('.delete-confirm')?.classList.add('show') }
+function cancelDeleteEdu(idx)      { document.getElementById(`edu-${idx}`)?.querySelector('.delete-confirm')?.classList.remove('show') }
+async function deleteEducation(id, idx) {
+  if (String(id).startsWith('pending-edu-')) { education.splice(idx, 1); renderEducation(); window.showToast('Entry removed.'); return }
+  try {
+    const { error } = await window.SB.from('education').delete().eq('id', id)
+    if (error) { window.showToast('Failed to delete.', 'error'); return }
+    education.splice(idx, 1); renderEducation(); window.showToast('Education removed.')
+  } catch (err) { console.error('[deleteEducation]', err); window.showToast('Could not delete. Please try again.', 'error') }
+}
+function clearEduForm() {
+  ;['edu_institution','edu_degree','edu_field','edu_start','edu_end'].forEach(id => { document.getElementById(id).value = '' })
+}
+function renderEducation(animateLastN) {
+  const list  = document.getElementById('eduList')
+  const empty = document.getElementById('eduEmpty')
+  empty.style.display = education.length ? 'none' : 'block'
+  list.innerHTML = education.map((e, i) => {
+    const isPending = String(e.id).startsWith('pending-edu-')
+    return `<div class="entry-card${isPending ? ' pending' : ''}" id="edu-${i}">
+      <div class="entry-header">
+        <div class="entry-info">
+          <h4>${esc(e.institution)}${isPending ? ' <span style="font-size:.72rem;color:var(--soft);font-weight:400">(saving\u2026)</span>' : ''}</h4>
+          <p>${[e.degree, e.field_of_study].filter(Boolean).map(esc).join(' ')}</p>
+          <span>${fmtDate(e.start_date)} to ${fmtDate(e.end_date)}</span>
+        </div>
+        <div class="entry-actions">
+          <button class="btn-icon" onclick="editEducation(${i})" title="Edit" aria-label="Edit education">\u270e</button>
+          <button class="btn-icon del" onclick="confirmDeleteEdu('${e.id}',${i})" title="Remove" aria-label="Remove education">&#128465;</button>
+        </div>
+      </div>
+      <div class="delete-confirm">
+        <p>Remove this entry? This cannot be undone.</p>
+        <button class="btn-confirm-del" onclick="deleteEducation('${e.id}',${i})">Yes, remove</button>
+        <button class="btn-cancel-del" onclick="cancelDeleteEdu(${i})">Cancel</button>
+      </div>
+    </div>`
+  }).join('')
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && animateLastN > 0) {
+    const cards = list.querySelectorAll('.entry-card')
+    const start = Math.max(0, cards.length - animateLastN)
+    for (let i = start; i < cards.length; i++) {
+      cards[i].classList.add('entry-entering')
+      ;((c) => { c.addEventListener('animationend', () => c.classList.remove('entry-entering'), { once: true }) })(cards[i])
+    }
+  }
+  updateCompletion()
+}
+
+// ── SAVE SUMMARY + SKILLS ────────────────────────────────────────────────────────────────────────
+async function saveSummaryAndSkills() {
+  const summary = document.getElementById('summary').value.trim()
+  if (!summary) { window.showToast('Please add a professional summary first.', 'error'); return }
+  const btn = document.getElementById('saveSummaryBtn')
+  btn.disabled = true
+  document.getElementById('saveBtnText').textContent = 'Saving\u2026'
+  document.getElementById('saveBtnArrow').innerHTML  = '<span class="spinner-sm"></span>'
+  try {
+    const { error } = await window.SB
+      .from('career_profiles')
+      .upsert(
+        { user_id: currentUserId, summary, skills, updated_at: new Date().toISOString() },
+        { onConflict: 'user_id' }
+      )
+    if (error) { console.error('[saveSummaryAndSkills]', error.message); window.showToast(error.message || 'Failed to save.', 'error'); return }
+    hasExistingProfile = true
+    updateCompletion()
+    window.showToast('Summary and skills saved!')
+  } catch (err) {
+    console.error('[saveSummaryAndSkills]', err)
+    window.showToast('Could not save. Please try again.', 'error')
+  } finally {
+    btn.disabled = false
+    document.getElementById('saveBtnText').textContent  = 'Save'
+    document.getElementById('saveBtnArrow').textContent = ' \u2192'
+  }
+}
+
+// ── SECTIONS OVERVIEW ────────────────────────────────────────────────────────
+function updateSectionsOverview() {
+  const hasSummary = document.getElementById('summary').value.trim().length > 0
+  const setStatus = (id, state) => {
+    const el = document.getElementById(id)
+    if (!el) return
+    const labels  = { complete: 'Complete', inprogress: 'In progress', notstarted: 'Not started' }
+    const classes = { complete: 'ssb-complete', inprogress: 'ssb-inprogress', notstarted: 'ssb-notstarted' }
+    el.textContent = labels[state]
+    el.className   = 'section-status-badge ' + classes[state]
+  }
+  setStatus('so-summary',    hasSummary           ? 'complete' : 'notstarted')
+  setStatus('so-experience', experience.length > 0 ? 'complete' : 'notstarted')
+  setStatus('so-skills',     skills.length > 0     ? 'complete' : 'notstarted')
+  setStatus('so-education',  education.length > 0  ? 'complete' : 'notstarted')
+}
+
+// ── COMPLETION ──────────────────────────────────────────────────────────────────────────
+function updateCompletion() {
+  const hasSummary = document.getElementById('summary').value.trim().length > 0
+  const hasSkills  = skills.length > 0
+  const hasExp     = experience.length > 0
+  const hasEdu     = education.length > 0
+  const score      = [hasSummary, hasSkills, hasExp, hasEdu].filter(Boolean).length
+  const pct        = Math.round((score / 4) * 100)
+  document.getElementById('completionBar').style.transform = 'scaleX(' + (pct / 100) + ')'
+  document.getElementById('completionPct').textContent = pct + '%'
+  const msgEl = document.getElementById('completionMsg')
+  if (pct === 100) {
+    msgEl.className = 'completion-msg complete'
+    msgEl.textContent = 'Profile complete. Every tool is powered by your experience.'
+  } else {
+    msgEl.className = 'completion-msg incomplete'
+    if (!hasExp)          msgEl.textContent = 'Add at least one role. Your work experience is the foundation of every CV we generate.'
+    else if (!hasSummary) msgEl.textContent = 'Add your professional summary. It appears at the top of every upgraded CV and cover letter.'
+    else if (!hasSkills)  msgEl.textContent = 'Add your skills to enable keyword matching. Without them, CV Match cannot score against job requirements.'
+    else if (!hasEdu)     msgEl.textContent = 'Add your education to complete your profile.'
+  }
+  updateSectionsOverview()
+  updateNextCard(pct, hasSummary, hasExp)
+  updateHeader(pct)
+}
+function updateNextCard(pct, hasSummary, hasExp) {
+  const card    = document.getElementById('nextCard')
+  const title   = document.getElementById('nextCardTitle')
+  const sub     = document.getElementById('nextCardSub')
+  const actions = document.getElementById('nextCardActions')
+  if (pct < 50) { card.style.display = 'none'; card._wasVisible = false; return }
+  const wasHidden = !card._wasVisible
+  card.style.display = 'block'
+  card._wasVisible = true
+  const triggerEnter = wasHidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (pct === 100) {
+    card.className    = 'next-card show complete'
+    title.textContent = userName ? `You're all set, ${userName}. Put your profile to work.` : 'Your profile is ready. Put it to work.'
+    sub.textContent   = 'Every tool uses your career profile. Start with CV Match for your next application.'
+    actions.innerHTML = `<div class="next-actions"><a class="next-btn primary" href="ATS.html">&#9676; CV Match</a><a class="next-btn ghost" href="tailor.html">&#9993; Cover Letter</a></div>`
+  } else {
+    card.className    = 'next-card show teaser'
+    title.textContent = 'Two tools unlock when your profile is complete'
+    sub.textContent   = `You're ${pct}% there. Finish your profile to start using them.`
+    const matchLocked  = !hasExp
+    const letterLocked = !hasSummary || !hasExp
+    actions.innerHTML  = `<div class="tools-preview">
+      <span class="tool-preview-chip ${matchLocked ? '' : 'unlocked'}">&#9676; CV Match${matchLocked ? ' (locked)' : ''}</span>
+      <span class="tool-preview-chip ${letterLocked ? '' : 'unlocked'}">&#9993; Cover Letter${letterLocked ? ' (locked)' : ''}</span>
+    </div>`
+  }
+  if (triggerEnter) {
+    requestAnimationFrame(() => {
+      card.classList.add('next-card-entering')
+      card.addEventListener('animationend', () => card.classList.remove('next-card-entering'), { once: true })
+    })
+  }
+}
+
+// ── UTILS ────────────────────────────────────────────────────────────────────────────
+function esc(s) {
+  if (!s) return ''
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+}
+function fmtDate(d) {
+  if (!d) return ''
+  try { return new Date(d).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) }
+  catch { return '' }
+}
+</script>
+</body>
+</html>

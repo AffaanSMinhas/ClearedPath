@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Started: ClearedPath | CV Tools for UK Jobs</title>
+<meta name="description" content="Upload your CV and create your free ClearedPath account. Get your match score, fix your bullet points and land more interviews.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://clearedpath.co.uk/onboarding.html">
+<meta name="theme-color" content="#0e2d52">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css?v=2">
+
+<!-- env.js must load before Supabase and auth.js -->
+<script src="env.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script src="assets/auth.js"></script>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: linear-gradient(145deg, #0a1f38 0%, #0e2d52 45%, #0d3a6e 100%); min-height: 100vh; display: flex; flex-direction: column; font-family: 'DM Sans', sans-serif; }
+
+/* ── PAGE WRAPPER ── */
+.page-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 86px 1.5rem 3rem; gap: 3rem; }
+
+/* ── SIDE PANEL ── */
+.side-panel { width: 280px; flex-shrink: 0; display: flex; flex-direction: column; gap: 1.5rem; }
+.side-head { font-family: 'DM Serif Display', serif; font-size: 1.65rem; color: white; line-height: 1.22; }
+.side-head em { font-style: italic; color: var(--sky); }
+.side-sub { font-size: .9rem; color: rgba(255,255,255,.58); line-height: 1.75; margin-top: .6rem; }
+.side-bullets { list-style: none; display: flex; flex-direction: column; gap: .7rem; margin-top: .5rem; }
+.side-bullets li { display: flex; align-items: flex-start; gap: .75rem; font-size: .9rem; color: rgba(255,255,255,.85); line-height: 1.5; }
+.side-check { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; margin-top: .05rem; background: linear-gradient(135deg, rgba(93,187,99,.35), rgba(93,187,99,.15)); border: 1px solid rgba(93,187,99,.4); display: flex; align-items: center; justify-content: center; font-size: .62rem; font-weight: 800; color: #a8f0ae; }
+
+.side-score-callout { display: none; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 1rem 1.2rem; text-align: center; backdrop-filter: blur(8px); }
+.side-score-callout.show { display: block; }
+.side-score-num {
+  font-family: 'DM Serif Display', serif; font-size: 3rem; color: white; line-height: 1; margin-bottom: .2rem;
+  font-variant-numeric: tabular-nums;
+}
+.side-score-label { font-size: .7rem; font-weight: 700; color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: .1em; font-family: 'Sora', sans-serif; margin-bottom: .65rem; }
+.side-score-bar { background: rgba(255,255,255,.12); border-radius: 3px; height: 5px; overflow: hidden; }
+/* Use transform:scaleX instead of width for the fill, per motion contract */
+.side-score-fill {
+  height: 5px; border-radius: 3px;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform var(--dur-slow, 420ms) var(--ease-out-quint, cubic-bezier(.22,1,.36,1));
+}
+.side-score-fill.animate { transform: scaleX(1); }
+
+/* ── CARD ── */
+.onboard-card { background: white; border-radius: 24px; width: 100%; max-width: 510px; box-shadow: 0 32px 80px rgba(0,0,0,.38), 0 0 0 1px rgba(126,200,227,.08); overflow: hidden; }
+
+/* ── PROGRESS — stepper with animated connector fill ── */
+.progress-wrap { padding: 1.6rem 2rem .6rem; }
+.progress-steps { display: flex; align-items: center; }
+.progress-step { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .38rem; position: relative; }
+
+/* Connector line base — sits behind the dots */
+.progress-step:not(:last-child)::after {
+  content: '';
+  position: absolute; top: 10px; left: 50%; right: -50%; height: 2px;
+  background: var(--border); z-index: 0;
+}
+
+/* Animated fill layer — overlays the base connector */
+.progress-step:not(:last-child) .connector-fill {
+  position: absolute; top: 10px; left: 50%; right: -50%; height: 2px;
+  background: var(--green); z-index: 1;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform var(--dur-slow, 420ms) var(--ease-out-quint, cubic-bezier(.22,1,.36,1));
+  pointer-events: none;
+}
+.progress-step.done .connector-fill { transform: scaleX(1); }
+
+/* Active step partial fill hint */
+.progress-step.active:not(:last-child) .connector-fill {
+  background: rgba(74,144,217,.35);
+  transform: scaleX(.3);
+}
+
+.progress-dot {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid var(--border); background: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .65rem; font-weight: 800; color: var(--soft);
+  position: relative; z-index: 2;
+  transition:
+    transform var(--dur-base, 240ms) var(--ease-spring, cubic-bezier(.34,1.56,.64,1)),
+    border-color var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1)),
+    background var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1)),
+    box-shadow var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1));
+}
+.progress-step.active .progress-dot {
+  border-color: var(--blue); background: var(--blue); color: white;
+  transform: scale(1.25);
+  box-shadow: 0 0 0 5px rgba(74,144,217,.18), 0 0 14px rgba(74,144,217,.3);
+}
+.progress-step.done .progress-dot {
+  border-color: var(--green); background: var(--green); color: white;
+  transform: scale(1);
+  box-shadow: none;
+}
+
+.progress-label {
+  font-size: .7rem; font-weight: 700; color: var(--soft);
+  text-transform: uppercase; letter-spacing: .06em; font-family: 'Sora', sans-serif;
+  transition: color var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1));
+}
+.progress-step.active .progress-label { color: var(--blue); }
+.progress-step.done   .progress-label { color: var(--green); }
+
+/* ── STEPS — JS toggles .active; drive entrance via transition ── */
+.step { display: none; }
+.step.active { display: block; }
+
+/* Step-enter: class added by JS when a step becomes active */
+.step-entering {
+  animation: stepEnter var(--dur-slow, 420ms) var(--ease-out-quint, cubic-bezier(.22,1,.36,1)) both;
+}
+@keyframes stepEnter {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.step-header { padding: 1.6rem 2rem 1.25rem; text-align: center; }
+.step-emoji  { font-size: 2.2rem; margin-bottom: .65rem; }
+.step-header h2 { font-size: 1.35rem; color: var(--dark); margin-bottom: .42rem; font-family: 'Sora', sans-serif; font-weight: 700; }
+.step-header p  { font-size: .92rem; color: var(--mid); line-height: 1.68; max-width: 380px; margin: 0 auto; }
+.step-divider { border: none; border-top: 1px solid var(--border); }
+.step-body { padding: 1.85rem 2rem; }
+
+/* ── ATS BANNER ── */
+.ats-banner { display: none; border-radius: 12px; padding: .95rem 1.15rem; margin-bottom: 1.3rem; align-items: flex-start; gap: .85rem; }
+.ats-banner.show { display: flex; }
+.ats-banner.green { background: rgba(93,187,99,.07); border: 1.5px solid rgba(93,187,99,.25); }
+.ats-banner-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: .05rem; }
+.ats-banner h4 { font-size: .9rem; font-weight: 700; margin-bottom: .2rem; font-family: 'Sora', sans-serif; color: #2a6e2e; }
+.ats-banner p  { font-size: .84rem; line-height: 1.6; color: #3a8e3a; }
+
+/* ── CONFIRM STATE ── */
+.confirm-state { display: none; text-align: center; padding: 1rem 0; }
+.confirm-state.show { display: block; }
+.confirm-icon  { font-size: 3rem; margin-bottom: 1rem; }
+.confirm-state h3 { font-size: 1.2rem; color: var(--dark); font-family: 'Sora', sans-serif; font-weight: 700; margin-bottom: .5rem; }
+.confirm-state p  { font-size: .92rem; color: var(--mid); line-height: 1.7; margin-bottom: 1.25rem; }
+.confirm-email-chip { display: inline-block; background: rgba(74,144,217,.1); border: 1px solid rgba(74,144,217,.25); border-radius: 8px; padding: .4rem .9rem; font-size: .88rem; font-weight: 600; color: var(--dark); margin-bottom: 1.25rem; }
+
+/* Resend link — smooth colour + underline offset transition */
+.resend-link {
+  background: none; border: none; font-family: 'DM Sans', sans-serif; font-size: .85rem;
+  color: var(--blue); cursor: pointer; text-decoration: underline;
+  text-underline-offset: 2px;
+  transition:
+    color var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1)),
+    text-underline-offset var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1));
+}
+.resend-link:hover { color: var(--dark); text-underline-offset: 4px; }
+.resend-link:active { transform: scale(.97); }
+
+/* ── UPLOAD ── */
+.upload-area {
+  border: 2px dashed rgba(74,144,217,.3); border-radius: 14px;
+  padding: 2rem 1.5rem; text-align: center; cursor: pointer;
+  background: rgba(74,144,217,.03); margin-bottom: .9rem;
+  transition:
+    border-color var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1)),
+    background var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1)),
+    box-shadow var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1)),
+    transform var(--dur-base, 240ms) var(--ease-spring, cubic-bezier(.34,1.56,.64,1));
+}
+.upload-area:hover {
+  border-color: var(--blue);
+  background: rgba(74,144,217,.07);
+  box-shadow: 0 0 0 4px rgba(74,144,217,.1);
+}
+.upload-area.drag-over {
+  border-color: var(--blue);
+  background: rgba(74,144,217,.1);
+  box-shadow: 0 0 0 6px rgba(74,144,217,.15), 0 8px 32px rgba(74,144,217,.12);
+  transform: scale(1.012);
+}
+.upload-area .upload-icon { font-size: 2rem; margin-bottom: .65rem; }
+.upload-area h4 { font-size: .97rem; color: var(--dark); margin-bottom: .3rem; font-weight: 700; }
+.upload-area h4 span { color: var(--blue); }
+.upload-area p { font-size: .84rem; color: var(--soft); margin-bottom: .9rem; }
+.fmt-chips { display: flex; gap: .35rem; justify-content: center; }
+.fmt-chip { font-size: .72rem; font-weight: 700; padding: .2rem .6rem; border-radius: 20px; background: rgba(74,144,217,.1); color: var(--dark); }
+#onboardFileInput { display: none; }
+
+.pdf-ready { display: none; align-items: center; gap: .85rem; background: rgba(74,144,217,.06); border-radius: 10px; border: 1.5px solid rgba(74,144,217,.2); padding: .9rem 1rem; margin-bottom: .9rem; }
+.pdf-ready.show { display: flex; animation: pdfReveal var(--dur-slow, 420ms) var(--ease-out-quint, cubic-bezier(.22,1,.36,1)) both; }
+@keyframes pdfReveal {
+  from { opacity: 0; transform: translateY(8px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.pdf-icon { font-size: 1.4rem; flex-shrink: 0; }
+.pdf-name { font-size: .9rem; font-weight: 700; color: var(--dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pdf-size { font-size: .76rem; color: var(--soft); margin-top: .1rem; }
+.pdf-remove {
+  background: none; border: none; cursor: pointer; color: var(--soft); font-size: .9rem;
+  margin-left: auto; padding: .25rem;
+  transition: color var(--dur-fast, 140ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1)),
+              transform var(--dur-fast, 140ms) var(--ease-spring, cubic-bezier(.34,1.56,.64,1));
+  flex-shrink: 0;
+}
+.pdf-remove:hover { color: var(--red); transform: scale(1.2) rotate(8deg); }
+
+.progress-bar-wrap { display: none; margin-bottom: .9rem; }
+.progress-bar-wrap.show { display: block; }
+.prog-track { background: var(--bg); border-radius: 4px; height: 6px; margin-bottom: .42rem; overflow: hidden; }
+/* Use transform:scaleX for the fill, per motion contract */
+.prog-fill {
+  height: 6px; border-radius: 4px;
+  background: linear-gradient(90deg, var(--dark), var(--blue));
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform var(--dur-slow, 420ms) var(--ease-out-quint, cubic-bezier(.22,1,.36,1));
+}
+.prog-label { font-size: .82rem; color: var(--mid); text-align: center; font-weight: 500; }
+
+.skip-link { text-align: center; margin-top: .8rem; }
+.skip-link button {
+  background: none; border: none; font-family: 'DM Sans', sans-serif;
+  font-size: .85rem; color: var(--soft); cursor: pointer;
+  text-decoration: underline; text-underline-offset: 2px;
+  transition:
+    color var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1)),
+    text-underline-offset var(--dur-base, 240ms);
+}
+.skip-link button:hover { color: var(--mid); text-underline-offset: 4px; }
+
+/* ── FORM ── */
+.form-group { margin-bottom: 1.1rem; }
+label { display: block; font-size: .76rem; font-weight: 700; color: var(--mid); margin-bottom: .42rem; letter-spacing: .06em; text-transform: uppercase; font-family: 'Sora', sans-serif; }
+.pw-wrap { position: relative; }
+.form-input { width: 100%; padding: .82rem 1.1rem; border-radius: 9px; border: 1.5px solid rgba(74,144,217,.22); background: var(--bg); font-family: 'DM Sans', sans-serif; font-size: .97rem; color: var(--dark); outline: none; transition: border-color .2s, box-shadow .2s, background .2s; box-shadow: 0 1px 3px rgba(27,79,138,.05); }
+.form-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(74,144,217,.12); background: white; }
+.form-input.pw-field { padding-right: 2.75rem; }
+.form-input.err { border-color: #e05a5a !important; box-shadow: 0 0 0 3px rgba(224,90,90,.1) !important; }
+.pw-toggle { position: absolute; right: .9rem; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--soft); font-size: .88rem; padding: .2rem; transition: color .2s; }
+.pw-toggle:hover { color: var(--dark); }
+.field-err { font-size: .78rem; color: #a03030; margin-top: .32rem; display: none; }
+.field-err.show { display: block; }
+
+/* Password strength — smooth slide-reveal */
+.pw-strength {
+  display: grid; grid-template-rows: 0fr; overflow: hidden;
+  transition: grid-template-rows var(--dur-base, 240ms) var(--ease-out-quint, cubic-bezier(.22,1,.36,1));
+  margin-top: .5rem;
+}
+.pw-strength.show { grid-template-rows: 1fr; }
+.pw-strength-inner { min-height: 0; overflow: hidden; padding-bottom: .15rem; }
+.pw-bar-track { background: rgba(74,144,217,.1); border-radius: 3px; height: 4px; margin-bottom: .3rem; overflow: hidden; }
+/* scaleX for fill, per motion contract */
+.pw-bar-fill {
+  height: 4px; border-radius: 3px;
+  transform-origin: left; transform: scaleX(0);
+  transition:
+    transform var(--dur-slow, 420ms) var(--ease-out-quint, cubic-bezier(.22,1,.36,1)),
+    background var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1));
+}
+.pw-bar-label { font-size: .74rem; color: var(--soft); transition: color var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1)); }
+
+.mini-trust { background: var(--bg); border-radius: 10px; padding: .8rem 1rem; margin-bottom: 1.3rem; display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap; }
+.mini-trust-item { display: flex; align-items: center; gap: .4rem; font-size: .8rem; color: var(--mid); font-weight: 600; }
+
+/* ── BUTTONS ── */
+@keyframes shine-ob { 0%{left:-100%} 60%,100%{left:160%} }
+@keyframes spin     { to{transform:rotate(360deg)} }
+
+.btn-back {
+  background: none; border: none; font-family: 'DM Sans', sans-serif; font-size: .85rem;
+  color: var(--soft); cursor: pointer; display: flex; align-items: center; gap: .35rem;
+  margin-bottom: 1.3rem;
+  transition: color var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1)),
+              transform var(--dur-base, 240ms) var(--ease-spring, cubic-bezier(.34,1.56,.64,1));
+}
+.btn-back:hover { color: var(--dark); transform: translateX(-3px); }
+
+.btn-orange { width: 100%; padding: .95rem; border-radius: 11px; border: none; background: linear-gradient(90deg, #e07000 0%, var(--orange) 35%, #FBAD78 65%, var(--orange) 100%); background-size: 200% auto; color: white; font-size: 1rem; font-weight: 700; font-family: 'Sora', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: .5rem; position: relative; overflow: hidden; transition: transform .2s, box-shadow .2s; box-shadow: 0 6px 24px rgba(244,135,75,.35); }
+.btn-orange::after { content: ''; position: absolute; top: -50%; left: -60%; width: 38%; height: 200%; background: rgba(255,255,255,.2); transform: skewX(-20deg); animation: shine-ob 3s ease-in-out infinite; }
+.btn-orange:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(244,135,75,.48); }
+.btn-orange:disabled { opacity: .65; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-orange .arrow { display: inline-block; transition: transform var(--dur-base, 240ms) var(--ease-spring, cubic-bezier(.34,1.56,.64,1)); }
+.btn-orange:hover .arrow { transform: translateX(4px); }
+.spinner { width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,.3); border-top-color: white; border-radius: 50%; animation: spin .7s linear infinite; }
+
+.step-footer { padding: 1rem 2rem; background: #f8fbff; border-top: 1px solid var(--border); text-align: center; font-size: .84rem; color: var(--soft); }
+.step-footer a { color: var(--blue); font-weight: 600; text-decoration: none; }
+.step-footer a:hover { color: var(--dark); }
+
+/* ── REDUCED MOTION OVERRIDES ── */
+@media (prefers-reduced-motion: reduce) {
+  .step-entering { animation: none !important; }
+  .pdfReveal     { animation: none !important; }
+  .progress-dot  { transition: none !important; }
+  .connector-fill { transition: none !important; transform: none !important; }
+  .pw-strength   { transition: none !important; }
+  .pw-bar-fill   { transition: none !important; }
+  .upload-area   { transition: none !important; }
+  .btn-back      { transition: none !important; }
+  .prog-fill     { transition: none !important; }
+  .side-score-fill { transition: none !important; }
+}
+
+@media (max-width: 860px) { .side-panel { display: none; } }
+@media (max-width: 560px) {
+  .step-body { padding: 1.35rem; }
+  .step-header { padding: 1.35rem 1.35rem 1rem; }
+  .progress-wrap { padding: 1.35rem 1.35rem .6rem; }
+}
+</style>
+</head>
+<body>
+
+<nav class="dark-nav">
+  <a class="logo" href="/">Cleared<span style="color:var(--orange)">Path</span></a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+  </ul>
+  <a class="nav-btn" href="login.html">Log in</a>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- SIDE PANEL — stagger [data-enter] on always-visible content -->
+  <div class="side-panel">
+    <div>
+      <div class="side-head" id="sideHead" data-enter="left" style="--enter-delay:60ms">Start getting<br><em>more callbacks</em></div>
+      <p class="side-sub" id="sideSub" data-enter="left" style="--enter-delay:160ms">Two minutes from now your CV will be upgraded and ready for any job you apply for.</p>
+      <ul class="side-bullets" id="sideBullets" data-enter="left" style="--enter-delay:260ms">
+        <li><span class="side-check">✓</span>Free CV Match Score against any job</li>
+        <li><span class="side-check">✓</span>CV upgraded for any role in minutes</li>
+        <li><span class="side-check">✓</span>Cover letters and bullet fixes</li>
+        <li><span class="side-check">✓</span>Your data stays yours. GDPR compliant.</li>
+      </ul>
+    </div>
+    <!-- score callout is toggled by JS — NOT data-enter; driven by animateScoreCallout() -->
+    <div class="side-score-callout" id="sideScoreCallout">
+      <div class="side-score-num" id="sideScoreNum">...</div>
+      <div class="side-score-label">Your Job Match Score</div>
+      <div class="side-score-bar">
+        <div class="side-score-fill" id="sideScoreFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD — pop-in on load -->
+  <div class="onboard-card" data-enter="scale" style="--enter-delay:80ms">
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-steps">
+        <div class="progress-step active" id="ps-1">
+          <div class="progress-dot">1</div>
+          <div class="progress-label">Upload CV</div>
+          <span class="connector-fill" aria-hidden="true"></span>
+        </div>
+        <div class="progress-step" id="ps-2">
+          <div class="progress-dot">2</div>
+          <div class="progress-label">Create Account</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STEP 1: CV UPLOAD ── -->
+    <div class="step active" id="step1">
+      <div class="step-header">
+        <div class="step-emoji">📄</div>
+        <h2>Upload your CV to get started</h2>
+        <p>We use it to power every CV upgrade, cover letter and job match. Upload once, use everywhere.</p>
+      </div>
+      <hr class="step-divider">
+      <div class="step-body">
+
+        <div class="upload-area" id="uploadArea"
+          onclick="document.getElementById('onboardFileInput').click()"
+          ondragover="onDragOver(event)" ondragleave="onDragLeave()" ondrop="onDrop(event)"
+          role="button" tabindex="0" aria-label="Upload CV file">
+          <div class="upload-icon">📎</div>
+          <h4>Drop your CV here or <span>browse</span></h4>
+          <p>No manual entry needed. We read it automatically.</p>
+          <div class="fmt-chips">
+            <span class="fmt-chip">PDF</span>
+            <span class="fmt-chip">Word .docx</span>
+            <span class="fmt-chip">.txt</span>
+          </div>
+        </div>
+
+        <input type="file" id="onboardFileInput" accept=".pdf,.docx,.txt" onchange="handleFile(event)">
+
+        <div class="pdf-ready" id="pdfReady">
+          <span class="pdf-icon">📄</span>
+          <div style="flex:1;min-width:0">
+            <div class="pdf-name" id="pdfReadyName"></div>
+            <div class="pdf-size" id="pdfReadySize"></div>
+          </div>
+          <button class="pdf-remove" onclick="removePdf()" aria-label="Remove file">✕</button>
+        </div>
+
+        <div class="progress-bar-wrap" id="progWrap">
+          <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+          <div class="prog-label" id="progLabel">Preparing your CV…</div>
+        </div>
+
+        <button class="btn-orange" id="continueBtn" onclick="goToStep(2)" style="display:none">
+          Continue <span class="arrow">→</span>
+        </button>
+
+        <div class="skip-link">
+          <button onclick="skipUpload()">Skip for now. I'll upload later.</button>
+        </div>
+      </div>
+      <div class="step-footer">Already have an account? <a href="login.html">Log in here</a></div>
+    </div>
+
+    <!-- ── STEP 2: CREATE ACCOUNT ── -->
+    <div class="step" id="step2">
+      <div class="step-header">
+        <div class="step-emoji">🚀</div>
+        <h2 id="step2Heading">Create your free account</h2>
+        <p id="step2Sub">Save your profile and start getting more callbacks.</p>
+      </div>
+      <hr class="step-divider">
+      <div class="step-body">
+
+        <!-- Email confirmation state -->
+        <div class="confirm-state" id="confirmState">
+          <div class="confirm-icon">✉️</div>
+          <h3>Check your inbox</h3>
+          <p>We sent a confirmation link to:</p>
+          <div class="confirm-email-chip" id="confirmEmailChip"></div>
+          <p style="margin-bottom:1.5rem">Click the link in that email to activate your account. You will be taken straight to your dashboard after confirming.</p>
+          <button class="resend-link" onclick="resendConfirmation()">Did not get it? Resend the email</button>
+        </div>
+
+        <!-- Account form -->
+        <div id="accountForm">
+          <button class="btn-back" id="backBtn" onclick="goToStep(1)">← Back</button>
+
+          <div class="ats-banner green" id="atsBanner">
+            <div class="ats-banner-icon">🎯</div>
+            <div>
+              <h4>Your rewrites are waiting</h4>
+              <p>Create your account and you will be taken straight back to your results.</p>
+            </div>
+          </div>
+
+          <div class="mini-trust">
+            <div class="mini-trust-item">✓ Free forever</div>
+            <div class="mini-trust-item">✓ No card needed</div>
+            <div class="mini-trust-item">✓ GDPR compliant</div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg_name">Full name *</label>
+            <input class="form-input" id="reg_name" type="text" placeholder="Your full name" autocomplete="name">
+            <div class="field-err" id="err_name"></div>
+          </div>
+          <div class="form-group">
+            <label for="reg_email">Email address *</label>
+            <input class="form-input" id="reg_email" type="email" placeholder="you@example.com" autocomplete="email">
+            <div class="field-err" id="err_email"></div>
+          </div>
+          <div class="form-group">
+            <label for="reg_password">Password *</label>
+            <div class="pw-wrap">
+              <input class="form-input pw-field" id="reg_password" type="password" placeholder="At least 8 characters" autocomplete="new-password" oninput="updateStrength(this.value)">
+              <button class="pw-toggle" type="button" onclick="togglePw()" aria-label="Show or hide password">👁</button>
+            </div>
+            <div class="pw-strength" id="pwStrength">
+              <div class="pw-strength-inner">
+                <div class="pw-bar-track"><div class="pw-bar-fill" id="pwFill"></div></div>
+                <div class="pw-bar-label" id="pwLabel">Enter a password</div>
+              </div>
+            </div>
+            <div class="field-err" id="err_password"></div>
+          </div>
+
+          <button class="btn-orange" id="signupBtn" onclick="createAccount()">
+            Create free account <span class="arrow">→</span>
+          </button>
+
+          <p style="font-size:.8rem;color:var(--soft);text-align:center;margin-top:1rem;line-height:1.65">
+            By signing up you agree to our <a href="terms.html" style="color:var(--blue)">Terms</a> and <a href="privacy.html" style="color:var(--blue)">Privacy Policy</a>.
+            No card required.
+          </p>
+        </div>
+      </div>
+      <div class="step-footer" id="step2Footer">Already have an account? <a href="login.html">Log in here</a></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="assets/shared.js?v=2"></script>
+<script>
+'use strict'
+
+// ════════════════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════════════════
+let uploadedFile   = null
+let uploadedPdfB64 = null
+let cameFromATS    = false
+let pendingEmail   = ''
+
+// ════════════════════════════════════════════════════
+//  BOOT — runs immediately on page load
+// ════════════════════════════════════════════════════
+;(async () => {
+  // A confirmation/callback link is present if the URL carries an auth
+  // marker. PKCE links arrive as ?code= or ?token_hash=; legacy implicit
+  // links as #access_token=. Handle all three.
+  const url        = new URL(window.location.href)
+  const hasCode    = url.searchParams.has('code')
+  const hasTokenH  = url.searchParams.has('token_hash')
+  const hasHashTok = window.location.hash.includes('access_token')
+
+  if (hasCode || hasTokenH || hasHashTok) {
+    await handleAuthCallback()
+    return
+  }
+
+  // Already logged in -> profile page
+  const token = await AUTH.getValidToken()
+  if (token) { window.location.replace('profile.html'); return }
+
+  // Normal flow
+  init()
+})()
+
+// ════════════════════════════════════════════════════
+//  EMAIL CONFIRMATION CALLBACK
+//  Supabase redirects here after the user clicks their
+//  confirmation link. The JS client processes the URL hash
+//  automatically when getSession() is called.
+// ════════════════════════════════════════════════════
+async function handleAuthCallback() {
+  const url       = new URL(window.location.href)
+  const code      = url.searchParams.get('code')
+  const tokenHash = url.searchParams.get('token_hash')
+  const type      = url.searchParams.get('type')
+
+  let session = null
+  let error   = null
+
+  try {
+    if (code) {
+      // PKCE: exchange the code for a session.
+      const r = await window.SB.auth.exchangeCodeForSession(code)
+      session = r.data?.session ?? null
+      error   = r.error ?? null
+    } else if (tokenHash) {
+      // Newer verify flow: confirm via the token hash.
+      const r = await window.SB.auth.verifyOtp({
+        token_hash: tokenHash,
+        type: type || 'signup',
+      })
+      session = r.data?.session ?? null
+      error   = r.error ?? null
+    } else {
+      // Legacy implicit hash flow: detectSessionInUrl already parsed it.
+      const r = await window.SB.auth.getSession()
+      session = r.data?.session ?? null
+      error   = r.error ?? null
+    }
+  } catch (e) {
+    error = e
+  }
+
+  // Clean auth params from the URL regardless of outcome.
+  window.history.replaceState({}, document.title, window.location.pathname)
+
+  if (!session || error) {
+    console.error('[onboarding] callback error:', error?.message || error)
+    window.location.href = 'login.html'
+    return
+  }
+
+  // Upload any pending CV stored before signup
+  const b64  = sessionStorage.getItem('cp_pending_cv_b64')
+  const name = sessionStorage.getItem('cp_pending_cv_name')
+  if (b64 && name) {
+    await uploadCV(session.access_token, b64, name)
+    sessionStorage.removeItem('cp_pending_cv_b64')
+    sessionStorage.removeItem('cp_pending_cv_name')
+  }
+
+  const wasATS = sessionStorage.getItem('cp_ats_pdf')
+  sessionStorage.removeItem('cp_ats_pdf')
+  sessionStorage.removeItem('cp_ats_pdf_name')
+
+  window.location.href = wasATS ? 'ATS.html' : 'dashboard.html'
+}
+
+// ════════════════════════════════════════════════════
+//  CV UPLOAD HELPER (used after confirmation + inline)
+// ════════════════════════════════════════════════════
+async function uploadCV(token, b64, filename) {
+  try {
+    const bytes = atob(b64)
+    const ab    = new ArrayBuffer(bytes.length)
+    const ia    = new Uint8Array(ab)
+    for (let i = 0; i < bytes.length; i++) ia[i] = bytes.charCodeAt(i)
+    const blob = new Blob([ab], { type: 'application/pdf' })
+    const fd   = new FormData()
+    fd.append('cv', blob, filename)
+
+    await fetch(`${window.EDGE_BASE}/upload/cv`, {
+      method:  'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body:    fd
+    })
+  } catch (err) {
+    // Non-fatal — user can upload from profile page
+    console.error('[onboarding] uploadCV:', err)
+  }
+}
+
+// ════════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════════
+function init() {
+  const atsPdf = sessionStorage.getItem('cp_ats_pdf')
+  cameFromATS  = !!atsPdf
+
+  if (cameFromATS) {
+    // Store PDF for after email confirmation
+    uploadedPdfB64 = atsPdf
+    sessionStorage.setItem('cp_pending_cv_b64',  atsPdf)
+    sessionStorage.setItem('cp_pending_cv_name', sessionStorage.getItem('cp_ats_pdf_name') || 'cv.pdf')
+
+    // Skip step 1 — CV already came from ATS
+    document.getElementById('ps-1').style.display  = 'none'
+    document.getElementById('ps-2').classList.add('active')
+    document.getElementById('backBtn').style.display = 'none'
+    document.getElementById('atsBanner').classList.add('show')
+    goToStep(2, true)
+    updateSidePanelForATS()
+  } else {
+    setProgress(1)
+  }
+}
+
+// ════════════════════════════════════════════════════
+//  SIDE PANEL — ATS flow personalisation
+// ════════════════════════════════════════════════════
+function updateSidePanelForATS() {
+  let score = null
+  try {
+    const results = JSON.parse(sessionStorage.getItem('cp_ats_results') || '{}')
+    score = results.overall_score ?? null
+  } catch {}
+
+  const head = document.getElementById('sideHead')
+  const sub  = document.getElementById('sideSub')
+
+  if (score !== null) {
+    head.innerHTML  = `Your score is<br><em>ready to fix</em>`
+    sub.textContent = `You matched ${score}% against this role. Create a free account to unlock every rewrite.`
+    document.getElementById('sideScoreNum').textContent = score + '%'
+    const fillEl = document.getElementById('sideScoreFill')
+    fillEl.style.background = score >= 70 ? '#5DBB63' : score >= 50 ? '#4A90D9' : '#F4874B'
+    // Show callout first, then animate fill on next frame so transition fires
+    document.getElementById('sideScoreCallout').classList.add('show')
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        fillEl.style.transform = `scaleX(${score / 100})`
+        fillEl.classList.add('animate')
+      })
+    })
+  } else {
+    head.innerHTML  = `Your rewrites<br>are <em>waiting</em>`
+    sub.textContent = 'Create your account and you will be taken straight back to your results.'
+  }
+
+  document.getElementById('sideBullets').innerHTML = `
+    <li><span class="side-check">✓</span>Edit every suggested rewrite straight away</li>
+    <li><span class="side-check">✓</span>Your CV is already here, no re-upload needed</li>
+    <li><span class="side-check">✓</span>Save your score and track it across applications</li>
+    <li><span class="side-check">✓</span>Free forever. No card needed.</li>`
+}
+
+// ════════════════════════════════════════════════════
+//  PROGRESS
+// ════════════════════════════════════════════════════
+function setProgress(step) {
+  ;[1, 2].forEach(n => {
+    const el  = document.getElementById(`ps-${n}`)
+    if (!el) return
+    el.className = 'progress-step' + (n < step ? ' done' : n === step ? ' active' : '')
+    el.querySelector('.progress-dot').textContent = n < step ? '✓' : String(n)
+  })
+}
+
+function goToStep(n, skipProgress) {
+  document.querySelectorAll('.step').forEach((s, i) => {
+    const isTarget = i === n - 1
+    s.classList.toggle('active', isTarget)
+    if (isTarget) {
+      // Drive step entrance via a one-shot CSS animation class
+      s.classList.remove('step-entering')
+      // Force a reflow so re-adding the class retriggers the animation
+      void s.offsetWidth
+      s.classList.add('step-entering')
+    }
+  })
+  if (!skipProgress && !cameFromATS) setProgress(n)
+  window.scrollTo(0, 0)
+  if (n === 2) setTimeout(() => document.getElementById('reg_name')?.focus(), 80)
+}
+
+// ════════════════════════════════════════════════════
+//  FILE UPLOAD — Step 1
+// ════════════════════════════════════════════════════
+function onDragOver(e)  { e.preventDefault(); document.getElementById('uploadArea').classList.add('drag-over') }
+function onDragLeave()  { document.getElementById('uploadArea').classList.remove('drag-over') }
+function onDrop(e) {
+  e.preventDefault()
+  document.getElementById('uploadArea').classList.remove('drag-over')
+  if (e.dataTransfer.files[0]) processFile(e.dataTransfer.files[0])
+}
+function handleFile(e) { if (e.target.files[0]) processFile(e.target.files[0]) }
+
+function removePdf() {
+  uploadedFile = null; uploadedPdfB64 = null
+  document.getElementById('pdfReady').classList.remove('show')
+  document.getElementById('uploadArea').style.display  = 'block'
+  document.getElementById('continueBtn').style.display = 'none'
+  document.getElementById('onboardFileInput').value    = ''
+  sessionStorage.removeItem('cp_pending_cv_b64')
+  sessionStorage.removeItem('cp_pending_cv_name')
+}
+
+function skipUpload() {
+  uploadedFile = null; uploadedPdfB64 = null
+  goToStep(2)
+}
+
+async function processFile(file) {
+  if (!/\.(pdf|docx|txt)$/i.test(file.name)) {
+    window.showToast('Please upload a PDF, .docx or .txt file.', 'error')
+    return
+  }
+  if (file.size > 10 * 1024 * 1024) {
+    window.showToast('File too large. Maximum 10MB.', 'error')
+    return
+  }
+  uploadedFile = file
+
+  const prog  = document.getElementById('progWrap')
+  const fill  = document.getElementById('progFill')
+  const label = document.getElementById('progLabel')
+
+  prog.classList.add('show')
+  document.getElementById('uploadArea').style.display = 'none'
+
+  // Use transform:scaleX instead of width (motion contract rule)
+  fill.style.transform = 'scaleX(0.15)'; label.textContent = 'Checking your file…'
+  await delay(300)
+  fill.style.transform = 'scaleX(0.55)'; label.textContent = 'Preparing for upload…'
+  await delay(700)
+  fill.style.transform = 'scaleX(1)'; label.textContent = 'Ready!'
+
+  // Store base64 in sessionStorage so it survives email confirmation redirect
+  if (/\.pdf$/i.test(file.name) || file.type === 'application/pdf') {
+    const b64 = await readAsBase64(file)
+    uploadedPdfB64 = b64
+    sessionStorage.setItem('cp_pending_cv_b64',  b64)
+    sessionStorage.setItem('cp_pending_cv_name', file.name)
+  }
+
+  await delay(500)
+  prog.classList.remove('show')
+  // Reset fill so it animates from zero if the user re-uploads
+  fill.style.transform = 'scaleX(0)'
+  document.getElementById('pdfReadyName').textContent = file.name
+  document.getElementById('pdfReadySize').textContent = (file.size / 1024).toFixed(0) + ' KB'
+  document.getElementById('pdfReady').classList.add('show')
+  document.getElementById('continueBtn').style.display = 'flex'
+}
+
+function readAsBase64(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader()
+    r.onload  = e => res(e.target.result.split(',')[1])
+    r.onerror = () => rej(new Error('File read failed'))
+    r.readAsDataURL(file)
+  })
+}
+
+function delay(ms) { return new Promise(r => setTimeout(r, ms)) }
+
+// ════════════════════════════════════════════════════
+//  PASSWORD
+// ════════════════════════════════════════════════════
+function togglePw() {
+  const input = document.getElementById('reg_password')
+  const btn   = document.querySelector('.pw-toggle')
+  input.type  = input.type === 'password' ? 'text' : 'password'
+  btn.textContent = input.type === 'text' ? '🙈' : '👁'
+}
+
+function updateStrength(val) {
+  const wrap  = document.getElementById('pwStrength')
+  const fill  = document.getElementById('pwFill')
+  const label = document.getElementById('pwLabel')
+  wrap.classList.toggle('show', val.length > 0)
+  if (!val) return
+  let score = 0
+  if (val.length >= 8)          score++
+  if (val.length >= 12)         score++
+  if (/[A-Z]/.test(val))        score++
+  if (/[0-9]/.test(val))        score++
+  if (/[^A-Za-z0-9]/.test(val)) score++
+  const levels = [
+    { s: 0.20, c: '#e05a5a', t: 'Too short' },
+    { s: 0.40, c: '#F4874B', t: 'Weak' },
+    { s: 0.60, c: '#F9D056', t: 'Fair' },
+    { s: 0.80, c: '#4A90D9', t: 'Good' },
+    { s: 1.00, c: '#5DBB63', t: 'Strong ✓' }
+  ]
+  const lv = levels[Math.min(score, 4)]
+  // Use transform:scaleX instead of width (motion contract rule)
+  fill.style.transform  = `scaleX(${lv.s})`
+  fill.style.background = lv.c
+  label.textContent     = lv.t
+  label.style.color     = lv.c
+}
+
+// ════════════════════════════════════════════════════
+//  FORM HELPERS
+// ════════════════════════════════════════════════════
+function fieldErr(id, msg) {
+  const el    = document.getElementById(id)
+  const input = document.getElementById(id.replace('err_', 'reg_'))
+  if (el) { el.textContent = msg; el.classList.toggle('show', !!msg) }
+  if (input) input.classList.toggle('err', !!msg)
+}
+function clearErrors() {
+  ;['err_name', 'err_email', 'err_password'].forEach(id => fieldErr(id, ''))
+}
+function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) }
+
+function showConfirmState(email) {
+  pendingEmail = email
+  document.getElementById('accountForm').style.display = 'none'
+  document.getElementById('confirmState').classList.add('show')
+  document.getElementById('confirmEmailChip').textContent = email
+  document.getElementById('step2Footer').style.display   = 'none'
+}
+
+// ════════════════════════════════════════════════════
+//  RESEND CONFIRMATION — uses Supabase SDK directly
+// ════════════════════════════════════════════════════
+async function resendConfirmation() {
+  if (!pendingEmail) return
+  const { error } = await window.SB.auth.resend({
+    type:  'signup',
+    email: pendingEmail,
+    options: {
+      emailRedirectTo: `${window.location.origin}/onboarding.html`
+    }
+  })
+  if (error) {
+    window.showToast('Could not resend. Please try again shortly.', 'error')
+    console.error('[onboarding] resend:', error.message)
+  } else {
+    window.showToast('Confirmation email resent. Check your inbox.')
+  }
+}
+
+// ════════════════════════════════════════════════════
+//  CREATE ACCOUNT — uses Supabase SDK directly
+// ════════════════════════════════════════════════════
+async function createAccount() {
+  clearErrors()
+  const full_name = document.getElementById('reg_name').value.trim()
+  const email     = document.getElementById('reg_email').value.trim()
+  const password  = document.getElementById('reg_password').value
+  let valid = true
+
+  if (!full_name)               { fieldErr('err_name',     'Please enter your full name.');             valid = false }
+  if (!email)                   { fieldErr('err_email',     'Please enter your email address.');         valid = false }
+  else if (!isEmail(email))     { fieldErr('err_email',     'Please enter a valid email address.');      valid = false }
+  if (!password)                { fieldErr('err_password',  'Please create a password.');                valid = false }
+  else if (password.length < 8) { fieldErr('err_password',  'Password must be at least 8 characters.'); valid = false }
+  if (!valid) return
+
+  const btn = document.getElementById('signupBtn')
+  btn.disabled   = true
+  btn.innerHTML  = '<span class="spinner"></span> Creating your account…'
+
+  try {
+    const { data, error } = await window.SB.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { full_name },
+        emailRedirectTo: `${window.location.origin}/onboarding.html`
+      }
+    })
+
+    if (error) {
+      const msg = error.message?.toLowerCase().includes('already registered')
+        ? 'An account with this email already exists. Try logging in.'
+        : error.message || 'Something went wrong. Please try again.'
+      fieldErr('err_email', msg)
+      return
+    }
+
+    // Email confirmation required
+    if (!data.session) {
+      showConfirmState(email)
+      return
+    }
+
+    // Auto-confirmed — upload CV and redirect
+    const token = data.session.access_token
+
+    if (uploadedPdfB64) {
+      btn.innerHTML = '<span class="spinner"></span> Saving your CV…'
+      await uploadCV(token, uploadedPdfB64, sessionStorage.getItem('cp_pending_cv_name') || 'cv.pdf')
+      sessionStorage.removeItem('cp_pending_cv_b64')
+      sessionStorage.removeItem('cp_pending_cv_name')
+    } else if (uploadedFile) {
+      btn.innerHTML = '<span class="spinner"></span> Saving your CV…'
+      try {
+        const b64  = await readAsBase64(uploadedFile)
+        await uploadCV(token, b64, uploadedFile.name)
+      } catch { /* non-fatal */ }
+    }
+
+    const wasATS = sessionStorage.getItem('cp_ats_pdf')
+    sessionStorage.removeItem('cp_ats_pdf')
+    sessionStorage.removeItem('cp_ats_pdf_name')
+
+    window.location.href = wasATS ? 'ATS.html' : 'dashboard.html'
+
+  } catch (err) {
+    console.error('[onboarding] createAccount:', err)
+    fieldErr('err_email', 'Could not reach the server. Please check your connection and try again.')
+  } finally {
+    btn.disabled  = false
+    btn.innerHTML = 'Create free account <span class="arrow">→</span>'
+  }
+}
+
+// ════════════════════════════════════════════════════
+//  KEYBOARD SHORTCUTS
+// ════════════════════════════════════════════════════
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return
+  if (!document.getElementById('step2').classList.contains('active')) return
+  const id = document.activeElement?.id
+  if      (id === 'reg_name')     document.getElementById('reg_email').focus()
+  else if (id === 'reg_email')    document.getElementById('reg_password').focus()
+  else if (id === 'reg_password') createAccount()
+})
+</script>
+</body>
+</html>

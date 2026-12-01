@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cookie Policy - ClearedPath | How We Use Cookies</title>
+<meta name="description" content="ClearedPath's cookie policy. We use only essential cookies to keep you logged in and process payments securely. No tracking, no advertising cookies.">
+<meta name="author" content="ClearedPath Ltd">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0e2d52">
+<link rel="canonical" href="https://clearedpath.co.uk/cookies.html">
+<meta property="og:type"        content="website">
+<meta property="og:title"       content="Cookie Policy - ClearedPath">
+<meta property="og:description" content="We use only essential cookies to keep you logged in and process payments securely. No tracking, no advertising cookies.">
+<meta property="og:url"         content="https://clearedpath.co.uk/cookies.html">
+<meta property="og:site_name"   content="ClearedPath">
+<meta property="og:locale"      content="en_GB">
+<meta property="og:image"       content="https://clearedpath.co.uk/assets/og-image.jpg">
+<meta name="twitter:card"        content="summary">
+<meta name="twitter:title"       content="Cookie Policy - ClearedPath">
+<meta name="twitter:description" content="Minimal cookies, no tracking. ClearedPath only uses what is needed to run the product.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css?v=2">
+
+<style>
+body { background: var(--bg); }
+
+/* ── HERO ──────────────────────────────────────────────────────────── */
+.hero {
+  margin-top: 68px;
+  background: linear-gradient(135deg, var(--dark) 0%, #1a3f72 60%, #0e2d52 100%);
+  padding: 4.5rem 5vw 3.5rem;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.06) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+.hero::after {
+  content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+  height: 56px; background: var(--bg);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+.hero-inner {
+  position: relative; z-index: 1;
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 2rem; align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px; padding: .3rem .9rem;
+  font-size: .7rem; font-weight: 700; letter-spacing: .12em;
+  color: rgba(255,255,255,.75); text-transform: uppercase;
+  margin-bottom: 1rem; font-family: 'Sora', sans-serif;
+  display: inline-block;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  color: white; line-height: 1.15; margin-bottom: .75rem;
+}
+.hero-sub {
+  font-size: .96rem; color: rgba(255,255,255,.62);
+  line-height: 1.75; max-width: 540px; margin-bottom: 1.25rem;
+}
+.hero-pills {
+  display: flex; gap: .65rem; flex-wrap: wrap;
+}
+.hero-pill {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: rgba(255,255,255,.1); border-radius: 20px;
+  padding: .3rem .9rem; font-size: .74rem; font-weight: 600;
+  color: rgba(255,255,255,.72); white-space: nowrap;
+}
+.hero-pill.green { background: rgba(93,187,99,.22); color: #a8f0ae; }
+.hero-icon-wrap {
+  font-size: 5rem; opacity: .18; user-select: none;
+  display: none;
+}
+@media (min-width: 700px) { .hero-icon-wrap { display: block; } }
+
+/* ── PAGE GRID ─────────────────────────────────────────────────────── */
+.page-outer { max-width: 1100px; margin: 0 auto; padding: 3rem 5vw 6rem; }
+.page-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 3rem; align-items: start;
+}
+
+/* ── TOC SIDEBAR ───────────────────────────────────────────────────── */
+.toc-sidebar {
+  position: sticky; top: 84px;
+}
+.toc-card {
+  background: white; border-radius: 16px;
+  border: 1.5px solid var(--border);
+  padding: 1.35rem 1.15rem;
+  box-shadow: 0 2px 10px rgba(27,79,138,.05);
+}
+.toc-label {
+  font-family: 'Sora', sans-serif;
+  font-size: .65rem; font-weight: 800;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--soft); margin-bottom: .85rem; display: block;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: .15rem; }
+.toc-list a {
+  display: flex; align-items: center; gap: .6rem;
+  font-size: .82rem; font-weight: 500; color: var(--mid);
+  text-decoration: none; padding: .45rem .6rem;
+  border-radius: 8px; transition: all .18s;
+}
+.toc-list a:hover { background: var(--bg); color: var(--dark); }
+.toc-list a.active { background: rgba(74,144,217,.1); color: var(--blue); font-weight: 700; }
+.toc-num {
+  font-family: 'Sora', sans-serif;
+  font-size: .65rem; font-weight: 800;
+  min-width: 20px; height: 20px; border-radius: 6px;
+  background: var(--bg); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--soft); flex-shrink: 0;
+}
+.toc-list a.active .toc-num { background: var(--blue); color: white; border-color: var(--blue); }
+
+/* ── SECTIONS ──────────────────────────────────────────────────────── */
+.policy-section {
+  background: white; border-radius: 16px;
+  border: 1.5px solid var(--border);
+  padding: 2rem 2.25rem; margin-bottom: 1.25rem;
+  box-shadow: 0 2px 10px rgba(27,79,138,.04);
+  scroll-margin-top: 90px;
+}
+.section-heading {
+  display: flex; align-items: center; gap: .75rem;
+  margin-bottom: 1.25rem; padding-bottom: .85rem;
+  border-bottom: 1px solid var(--border);
+}
+.section-num {
+  font-family: 'Sora', sans-serif;
+  font-size: .7rem; font-weight: 800;
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--blue); color: white;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.section-heading h2 {
+  font-family: 'Sora', sans-serif;
+  font-size: .88rem; font-weight: 800;
+  color: var(--dark); letter-spacing: -.01em;
+  margin: 0;
+}
+.policy-section p {
+  font-size: .9rem; color: var(--mid);
+  line-height: 1.85; margin-bottom: 1rem;
+}
+.policy-section p:last-child { margin-bottom: 0; }
+.policy-section strong { color: var(--dark); }
+.policy-section a { color: var(--blue); }
+.policy-section a:hover { color: var(--dark); }
+
+/* ── COOKIE TABLE ──────────────────────────────────────────────────── */
+.cookie-table {
+  width: 100%; border-collapse: collapse;
+  font-size: .85rem; margin-top: .75rem;
+  border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--border);
+}
+.cookie-table th {
+  text-align: left; padding: .7rem 1rem;
+  background: var(--dark); color: white;
+  font-family: 'Sora', sans-serif;
+  font-size: .68rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .07em;
+}
+.cookie-table td {
+  padding: .7rem 1rem; border-bottom: 1px solid var(--border);
+  color: var(--mid); vertical-align: top; line-height: 1.55;
+  background: white;
+}
+.cookie-table tr:last-child td { border-bottom: none; }
+.cookie-table tr:hover td { background: #f6faff; }
+.cookie-table td strong { color: var(--dark); }
+
+/* Type badges */
+.badge {
+  display: inline-flex; align-items: center;
+  font-size: .68rem; font-weight: 800; font-family: 'Sora', sans-serif;
+  padding: .2rem .6rem; border-radius: 20px;
+  text-transform: uppercase; letter-spacing: .06em;
+}
+.badge-essential  { background: rgba(93,187,99,.14); color: #2a6e2e; }
+.badge-functional { background: rgba(74,144,217,.12); color: var(--dark); }
+
+/* ── CALLOUT ───────────────────────────────────────────────────────── */
+.callout {
+  display: flex; gap: .75rem; align-items: flex-start;
+  border-radius: 12px; padding: 1rem 1.25rem; margin: 1rem 0;
+  font-size: .88rem; line-height: 1.72;
+}
+.callout.green {
+  background: rgba(93,187,99,.07); border: 1px solid rgba(93,187,99,.25);
+  color: #2a6e2e;
+}
+.callout-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: .05rem; }
+.callout p { margin: 0; color: #2d6e31; }
+.callout strong { color: #1e4f23; }
+
+/* ── FOOTER ────────────────────────────────────────────────────────── */
+footer { background: var(--navy); padding: 4rem 5vw 2rem; }
+.footer-grid { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+.footer-brand p { font-size: .85rem; color: rgba(232,244,255,.45); line-height: 1.75; max-width: 240px; }
+.footer-col h4 { font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: rgba(232,244,255,.35); margin-bottom: 1rem; font-family: 'Sora', sans-serif; }
+.footer-col a { display: block; font-size: .85rem; color: rgba(232,244,255,.5); margin-bottom: .6rem; text-decoration: none; transition: color .2s; }
+.footer-col a:hover { color: #e8f4ff; }
+.footer-bottom { max-width: 1160px; margin: 0 auto; border-top: 1px solid rgba(232,244,255,.08); padding-top: 1.75rem; display: flex; align-items: center; justify-content: space-between; }
+.footer-bottom small { color: rgba(232,244,255,.25); font-size: .78rem; }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a { font-size: .78rem; color: rgba(232,244,255,.3); text-decoration: none; transition: color .2s; }
+.footer-bottom-links a:hover { color: rgba(232,244,255,.6); }
+
+/* ── MOTION ENHANCEMENTS ── */
+html { scroll-behavior: smooth; }
+
+/* ── HERO DECORATIVE GLOW LAYER ── */
+.hero-glow {
+  position: absolute; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+}
+.hero-glow-orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(70px);
+  animation: heroGlowDrift 12s ease-in-out infinite alternate;
+}
+.hero-glow-orb:nth-child(1) {
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, rgba(74,144,217,.25) 0%, transparent 70%);
+  top: -70px; right: 10%;
+  animation-duration: 13s;
+  opacity: .5;
+}
+.hero-glow-orb:nth-child(2) {
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, rgba(249,208,86,.18) 0%, transparent 70%);
+  bottom: 15px; left: 6%;
+  animation-duration: 17s;
+  animation-delay: -5s;
+  opacity: .32;
+}
+@keyframes heroGlowDrift {
+  0%   { transform: translateY(0px) scale(1); }
+  100% { transform: translateY(16px) scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow-orb { animation: none !important; }
+}
+
+/* ── TOC ACTIVE INDICATOR ── */
+.toc-list a { position: relative; }
+.toc-list a.active::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 3px; height: 65%;
+  background: var(--blue);
+  border-radius: 2px;
+  transition: transform var(--dur-base, 240ms) var(--ease-spring, cubic-bezier(.34,1.56,.64,1));
+}
+.toc-list a.active::after { transform: translateY(-50%) scaleY(1); }
+
+/* ── SECTION CARD HOVER LIFT ── */
+.policy-section {
+  transition: box-shadow var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1)),
+              transform var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1));
+}
+.policy-section:hover {
+  box-shadow: 0 6px 28px rgba(74,144,217,.1), 0 2px 10px rgba(27,79,138,.05);
+  transform: translateY(-2px);
+}
+
+/* ── BACK-TO-TOP BUTTON ── */
+#backToTop {
+  position: fixed;
+  bottom: 2rem; right: 1.75rem;
+  z-index: 180;
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  background: var(--dark, #0e2d52);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 18px rgba(14,45,82,.3);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1)),
+              transform var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1)),
+              box-shadow var(--dur-base, 240ms) var(--ease-smooth, cubic-bezier(.4,0,.2,1));
+  pointer-events: none;
+}
+#backToTop.visible {
+  opacity: 1; transform: translateY(0);
+  pointer-events: auto;
+}
+#backToTop:hover {
+  box-shadow: 0 8px 28px rgba(14,45,82,.45);
+  transform: translateY(-2px);
+}
+#backToTop:active { transform: scale(.93); }
+#backToTop svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── RESPONSIVE ────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .page-grid { grid-template-columns: 1fr; }
+  .toc-sidebar { position: static; }
+  .hero-inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 980px) { .nav-links li:nth-child(n+4) { display: none; } }
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .policy-section { padding: 1.35rem 1.25rem; }
+  .cookie-table th:nth-child(3), .cookie-table td:nth-child(3) { display: none; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+  .footer-bottom-links { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">Cleared<span style="color:var(--orange)">Path</span></a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+  </ul>
+  <div class="nav-cta" id="navCta">
+    <a class="btn btn-md btn-outline" href="login.html"><span>Log in</span></a>
+    <a class="btn btn-md btn-orange" href="ats-check.html"><span>Check my CV score</span></a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow" data-enter="fade" style="--enter-delay:0ms">&#127850; Cookie Policy</div>
+      <h1 data-enter style="--enter-delay:80ms">Cookie Policy</h1>
+      <p class="hero-sub" data-enter style="--enter-delay:180ms">We keep things simple. Here is how (and why) we use cookies to keep ClearedPath running smoothly.</p>
+      <div class="hero-pills" data-enter="fade" style="--enter-delay:280ms">
+        <span class="hero-pill green">&#10003; No tracking cookies</span>
+        <span class="hero-pill green">&#10003; UK GDPR Compliant</span>
+        <span class="hero-pill">&#128197; Last updated: April 2026</span>
+      </div>
+    </div>
+    <div class="hero-icon-wrap" aria-hidden="true">&#127850;</div>
+  </div>
+</div>
+
+<!-- ── BODY ── -->
+<div class="page-outer">
+  <div class="page-grid">
+
+    <!-- TOC Sidebar -->
+    <aside class="toc-sidebar" aria-label="Table of contents" data-enter="fade" style="--enter-delay:340ms">
+      <div class="toc-card">
+        <span class="toc-label">Contents</span>
+        <ul class="toc-list">
+          <li><a href="#overview"><span class="toc-num">1</span> Overview</a></li>
+          <li><a href="#cookies-we-use"><span class="toc-num">2</span> Cookies We Use</a></li>
+          <li><a href="#third-party"><span class="toc-num">3</span> Third Party Cookies</a></li>
+          <li><a href="#your-choices"><span class="toc-num">4</span> Your Choices</a></li>
+          <li><a href="#changes"><span class="toc-num">5</span> Changes to This Policy</a></li>
+          <li><a href="#questions"><span class="toc-num">6</span> Contact Us</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main>
+
+      <div class="policy-section" id="overview">
+        <div class="section-heading" data-reveal="fade">
+          <div class="section-num" aria-hidden="true">1</div>
+          <h2>Overview</h2>
+        </div>
+        <p>ClearedPath uses only essential cookies to provide and secure our service. We do not use any cookies for advertising, analytics, tracking or behavioural profiling.</p>
+        <div class="callout green">
+          <div class="callout-icon">&#9989;</div>
+          <p><strong>The short version:</strong> We use the minimum cookies necessary to make the product work properly.</p>
+        </div>
+        <p>Cookies are small text files placed on your device when you visit a website. They help the site remember your preferences and keep you logged in between sessions.</p>
+      </div>
+
+      <div class="policy-section" id="cookies-we-use">
+        <div class="section-heading" data-reveal="fade">
+          <div class="section-num" aria-hidden="true">2</div>
+          <h2>Cookies We Use</h2>
+        </div>
+        <p>The following table lists every cookie set by ClearedPath or a service we rely on to run the product.</p>
+        <table class="cookie-table">
+          <thead>
+            <tr><th>Cookie</th><th>Purpose</th><th>Duration</th><th>Type</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>clearpath_session</strong></td>
+              <td>Keeps you logged in during your session</td>
+              <td>1 hour, auto-refreshed</td>
+              <td><span class="badge badge-essential">Essential</span></td>
+            </tr>
+            <tr>
+              <td><strong>clearpath_user</strong></td>
+              <td>Stores your account details locally for faster page loads</td>
+              <td>Until logout</td>
+              <td><span class="badge badge-essential">Essential</span></td>
+            </tr>
+            <tr>
+              <td><strong>Supabase auth</strong></td>
+              <td>Manages authentication tokens securely</td>
+              <td>Session</td>
+              <td><span class="badge badge-essential">Essential</span></td>
+            </tr>
+            <tr>
+              <td><strong>Stripe</strong></td>
+              <td>Fraud prevention during payment processing</td>
+              <td>Varies</td>
+              <td><span class="badge badge-functional">Functional</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="policy-section" id="third-party">
+        <div class="section-heading" data-reveal="fade">
+          <div class="section-num" aria-hidden="true">3</div>
+          <h2>Third Party Cookies</h2>
+        </div>
+        <p>We use Stripe to process payments. Stripe sets its own cookies on payment pages to detect fraud and ensure your payment is handled securely. These are governed by <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe's Privacy Policy</a>. They do not use cookies for advertising purposes.</p>
+        <p>ClearedPath does not embed social media plugins, third-party analytics scripts or advertising networks that would set cookies on our pages.</p>
+      </div>
+
+      <div class="policy-section" id="your-choices">
+        <div class="section-heading" data-reveal="fade">
+          <div class="section-num" aria-hidden="true">4</div>
+          <h2>Your Choices</h2>
+        </div>
+        <p>You can manage and delete cookies through your browser settings. Most browsers let you block or delete all cookies, or set preferences by site.</p>
+        <p>Please note that disabling essential cookies will prevent you from logging in to ClearedPath, as these are required for the authentication system to work.</p>
+        <p>For guidance on managing cookies in your browser, visit <a href="https://www.aboutcookies.org" target="_blank" rel="noopener">aboutcookies.org</a>.</p>
+      </div>
+
+      <div class="policy-section" id="changes">
+        <div class="section-heading" data-reveal="fade">
+          <div class="section-num" aria-hidden="true">5</div>
+          <h2>Changes to This Policy</h2>
+        </div>
+        <p>We may update this cookie policy from time to time. Any changes will be posted on this page with a new "Last updated" date at the top. Significant changes will also be communicated via email or a notice on the platform.</p>
+      </div>
+
+      <div class="policy-section" id="questions">
+        <div class="section-heading" data-reveal="fade">
+          <div class="section-num" aria-hidden="true">6</div>
+          <h2>Contact Us</h2>
+        </div>
+        <p>If you have any questions about our use of cookies or this policy, contact us at <a href="mailto:privacy@clearedpath.co.uk">privacy@clearedpath.co.uk</a>.</p>
+        <p>For all other enquiries, visit our <a href="contact.html">contact page</a>.</p>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="/" style="font-family:'DM Serif Display',serif;font-size:1.65rem;letter-spacing:-.01em;color:#e8f4ff;text-decoration:none;display:block;margin-bottom:1rem">Cleared<span style="color:var(--orange)">Path</span></a>
+      <p>CV tailoring and application tools built for the UK job market.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="ats-check.html">CV Match Score</a>
+      <a href="tailor.html">Cover Letter</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="login.html#signup">Sign up free</a>
+      <a href="login.html">Log in</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="careers.html">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="cookies.html">Cookie Policy</a>
+      <a href="privacy.html#gdpr">GDPR Rights</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <small>&copy; 2026 ClearedPath Ltd. Registered in England &amp; Wales. All rights reserved.</small>
+    <div class="footer-bottom-links">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="cookies.html">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<script src="assets/shared.js?v=2"></script>
+<script>
+'use strict'
+
+// ── TOC active state on scroll ──────────────────────────────────────
+(function() {
+  const sections = document.querySelectorAll('.policy-section[id]')
+  const tocLinks = document.querySelectorAll('.toc-list a')
+
+  function setActive() {
+    let current = ''
+    sections.forEach(s => {
+      if (window.scrollY + 100 >= s.offsetTop) current = s.id
+    })
+    tocLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current)
+    })
+  }
+
+  window.addEventListener('scroll', setActive, { passive: true })
+  setActive()
+})()
+
+// ── Back-to-top button ───────────────────────────────────────────────
+;(() => {
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var btn = document.getElementById('backToTop');
+  if (btn) {
+    var rafPending = false;
+    window.addEventListener('scroll', function () {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(function () {
+        rafPending = false;
+        btn.classList.toggle('visible', window.scrollY > 400);
+      });
+    }, { passive: true });
+    btn.addEventListener('click', function () {
+      if (prefersReduced) { window.scrollTo(0, 0); }
+      else { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    });
+  }
+})()
+
+// ── Auth nav swap ───────────────────────────────────────────────────
+;(() => {
+  try {
+    const raw = localStorage.getItem('clearpath_session')
+    if (!raw) return
+    const session = JSON.parse(raw)
+    if (!session?.access_token) return
+    const exp = session.expires_at || 0
+    if (exp && Math.floor(Date.now() / 1000) > exp) return
+    const navCta = document.getElementById('navCta')
+    if (navCta) {
+      navCta.innerHTML = '<a class="btn btn-md btn-orange" href="dashboard.html"><span>Dashboard</span><span class="arrow">→</span></a>'
+    }
+  } catch {}
+})()
+</script>
+</body>
+</html>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClearedPath: Free CV Match Score for UK Jobs</title>
+<meta name="description" content="Upload your CV, paste a job description and see your match score in seconds, with every keyword gap and exactly how to fix it. Free to start, no account needed.">
+<meta name="author" content="ClearedPath Ltd">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0e2d52">
+<link rel="canonical" href="https://clearedpath.co.uk">
+
+<meta property="og:type"        content="website">
+<meta property="og:title"       content="ClearedPath: Free CV Match Score for UK Jobs">
+<meta property="og:description" content="Upload your CV, paste a job description, see your match score and exactly what to fix. Free, no account needed.">
+<meta property="og:url"         content="https://clearedpath.co.uk">
+<meta property="og:site_name"   content="ClearedPath">
+<meta property="og:locale"      content="en_GB">
+<meta property="og:image"       content="https://clearedpath.co.uk/assets/og-image.jpg">
+<meta property="og:image:width"  content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt"   content="ClearedPath: Free CV Match Score for UK Job Seekers">
+
+<meta name="twitter:card"        content="summary_large_image">
+<meta name="twitter:title"       content="ClearedPath: Free CV Match Score for UK Jobs">
+<meta name="twitter:description" content="Upload your CV and see your match score in seconds. Free, no account needed.">
+<meta name="twitter:image"       content="https://clearedpath.co.uk/assets/og-image.jpg">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ClearedPath","url":"https://clearedpath.co.uk","description":"CV match score, CV upgrade and cover letter platform for UK job seekers.","address":{"@type":"PostalAddress","addressCountry":"GB"},"contactPoint":{"@type":"ContactPoint","email":"hello@clearedpath.co.uk","contactType":"customer support"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://clearedpath.co.uk","name":"ClearedPath","description":"Free CV match score checker and CV upgrade platform for UK job seekers."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ClearedPath CV Match Score","url":"https://clearedpath.co.uk/ats-check.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"Free CV match score checker for UK job seekers.","featureList":["CV match score","Keyword gap analysis","Bullet point rewrites","CV upgrade","Cover letter"],"provider":{"@type":"Organization","name":"ClearedPath Ltd"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need an account to check my CV match score?","acceptedAnswer":{"@type":"Answer","text":"No. Checking your match score is completely free with no account required."}},{"@type":"Question","name":"Will my CV still sound like me after the rewrite?","acceptedAnswer":{"@type":"Answer","text":"Always. ClearedPath only uses your real experience. We never invent qualifications or fabricate results."}},{"@type":"Question","name":"How is ClearedPath different from editing my CV myself?","acceptedAnswer":{"@type":"Answer","text":"When you edit manually, you are guessing what the system wants. ClearedPath analyses the actual job description and optimises your CV against that in seconds."}},{"@type":"Question","name":"What happens to my CV data?","acceptedAnswer":{"@type":"Answer","text":"Your data belongs to you. We use it only to generate your CV materials. Fully GDPR compliant."}},{"@type":"Question","name":"What CV file formats does ClearedPath accept?","acceptedAnswer":{"@type":"Answer","text":"PDF, Word (.docx), .rtf and plain text (.txt)."}}]}</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css?v=2">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blue:   #4A90D9;
+  --dark:   #1B4F8A;
+  --navy:   #0e2040;
+  --sky:    #7EC8E3;
+  --orange: #F4874B;
+  --orlt:   #FBAD78;
+  --green:  #5DBB63;
+  --yellow: #F9D056;
+  --red:    #E05A5A;
+  --bg:     #EFF7FF;
+  --border: rgba(74,144,217,.14);
+  --text:   #1B2E4A;
+  --mid:    #3D5A80;
+  --soft:   #7A9AB8;
+  --cream:  #F8FAFF;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; color: var(--text); background: white; overflow-x: hidden; }
+h1,h2,h3,h4 { font-family: 'Sora', sans-serif; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 800; letter-spacing: -.02em; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -.015em; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { line-height: 1.75; }
+a { text-decoration: none; }
+section { padding: 5.5rem 5vw; }
+.section-inner { max-width: 1160px; margin: 0 auto; }
+.eyebrow { display: inline-flex; align-items: center; gap: .5rem; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 1.1rem; font-family: 'Sora', sans-serif; }
+
+/* ── BUTTONS ── */
+.btn { display: inline-flex; align-items: center; gap: .5rem; font-family: 'Sora', sans-serif; font-weight: 700; border: none; cursor: pointer; transition: all .2s; text-decoration: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.btn-lg { font-size: 1rem; padding: .95rem 2rem; border-radius: 12px; }
+.btn-md { font-size: .88rem; padding: .65rem 1.4rem; border-radius: 9px; }
+.btn-orange { background: var(--orange); color: white; box-shadow: 0 4px 24px rgba(244,135,75,.3); }
+.btn-orange:hover { background: #e07540; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(244,135,75,.45); }
+.btn-outline { background: white; color: var(--dark); border: 1.5px solid var(--border); }
+.btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+.arrow { transition: transform .2s; }
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 64px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5vw; background: rgba(255,255,255,.95);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border); transition: box-shadow .3s;
+}
+nav.scrolled { box-shadow: 0 4px 24px rgba(27,79,138,.08); }
+.logo { font-family: 'DM Serif Display', serif; font-size: 1.65rem; letter-spacing: -.01em; color: var(--dark); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { font-size: .87rem; font-weight: 500; color: var(--mid); transition: color .2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--dark); font-weight: 600; }
+.nav-cta { display: flex; gap: .65rem; align-items: center; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100svh; display: flex; align-items: center;
+  padding: 90px 5vw 60px;
+  background: linear-gradient(145deg, #0a1f38 0%, #0e2d52 50%, #0d3a6e 100%);
+  position: relative; overflow: hidden;
+}
+.hero-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.04) 1.5px, transparent 1.5px); background-size: 32px 32px; }
+.hero-glow { position: absolute; top: -20%; right: -10%; width: 700px; height: 700px; background: radial-gradient(circle, rgba(74,144,217,.18) 0%, transparent 65%); pointer-events: none; }
+.hero-glow-2 { position: absolute; bottom: -15%; left: -10%; width: 520px; height: 520px; background: radial-gradient(circle, rgba(244,135,75,.1) 0%, transparent 65%); pointer-events: none; }
+.hero-inner {
+  position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1.15fr .85fr; gap: 4rem; align-items: center;
+}
+.hero h1 { color: white; margin-bottom: 1.15rem; }
+.hero h1 em { font-style: italic; color: var(--sky); font-family: 'DM Serif Display', serif; }
+.hero-sub { font-size: 1.05rem; color: rgba(255,255,255,.66); max-width: 480px; margin-bottom: 1.85rem; line-height: 1.8; }
+.hero-benefits { list-style: none; display: flex; flex-direction: column; gap: .7rem; margin-bottom: 2rem; }
+.hero-benefits li { display: flex; align-items: center; gap: .7rem; font-size: .92rem; color: rgba(255,255,255,.85); font-weight: 500; }
+.hb-check { width: 22px; height: 22px; border-radius: 50%; background: rgba(74,144,217,.2); border: 1px solid rgba(74,144,217,.4); display: flex; align-items: center; justify-content: center; font-size: .7rem; color: var(--sky); flex-shrink: 0; }
+.hero-uploader { background: rgba(255,255,255,.05); border: 1.5px solid rgba(255,255,255,.12); border-radius: 16px; padding: .5rem; display: flex; align-items: stretch; gap: .5rem; margin-bottom: 1.1rem; max-width: 540px; }
+.uploader-box { flex: 1; display: flex; align-items: center; gap: .85rem; padding: 1rem 1.15rem; border-radius: 12px; transition: background .2s; cursor: pointer; min-height: 56px; }
+.uploader-box:hover { background: rgba(255,255,255,.06); }
+.uploader-icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(74,144,217,.18); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; color: var(--sky); flex-shrink: 0; }
+.uploader-text strong { display: block; font-size: .88rem; font-weight: 700; color: white; margin-bottom: .12rem; }
+.uploader-text span { font-size: .74rem; color: rgba(255,255,255,.5); }
+.uploader-or { display: flex; align-items: center; justify-content: center; font-size: .74rem; font-weight: 700; color: rgba(255,255,255,.4); font-family: 'Sora', sans-serif; padding: 0 .25rem; }
+.hero-cta-row { max-width: 540px; }
+.hero-cta-row .btn { width: 100%; justify-content: center; }
+/* Idle is calm by contract — the always-on shine loop was removed.
+   The shared .btn-orange provides a one-shot shine + lift on hover. */
+
+/* Score ring card */
+.hero-visual { display: flex; justify-content: center; }
+.score-ring-card { background: white; border-radius: 20px; padding: 2rem 1.75rem; width: 100%; max-width: 320px; box-shadow: 0 24px 64px rgba(0,0,0,.35); text-align: center; animation: float 5s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+.src-label { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--soft); font-family: 'Sora', sans-serif; margin-bottom: 1.1rem; }
+.ring-wrap { position: relative; width: 160px; height: 160px; margin: 0 auto 1.1rem; }
+.ring-wrap svg { transform: rotate(-90deg); }
+.ring-track { fill: none; stroke: var(--bg); stroke-width: 12; }
+.ring-progress { fill: none; stroke: url(#ringGrad); stroke-width: 12; stroke-linecap: round; stroke-dasharray: 364.4; stroke-dashoffset: 364.4; animation: ringFill 1.6s cubic-bezier(.4,0,.2,1) .3s forwards; }
+@keyframes ringFill { to { stroke-dashoffset: 116.6; } }
+.ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ring-pct { font-family: 'DM Serif Display', serif; font-size: 2.6rem; color: var(--dark); line-height: 1; font-variant-numeric: tabular-nums; }
+.ring-sub { font-size: .74rem; font-weight: 700; color: var(--green); margin-top: .15rem; }
+.ring-meta { font-size: .8rem; color: var(--soft); margin-bottom: 1.25rem; }
+.ring-kw { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; }
+.kw { font-size: .72rem; font-weight: 700; padding: .22rem .6rem; border-radius: 20px; }
+.kw.ok  { background: rgba(93,187,99,.12); color: #2a6e2e; }
+.kw.bad { background: rgba(224,90,90,.1); color: #a03030; }
+
+/* ── FEATURES ── */
+.features { background: var(--cream); }
+.features-head { text-align: center; margin-bottom: 3rem; }
+.features-head h2 { margin-bottom: .6rem; }
+.features-head p { color: var(--mid); font-size: .97rem; max-width: 480px; margin: 0 auto; }
+.features-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.1rem; }
+.feature-card { background: white; border: 1.5px solid var(--border); border-radius: 16px; padding: 1.6rem 1.25rem; text-align: center; transition: transform .25s, box-shadow .25s; }
+.feature-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(27,79,138,.1); }
+.feature-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin: 0 auto 1rem; }
+.fi-blue   { background: rgba(74,144,217,.12); color: var(--dark); }
+.fi-orange { background: rgba(244,135,75,.14); color: #c0522a; }
+.fi-teal   { background: rgba(126,200,227,.18); color: #2a7a99; }
+.fi-green  { background: rgba(93,187,99,.14); color: #2a6e2e; }
+.fi-navy   { background: rgba(14,45,82,.1); color: var(--dark); }
+.feature-card h3 { font-size: .95rem; color: var(--dark); margin-bottom: .4rem; }
+.feature-card p { font-size: .82rem; color: var(--mid); line-height: 1.6; }
+
+/* ── HOW IT WORKS ── */
+.how { background: white; }
+.how-head { text-align: center; margin-bottom: 3.25rem; }
+.how-steps { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 920px; margin: 0 auto; }
+/* Connector rail behind the step numbers — draws in via scaleX (transform-only).
+   It carries [data-reveal] so the shared observer flips .visible; these rules
+   (later in source order, equal/greater specificity) win over the generic
+   [data-reveal] base so the line wipes L->R instead of doing a rise. */
+.how-rail { position: absolute; top: 15px; left: 16.66%; right: 16.66%; height: 2px; background: linear-gradient(90deg, var(--blue), var(--green)); border-radius: 2px; opacity: 1; filter: none; transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-slower) var(--ease-out-quint); z-index: 0; }
+.how-rail.visible { opacity: 1; transform: scaleX(1); }
+.how-step { position: relative; z-index: 1; text-align: center; }
+.how-step-num { width: 30px; height: 30px; border-radius: 50%; background: var(--dark); color: white; font-family: 'Sora', sans-serif; font-size: .82rem; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto .65rem; }
+.how-step-icon { width: 64px; height: 64px; border-radius: 18px; background: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; color: var(--dark); margin: 0 auto 1.1rem; }
+.how-step h3 { font-size: 1rem; color: var(--dark); margin-bottom: .4rem; }
+.how-step p { font-size: .86rem; color: var(--mid); line-height: 1.65; max-width: 240px; margin: 0 auto; }
+.how-cta { text-align: center; margin-top: 3.25rem; }
+
+/* ── BEFORE / AFTER ── */
+.before-after { background: var(--cream); }
+.ba-header { text-align: center; margin-bottom: 3rem; }
+.ba-header h2 { margin-bottom: .7rem; }
+.ba-header p { color: var(--mid); max-width: 520px; margin: 0 auto; font-size: .97rem; }
+.ba-examples { display: flex; flex-direction: column; gap: 1.5rem; }
+.ba-card { background: white; border-radius: 18px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 4px 24px rgba(27,79,138,.06); }
+.ba-card-head { background: var(--bg); padding: .85rem 1.5rem; border-bottom: 1px solid var(--border); }
+.ba-card-head .role { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); font-family: 'Sora', sans-serif; }
+.ba-card-head .improvement { display: inline-flex; align-items: center; gap: .5rem; font-size: .82rem; font-weight: 700; color: var(--green); margin-top: .2rem; }
+.ba-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.ba-side { padding: 1.5rem; }
+.ba-side-label { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; margin-bottom: .85rem; font-family: 'Sora', sans-serif; display: flex; align-items: center; gap: .5rem; }
+.ba-side.before { border-right: 1px solid var(--border); }
+.ba-side.before .ba-side-label { color: #a03030; }
+.ba-side.after  .ba-side-label { color: #2a6e2e; }
+.ba-bullet { font-size: .88rem; line-height: 1.7; padding: .85rem 1rem; border-radius: 10px; }
+.ba-side.before .ba-bullet { background: rgba(224,90,90,.06); border: 1px solid rgba(224,90,90,.2); color: var(--mid); }
+.ba-side.after  .ba-bullet { background: rgba(93,187,99,.06); border: 1px solid rgba(93,187,99,.25); color: var(--text); font-weight: 500; }
+.ba-bullet em { font-style: normal; font-weight: 700; color: var(--blue); }
+.ba-why { margin-top: .65rem; font-size: .76rem; color: var(--soft); font-style: italic; line-height: 1.6; }
+
+/* ── FAQ ── */
+.faq { background: white; }
+.faq-list { max-width: 720px; margin: 3rem auto 0; display: flex; flex-direction: column; gap: .75rem; }
+.faq-item { border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+.faq-item.open { border-color: rgba(74,144,217,.4); box-shadow: 0 4px 20px rgba(74,144,217,.08); }
+.faq-q { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 1.5rem; cursor: pointer; user-select: none; -webkit-user-select: none; min-height: 56px; gap: 1rem; }
+.faq-q span { font-size: .95rem; font-weight: 700; color: var(--dark); line-height: 1.4; }
+.faq-icon { width: 28px; height: 28px; min-width: 28px; border-radius: 8px; background: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 1rem; color: var(--blue); transition: transform var(--dur-base) var(--ease-spring), background var(--dur-base) var(--ease-smooth); }
+.faq-item.open .faq-icon { transform: rotate(135deg); background: rgba(74,144,217,.1); }
+/* Smooth height via grid-template-rows 0fr -> 1fr (no JS height math, no layout-prop animation).
+   The inner wrapper carries min-height:0 + overflow:hidden so the 0fr track collapses
+   fully even though the inner <p> has padding (padding lives inside the clipped wrapper). */
+.faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-slow) var(--ease-out-quint); }
+.faq-item.open .faq-a { grid-template-rows: 1fr; }
+.faq-a-inner { min-height: 0; overflow: hidden; }
+.faq-a p { padding: 0 1.5rem 1.25rem; font-size: .88rem; color: var(--mid); line-height: 1.8; border-top: 1px solid var(--border); padding-top: .85rem; }
+
+/* ── TRUST STRIP ── */
+.trust-strip { background: var(--navy); padding: 3.5rem 5vw; }
+.trust-strip-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.trust-block { display: flex; align-items: flex-start; gap: 1rem; }
+.trust-block-icon { width: 42px; height: 42px; border-radius: 11px; background: rgba(74,144,217,.18); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; color: var(--sky); flex-shrink: 0; }
+.trust-block-text strong { display: block; color: white; font-size: .92rem; font-weight: 700; margin-bottom: .2rem; font-family: 'Sora', sans-serif; }
+.trust-block-text span { font-size: .82rem; color: rgba(255,255,255,.5); line-height: 1.55; }
+
+/* ── FOOTER ── */
+footer { background: var(--navy); padding: 4rem 5vw 2rem; border-top: 1px solid rgba(255,255,255,.06); }
+.footer-grid { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+.footer-brand .logo { color: #e8f4ff; display: block; margin-bottom: 1rem; font-size: 1.65rem; }
+.footer-brand p { font-size: .85rem; color: rgba(232,244,255,.45); line-height: 1.75; max-width: 240px; }
+.footer-col h4 { font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: rgba(232,244,255,.35); margin-bottom: 1rem; font-family: 'Sora', sans-serif; }
+.footer-col a { display: block; font-size: .85rem; color: rgba(232,244,255,.5); margin-bottom: .6rem; transition: color .2s; }
+.footer-col a:hover { color: #e8f4ff; }
+.footer-bottom { max-width: 1160px; margin: 0 auto; border-top: 1px solid rgba(232,244,255,.08); padding-top: 1.75rem; display: flex; align-items: center; justify-content: space-between; }
+.footer-bottom small { color: rgba(232,244,255,.25); font-size: .78rem; }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a { font-size: .78rem; color: rgba(232,244,255,.3); transition: color .2s; }
+.footer-bottom-links a:hover { color: rgba(232,244,255,.6); }
+
+/* ── SCROLL REVEAL ──
+   Direction/stagger/once handling lives in shared.css + shared.js.
+   We intentionally do NOT redefine [data-reveal] here so the shared
+   engine's direction variants (up/left/right/scale) are not shadowed. */
+
+/* ══ RESPONSIVE ══════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hero-inner  { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-visual { justify-content: flex-start; }
+  .features-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 980px) { .nav-links li:nth-child(n+4) { display: none; } }
+
+/* Tablet */
+@media (max-width: 768px) {
+  section { padding: 4rem 5vw; }
+  .hero { padding: 80px 5vw 48px; min-height: 100svh; }
+  .features-grid { grid-template-columns: 1fr 1fr; }
+  .how-steps { grid-template-columns: 1fr; gap: 2rem; }
+  .ba-grid { grid-template-columns: 1fr; }
+  .ba-side.before { border-right: none; border-bottom: 1px solid var(--border); }
+  .trust-strip-inner { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+  /* Give body bottom padding for sticky CTA */
+  body { padding-bottom: 80px; }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  section { padding: 3.5rem 4.5vw; }
+  .hero { padding: 76px 4.5vw 40px; }
+  .hero h1 { font-size: clamp(1.85rem, 7.5vw, 2.8rem); }
+  .hero-sub { font-size: .97rem; margin-bottom: 1.5rem; }
+  .hero-uploader { flex-direction: column; gap: .35rem; }
+  .uploader-or { padding: .1rem 0; }
+  .uploader-box { padding: .85rem 1rem; }
+  /* Hide score ring on small screens to keep hero clean */
+  .hero-visual { display: none; }
+  .hero-benefits { gap: .55rem; margin-bottom: 1.5rem; }
+  .hero-benefits li { font-size: .88rem; }
+  .features-grid { grid-template-columns: 1fr; gap: .85rem; }
+  .feature-card { padding: 1.25rem 1rem; display: flex; align-items: center; gap: 1rem; text-align: left; }
+  .feature-icon { margin: 0; flex-shrink: 0; width: 42px; height: 42px; }
+  .how-step-icon { width: 52px; height: 52px; font-size: 1.35rem; }
+  .trust-strip-inner { grid-template-columns: 1fr; }
+  .ba-side { padding: 1.1rem; }
+  .ba-bullet { font-size: .84rem; }
+  .faq-q { padding: 1rem 1.1rem; }
+  .faq-a p { padding: 0 1.1rem 1rem; padding-top: .75rem; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom-links { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  body { padding-bottom: 88px; }
+}
+
+/* Very small phones */
+@media (max-width: 375px) {
+  .hero h1 { font-size: 1.75rem; }
+  nav { height: 58px; padding: 0 4vw; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <a class="logo" href="/">Cleared<span style="color:var(--orange)">Path</span></a>
+
+  <ul class="nav-links">
+    <li><a href="/" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+  </ul>
+
+  <div class="nav-cta" id="navCta">
+    <a class="btn btn-md btn-outline" href="login.html"><span>Log in</span></a>
+    <a class="btn btn-md btn-orange" href="ats-check.html"><span>Check my score free</span> <span class="arrow">&rarr;</span></a>
+  </div>
+
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2 parallax-slow" aria-hidden="true"></div>
+  <div class="hero-inner">
+
+    <div>
+      <h1 data-enter style="--enter-delay:0ms">See why your CV isn't<br>landing <em>interviews</em>.</h1>
+      <p class="hero-sub" data-enter style="--enter-delay:100ms">Upload your CV, paste any job description and get your match score in seconds, with every keyword gap found and exactly how to fix it.</p>
+
+      <ul class="hero-benefits" data-enter style="--enter-delay:200ms">
+        <li><span class="hb-check">&#10003;</span> Works for any UK job</li>
+        <li><span class="hb-check">&#10003;</span> Match score and keyword gaps in seconds</li>
+        <li><span class="hb-check">&#10003;</span> Bullet fixes that still sound like you</li>
+      </ul>
+
+      <a href="ats-check.html" class="hero-uploader" data-enter style="--enter-delay:280ms" aria-label="Upload your CV or paste a job description">
+        <span class="uploader-box">
+          <span class="uploader-icon">&#128206;</span>
+          <span class="uploader-text">
+            <strong>Upload your CV</strong>
+            <span>PDF, DOCX, RTF or TXT</span>
+          </span>
+        </span>
+        <span class="uploader-or">or</span>
+        <span class="uploader-box">
+          <span class="uploader-icon">&#128221;</span>
+          <span class="uploader-text">
+            <strong>Paste job description</strong>
+            <span>Add the full job advert</span>
+          </span>
+        </span>
+      </a>
+
+      <div class="hero-cta-row" data-enter style="--enter-delay:360ms">
+        <a class="btn btn-lg btn-orange btn-magnetic" href="ats-check.html"><span>Check my CV score now</span><span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+
+    <div class="hero-visual" data-enter="right" style="--enter-delay:240ms">
+      <div class="score-ring-card">
+        <div class="src-label">Your match score</div>
+        <div class="ring-wrap">
+          <svg width="160" height="160" viewBox="0 0 140 140">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4A90D9"/>
+                <stop offset="100%" stop-color="#5DBB63"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="70" cy="70" r="58"/>
+            <circle class="ring-progress" cx="70" cy="70" r="58"/>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-pct">68%</div>
+            <div class="ring-sub">Good match</div>
+          </div>
+        </div>
+        <div class="ring-meta">Senior Product Manager &middot; Monzo</div>
+        <div class="ring-kw">
+          <span class="kw ok">&#10003; Agile</span>
+          <span class="kw ok">&#10003; Roadmapping</span>
+          <span class="kw bad">&#10007; OKRs</span>
+          <span class="kw bad">&#10007; SQL</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section class="features">
+  <div class="section-inner">
+    <div class="features-head" data-reveal>
+      <div class="eyebrow" style="color:var(--blue)">Features</div>
+      <h2>Everything you need to land more interviews</h2>
+      <p>From your first match score to a signed offer letter, every tool runs off the CV you upload once.</p>
+    </div>
+    <div class="features-grid" data-reveal-group>
+      <div class="feature-card card" data-reveal="up" data-tilt>
+        <div class="feature-icon fi-blue">&#9678;</div>
+        <div><h3>CV Match Score</h3><p>See how well your CV matches the job before you apply.</p></div>
+      </div>
+      <div class="feature-card card" data-reveal="up" data-tilt>
+        <div class="feature-icon fi-orange">&#9650;</div>
+        <div><h3>Bullet Fixes</h3><p>Get tailored bullet point improvements built from your real experience.</p></div>
+      </div>
+      <div class="feature-card card" data-reveal="up" data-tilt>
+        <div class="feature-icon fi-teal">&#128196;</div>
+        <div><h3>CV Upgrade</h3><p>Create a stronger, screening-friendly CV in a few clicks.</p></div>
+      </div>
+      <div class="feature-card card" data-reveal="up" data-tilt>
+        <div class="feature-icon fi-green">&#9993;</div>
+        <div><h3>Cover Letters</h3><p>Personalised letters written around your profile and the role.</p></div>
+      </div>
+      <div class="feature-card card" data-reveal="up" data-tilt>
+        <div class="feature-icon fi-navy">&#9636;</div>
+        <div><h3>Application Tracker</h3><p>Track every application from saved through to offer.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section class="how">
+  <div class="section-inner">
+    <div class="how-head" data-reveal>
+      <div class="eyebrow" style="color:var(--blue)">How it works</div>
+      <h2>Three steps to a stronger CV</h2>
+    </div>
+    <div class="how-steps" data-reveal-group>
+      <div class="how-rail" data-reveal aria-hidden="true"></div>
+      <div class="how-step" data-reveal="up">
+        <div class="how-step-num">1</div>
+        <div class="how-step-icon">&#128206;</div>
+        <h3>Upload your CV</h3>
+        <p>Add your CV and the job description. We read the file automatically, no manual entry.</p>
+      </div>
+      <div class="how-step" data-reveal="up">
+        <div class="how-step-num">2</div>
+        <div class="how-step-icon">&#9678;</div>
+        <h3>Get your score</h3>
+        <p>See your match score and every keyword gap in seconds.</p>
+      </div>
+      <div class="how-step" data-reveal="up">
+        <div class="how-step-num">3</div>
+        <div class="how-step-icon">&#10003;</div>
+        <h3>Improve and apply</h3>
+        <p>Fix what matters most and apply with confidence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BEFORE / AFTER ══ -->
+<section class="before-after" id="examples">
+  <div class="section-inner">
+    <div class="ba-header" data-reveal>
+      <div class="eyebrow" style="color:var(--blue)">Real examples</div>
+      <h2>The difference a targeted CV makes</h2>
+      <p>Same experience, same candidate. Different language. Here is exactly what ClearedPath changes.</p>
+    </div>
+    <div class="ba-examples">
+      <div class="ba-card" data-reveal="left">
+        <div class="ba-card-head">
+          <div class="role">Customer Service Adviser &middot; Retail banking</div>
+          <div class="improvement">&#8593; Score: 36% to 77%</div>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-side before">
+            <div class="ba-side-label">&#10007; Before</div>
+            <div class="ba-bullet">Answered calls and helped customers with their accounts. Dealt with complaints and made sure customers were happy.</div>
+            <div class="ba-why">No volume, no resolution stats, no sector terminology.</div>
+          </div>
+          <div class="ba-side after">
+            <div class="ba-side-label">&#10003; After ClearedPath</div>
+            <div class="ba-bullet">Managed <em>75+ daily customer interactions</em> for a high-street bank, resolving account disputes with a <em>91% first-contact resolution rate</em> while meeting <em>SLA targets</em> across savings and current account portfolios.</div>
+            <div class="ba-why">Volume, resolution rate, SLA. Exactly what banking JDs score against.</div>
+          </div>
+        </div>
+      </div>
+      <div class="ba-card" data-reveal="right">
+        <div class="ba-card-head">
+          <div class="role">Administrative Assistant &middot; NHS and public sector</div>
+          <div class="improvement">&#8593; Score: 29% to 73%</div>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-side before">
+            <div class="ba-side-label">&#10007; Before</div>
+            <div class="ba-bullet">Helped manage the office and kept things organised. Answered emails and sorted the post.</div>
+            <div class="ba-why">Vague. No systems, no scale, no specific tasks.</div>
+          </div>
+          <div class="ba-side after">
+            <div class="ba-side-label">&#10003; After ClearedPath</div>
+            <div class="ba-bullet">Supported a <em>12-person outpatient department</em> with appointment scheduling and patient record management on <em>SystmOne</em>, reducing <em>appointment errors by 30%</em> within the first quarter.</div>
+            <div class="ba-why">System name, team size, measurable outcome. What NHS JDs look for.</div>
+          </div>
+        </div>
+      </div>
+      <div class="ba-card" data-reveal="left">
+        <div class="ba-card-head">
+          <div class="role">Graduate Analyst &middot; Financial services</div>
+          <div class="improvement">&#8593; Score: 31% to 79%</div>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-side before">
+            <div class="ba-side-label">&#10007; Before</div>
+            <div class="ba-bullet">Used Excel to look at data and made charts for weekly meetings.</div>
+            <div class="ba-why">No output, no impact, no tool depth.</div>
+          </div>
+          <div class="ba-side after">
+            <div class="ba-side-label">&#10003; After ClearedPath</div>
+            <div class="ba-bullet">Built automated <em>Excel dashboards</em> tracking <em>15 weekly KPIs</em> across three product lines, reducing manual <em>reporting time</em> by 4 hours per week and flagging a pricing anomaly that saved &pound;28k.</div>
+            <div class="ba-why">Specific tool use, clear output, business impact. What graduate JDs score against.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="faq">
+  <div class="section-inner">
+    <div style="text-align:center">
+      <div class="eyebrow" style="color:var(--blue)" data-reveal>Common questions</div>
+      <h2 data-reveal>Things people ask before starting</h2>
+    </div>
+    <div class="faq-list" data-reveal-group>
+      <div class="faq-item" data-reveal="up" onclick="this.classList.toggle('open')">
+        <div class="faq-q"><span>Do I need an account to check my CV match score?</span><div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>No. Checking your match score is completely free with no account required. You only need to sign up when you want to save results, upgrade your CV or track your applications.</p></div></div>
+      </div>
+      <div class="faq-item" data-reveal="up" onclick="this.classList.toggle('open')">
+        <div class="faq-q"><span>Will my CV still sound like me after the rewrite?</span><div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>Always. ClearedPath only uses your real experience. We never invent qualifications or fabricate results. We reframe what you already have using language the specific employer's system understands.</p></div></div>
+      </div>
+      <div class="faq-item" data-reveal="up" onclick="this.classList.toggle('open')">
+        <div class="faq-q"><span>How is this different from editing my CV myself?</span><div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>When you edit manually, you are guessing what the system wants. ClearedPath analyses the actual job description, identifies exactly what their screening software prioritises and optimises your CV against that, in seconds, not hours.</p></div></div>
+      </div>
+      <div class="faq-item" data-reveal="up" onclick="this.classList.toggle('open')">
+        <div class="faq-q"><span>What happens to my data?</span><div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>Your data belongs to you. We use it only to generate your CV materials. We do not sell it, share it or use it for advertising. Fully GDPR compliant. Delete your account and all data any time.</p></div></div>
+      </div>
+      <div class="faq-item" data-reveal="up" onclick="this.classList.toggle('open')">
+        <div class="faq-q"><span>What file formats does ClearedPath accept?</span><div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>PDF, Word (.docx), .rtf and plain text (.txt). We read the file automatically. No formatting errors, no manual cleanup required.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRUST STRIP ══ -->
+<div class="trust-strip">
+  <div class="trust-strip-inner" data-reveal-group>
+    <div class="trust-block" data-reveal="up">
+      <div class="trust-block-icon">&#128274;</div>
+      <div class="trust-block-text"><strong>Your data is private</strong><span>We never sell or share your data.</span></div>
+    </div>
+    <div class="trust-block" data-reveal="up">
+      <div class="trust-block-icon">&#9989;</div>
+      <div class="trust-block-text"><strong>GDPR compliant</strong><span>UK data protection standards.</span></div>
+    </div>
+    <div class="trust-block" data-reveal="up">
+      <div class="trust-block-icon">&#128737;</div>
+      <div class="trust-block-text"><strong>Secure and encrypted</strong><span>Bank-level security for your data.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="/" style="color:#e8f4ff">Cleared<span style="color:var(--orange)">Path</span></a>
+      <p>The smarter way to job hunt. Get past automated screening and in front of real people.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="ats-check.html">CV Match Score</a>
+      <a href="tailor.html">Cover Letter</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="login.html#signup">Sign up free</a>
+      <a href="login.html">Log in</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About</a>
+      <a href="blog.html">Blog</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="privacy.html#gdpr">GDPR Rights</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <small>&copy; 2026 ClearedPath Ltd. Registered in England &amp; Wales. All rights reserved.</small>
+    <div class="footer-bottom-links">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="cookies.html">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/shared.js?v=2"></script>
+<script>
+// NAV SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20)
+}, { passive: true })
+
+// SCROLL REVEAL is handled by the shared engine (shared.js + shared.css):
+// it observes every [data-reveal], applies direction variants, drives
+// [data-reveal-group] staggers and respects data-reveal-once. No local
+// observer needed (a second one would double-process and shadow directions).
+
+// SCORE COUNT-UP
+;(() => {
+  const pctEl = document.querySelector('.ring-pct')
+  if (!pctEl) return
+  const target = 68
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { pctEl.textContent = target + '%'; return }
+  const dur = 1300; let startTime = null
+  pctEl.textContent = '0%'
+  function tick(now) {
+    if (startTime === null) startTime = now + 300
+    const p = Math.max(0, Math.min(1, (now - startTime) / dur))
+    const eased = 1 - Math.pow(1 - p, 3)
+    pctEl.textContent = Math.round(eased * target) + '%'
+    if (p < 1) requestAnimationFrame(tick)
+  }
+  requestAnimationFrame(tick)
+})()
+</script>
+<script src="env.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/nav.js"></script>
+<script>ClearNav.init({ active: 'home' })</script>
+</body>
+</html>
